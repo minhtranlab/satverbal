@@ -1107,7 +1107,7 @@
   }
   document.addEventListener('click', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('fig-zoom') && !t.closest('#scr-test.pen-on')) figZoom(t); });
   /** Figures not sent with the set (spec v1.1 §6.1): fetched in the background, then put into their <img>.
-   *  SVL #18: small calls (2 questions at a time, in order) instead of one big one, and goTo asks first for the figures of the
+   *  SVL #18: small calls (2 questions each, sent together) instead of one big one, and goTo asks first for the figures of the
    *  question just opened + the next 2 (figPreload) → no blank table when Next is pressed fast. A figure in flight is never asked twice. */
   function figNeed(qs) {
     var need = []; A.figs = A.figs || {}; A.figBusy = A.figBusy || {};
@@ -1128,13 +1128,11 @@
   }
   function loadFigures() {
     if (A.view || !A.test) return;
-    var qs = A.test.questions || [], i = 0;
-    (function step() {                                                // in order, 2 questions per call
-      if (A.view || !A.test || A.test.questions !== qs) return;
-      while (i < qs.length && !figNeed(qs.slice(i, i + 2)).length) i += 2;
-      if (i >= qs.length) return;
-      figFetch(figNeed(qs.slice(i, i + 2))).then(function () { i += 2; step(); }, function () { setTimeout(step, 8000); });
-    })();
+    var qs = A.test.questions || [];
+    for (var i = 0; i < qs.length; i += 2) (function (part) {            // 2 questions per call, all calls at once (in parallel)
+      var need = figNeed(part); if (!need.length) return;
+      figFetch(need).catch(function () { setTimeout(loadFigures, 8000); });
+    })(qs.slice(i, i + 2));
   }
   /** SVL #18: the question just opened + the next 2 — their figures first (a call of its own, beside the background one). */
   function figPreload(l, i) {
