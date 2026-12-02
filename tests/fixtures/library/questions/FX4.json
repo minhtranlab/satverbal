@@ -1,0 +1,3977 @@
+{
+ "batch": "FX4",
+ "title": "Fixture 4 (made-up, all skills)",
+ "source_type": "fixture",
+ "schema": 1,
+ "questions": [
+  {
+   "qid": "FX4-001",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 1
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 401. In 1921, the residents of Brennmoor built a seed library. For many years it was known only to the people who lived nearby. In 2019, the researcher Kofi Brandt studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9601"
+  },
+  {
+   "qid": "FX4-002",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 2
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 402. In 1921, the residents of Oskaville built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9601"
+  },
+  {
+   "qid": "FX4-003",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 3
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 403. In 1921, the residents of Tamsin Bay built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9602"
+  },
+  {
+   "qid": "FX4-004",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 4
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 404. In 1921, the residents of Corrow built a glass orchard. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9601"
+  },
+  {
+   "qid": "FX4-005",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 5
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 405. In 1921, the residents of Hallet Point built a glass orchard. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9602"
+  },
+  {
+   "qid": "FX4-006",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 6
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 406. In 1921, the residents of Minsk Hollow built a paper bridge. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9603"
+  },
+  {
+   "qid": "FX4-007",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 7
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 407. In 1921, the residents of Querrin built a paper bridge. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9604"
+  },
+  {
+   "qid": "FX4-008",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 8
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 408. In 1921, the residents of Larkfield built a reed choir. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9602"
+  },
+  {
+   "qid": "FX4-009",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 9
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 409. In 1921, the residents of Brennmoor built a reed choir. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9603"
+  },
+  {
+   "qid": "FX4-010",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 10
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 410. In 1921, the residents of Oskaville built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9605"
+  },
+  {
+   "qid": "FX4-011",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 11
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 411. In 1921, the residents of Tamsin Bay built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9606"
+  },
+  {
+   "qid": "FX4-012",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 12
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 412. In 1921, the residents of Corrow built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9603"
+  },
+  {
+   "qid": "FX4-013",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 13
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 413. In 1921, the residents of Hallet Point built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9604"
+  },
+  {
+   "qid": "FX4-014",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 14
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 414. In 1921, the residents of Minsk Hollow built a moss garden. For many years it was known only to the people who lived nearby. In 2019, the researcher Ines Okoro studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9607"
+  },
+  {
+   "qid": "FX4-015",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 15
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 415. In 1921, the residents of Querrin built a moss garden. For many years it was known only to the people who lived nearby. In 2019, the researcher Ines Okoro studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9608"
+  },
+  {
+   "qid": "FX4-016",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 16
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 416. In 1921, the residents of Larkfield built a seed library. For many years it was known only to the people who lived nearby. In 2019, the researcher Ines Okoro studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9604"
+  },
+  {
+   "qid": "FX4-017",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 17
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 417. In 1921, the residents of Brennmoor built a seed library. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9605"
+  },
+  {
+   "qid": "FX4-018",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 18
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 418. In 1921, the residents of Oskaville built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9609"
+  },
+  {
+   "qid": "FX4-019",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 19
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 419. In 1921, the residents of Tamsin Bay built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9610"
+  },
+  {
+   "qid": "FX4-020",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 20
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 420. In 1921, the residents of Corrow built a glass orchard. For many years it was known only to the people who lived nearby. In 2019, the researcher Lena Marsh studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9605"
+  },
+  {
+   "qid": "FX4-021",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 21
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 421. Some historians of Hallet Point argue that a glass orchard was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Lena Marsh disagrees: town records show that residents used a glass orchard every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9611"
+  },
+  {
+   "qid": "FX4-022",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 22
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 422. Some historians of Minsk Hollow argue that a paper bridge was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Lena Marsh disagrees: town records show that residents used a paper bridge every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9612"
+  },
+  {
+   "qid": "FX4-023",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 23
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 423. Some historians of Querrin argue that a paper bridge was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Kofi Brandt disagrees: town records show that residents used a paper bridge every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 3,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9613"
+  },
+  {
+   "qid": "FX4-024",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 24
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 424. Some historians of Larkfield argue that a reed choir was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Kofi Brandt disagrees: town records show that residents used a reed choir every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9606"
+  },
+  {
+   "qid": "FX4-025",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 25
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 425):</p><ul><li>Brennmoor is a small town.</li><li>In 1921, its residents built a reed choir.</li><li>Kofi Brandt studied it in 2019.</li><li>Kofi found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9606"
+  },
+  {
+   "qid": "FX4-026",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 26
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 426):</p><ul><li>Oskaville is a small town.</li><li>In 1921, its residents built a salt road.</li><li>Mira Sol studied it in 2019.</li><li>Mira found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9614"
+  },
+  {
+   "qid": "FX4-027",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 27
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 427):</p><ul><li>Tamsin Bay is a small town.</li><li>In 1921, its residents built a salt road.</li><li>Mira Sol studied it in 2019.</li><li>Mira found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9615"
+  },
+  {
+   "qid": "FX4-028",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 28
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 428):</p><ul><li>Corrow is a small town.</li><li>In 1921, its residents built a lantern market.</li><li>Mira Sol studied it in 2019.</li><li>Mira found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9607"
+  },
+  {
+   "qid": "FX4-029",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 29
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 429. The residents of Hallet Point built a lantern market in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9607"
+  },
+  {
+   "qid": "FX4-030",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 30
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 430. The residents of Minsk Hollow built a moss garden in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9616"
+  },
+  {
+   "qid": "FX4-031",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 31
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 431. The residents of Querrin built a moss garden in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9617"
+  },
+  {
+   "qid": "FX4-032",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 32
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 432. The residents of Larkfield built a seed library in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9608"
+  },
+  {
+   "qid": "FX4-033",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 33
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 433. In 1921, the residents of Brennmoor built a seed library ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9608"
+  },
+  {
+   "qid": "FX4-034",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 34
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 434. In 1921, the residents of Oskaville built a tide clock ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9618"
+  },
+  {
+   "qid": "FX4-035",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 35
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 435. In 1921, the residents of Tamsin Bay built a tide clock ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9619"
+  },
+  {
+   "qid": "FX4-036",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 36
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 436. In 1921, the residents of Corrow built a glass orchard ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9609"
+  },
+  {
+   "qid": "FX4-037",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 37
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 437. In 1921, the residents of Hallet Point built a glass orchard ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9609"
+  },
+  {
+   "qid": "FX4-038",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 38
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 438. In 1921, the residents of Minsk Hollow built a paper bridge ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9620"
+  },
+  {
+   "qid": "FX4-039",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 39
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 439. In 1921, the residents of Querrin built a paper bridge ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9621"
+  },
+  {
+   "qid": "FX4-040",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 40
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 440. In 1921, the residents of Larkfield built a reed choir ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9610"
+  },
+  {
+   "qid": "FX4-041",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 41
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 441. In 1921, the residents of Brennmoor built a reed choir. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9610"
+  },
+  {
+   "qid": "FX4-042",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 42
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 442. In 1921, the residents of Oskaville built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9622"
+  },
+  {
+   "qid": "FX4-043",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 43
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 443. In 1921, the residents of Tamsin Bay built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9623"
+  },
+  {
+   "qid": "FX4-044",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 44
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 444. In 1921, the residents of Corrow built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Lena Marsh studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9611"
+  },
+  {
+   "qid": "FX4-045",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 45
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main idea of the text?</p>",
+   "passage_html": "<p>Made-up text 445. In 1921, the residents of Hallet Point built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Lena Marsh studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "The town was famous from the start."
+    },
+    {
+     "label": "B",
+     "html": "The town kept no records at all."
+    },
+    {
+     "label": "C",
+     "html": "The researcher found that it was a busy place."
+    },
+    {
+     "label": "D",
+     "html": "Visitors built it in 1921."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.A",
+    "subskill": "RI.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9612"
+  },
+  {
+   "qid": "FX4-046",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 46
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 446. In 1921, the residents of Minsk Hollow built a moss garden. For many years it was known only to the people who lived nearby. In 2019, the researcher Lena Marsh studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9611"
+  },
+  {
+   "qid": "FX4-047",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 47
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 447. In 1921, the residents of Querrin built a moss garden. For many years it was known only to the people who lived nearby. In 2019, the researcher Kofi Brandt studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9624"
+  },
+  {
+   "qid": "FX4-048",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 48
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 448. In 1921, the residents of Larkfield built a seed library. For many years it was known only to the people who lived nearby. In 2019, the researcher Kofi Brandt studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9625"
+  },
+  {
+   "qid": "FX4-049",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 49
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 449. In 1921, the residents of Brennmoor built a seed library. For many years it was known only to the people who lived nearby. In 2019, the researcher Kofi Brandt studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9613"
+  },
+  {
+   "qid": "FX4-050",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 50
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 450. In 1921, the residents of Oskaville built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9612"
+  },
+  {
+   "qid": "FX4-051",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 51
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 451. In 1921, the residents of Tamsin Bay built a tide clock. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9626"
+  },
+  {
+   "qid": "FX4-052",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 52
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 452. In 1921, the residents of Corrow built a glass orchard. For many years it was known only to the people who lived nearby. In 2019, the researcher Mira Sol studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9627"
+  },
+  {
+   "qid": "FX4-053",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 53
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most logically completes the text?</p>",
+   "passage_html": "<p>Made-up text 453. In 1921, the residents of Hallet Point built a glass orchard. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "it was never used."
+    },
+    {
+     "label": "B",
+     "html": "it was used by the people nearby."
+    },
+    {
+     "label": "C",
+     "html": "it was built by visitors."
+    },
+    {
+     "label": "D",
+     "html": "it was moved in 2019."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.C",
+    "subskill": "RI.C.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9614"
+  },
+  {
+   "qid": "FX4-054",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 54
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 454. In 1921, the residents of Minsk Hollow built a paper bridge. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9613"
+  },
+  {
+   "qid": "FX4-055",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 55
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 455. In 1921, the residents of Querrin built a paper bridge. For many years it was known only to the people who lived nearby. In 2019, the researcher Paul Ostrow studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9628"
+  },
+  {
+   "qid": "FX4-056",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 56
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 456. In 1921, the residents of Larkfield built a reed choir. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9629"
+  },
+  {
+   "qid": "FX4-057",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 57
+   },
+   "type": "mcq",
+   "stem_html": "<p>As used in the text, what does the word “known” most nearly mean?</p>",
+   "passage_html": "<p>Made-up text 457. In 1921, the residents of Brennmoor built a reed choir. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "remembered"
+    },
+    {
+     "label": "B",
+     "html": "measured"
+    },
+    {
+     "label": "C",
+     "html": "familiar"
+    },
+    {
+     "label": "D",
+     "html": "hidden"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.A",
+    "subskill": "RC.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9615"
+  },
+  {
+   "qid": "FX4-058",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 58
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 458. In 1921, the residents of Oskaville built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Ada Venn studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9614"
+  },
+  {
+   "qid": "FX4-059",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 59
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 459. In 1921, the residents of Tamsin Bay built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9630"
+  },
+  {
+   "qid": "FX4-060",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 60
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 460. In 1921, the residents of Corrow built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9631"
+  },
+  {
+   "qid": "FX4-061",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 61
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice best states the main purpose of the text?</p>",
+   "passage_html": "<p>Made-up text 461. In 1921, the residents of Hallet Point built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Rui Talmadge studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "To praise a famous traveler"
+    },
+    {
+     "label": "B",
+     "html": "To describe how a local place was used"
+    },
+    {
+     "label": "C",
+     "html": "To argue that records are useless"
+    },
+    {
+     "label": "D",
+     "html": "To list the town’s buildings"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.B",
+    "subskill": "RC.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9616"
+  },
+  {
+   "qid": "FX4-062",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 62
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 462. Some historians of Minsk Hollow argue that a moss garden was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Ines Okoro disagrees: town records show that residents used a moss garden every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9632"
+  },
+  {
+   "qid": "FX4-063",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 63
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 463. Some historians of Querrin argue that a moss garden was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Ines Okoro disagrees: town records show that residents used a moss garden every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9633"
+  },
+  {
+   "qid": "FX4-064",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 64
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 464. Some historians of Larkfield argue that a seed library was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Ines Okoro disagrees: town records show that residents used a seed library every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 3,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9634"
+  },
+  {
+   "qid": "FX4-065",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 65
+   },
+   "type": "mcq",
+   "stem_html": "<p>Based on the texts, how would the author of Text 2 most likely respond to the historians in Text 1?</p>",
+   "passage_html": "<p><b>Text 1</b></p><p>Made-up text 465. Some historians of Brennmoor argue that a seed library was built mainly for visitors, because its first guidebooks were printed for travelers.</p><p><b>Text 2</b></p><p>The researcher Tomas Ewer disagrees: town records show that residents used a seed library every week long before any guidebook appeared.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "By agreeing that it was built for visitors"
+    },
+    {
+     "label": "B",
+     "html": "By noting that residents used it before the guidebooks"
+    },
+    {
+     "label": "C",
+     "html": "By saying the guidebooks were never printed"
+    },
+    {
+     "label": "D",
+     "html": "By claiming that no one used it"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RC",
+    "skill": "RC.C",
+    "subskill": "RC.C.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9617"
+  },
+  {
+   "qid": "FX4-066",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 66
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 466):</p><ul><li>Oskaville is a small town.</li><li>In 1921, its residents built a tide clock.</li><li>Tomas Ewer studied it in 2019.</li><li>Tomas found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9615"
+  },
+  {
+   "qid": "FX4-067",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 67
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 467):</p><ul><li>Tamsin Bay is a small town.</li><li>In 1921, its residents built a tide clock.</li><li>Tomas Ewer studied it in 2019.</li><li>Tomas found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9635"
+  },
+  {
+   "qid": "FX4-068",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 68
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 468):</p><ul><li>Corrow is a small town.</li><li>In 1921, its residents built a glass orchard.</li><li>Lena Marsh studied it in 2019.</li><li>Lena found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9636"
+  },
+  {
+   "qid": "FX4-069",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 69
+   },
+   "type": "mcq",
+   "stem_html": "<p>The student wants to emphasize when the town built it. Which choice most effectively uses relevant information from the notes to accomplish this goal?</p>",
+   "passage_html": "<p>While researching a topic, a student has taken the following notes (made-up item 469):</p><ul><li>Hallet Point is a small town.</li><li>In 1921, its residents built a glass orchard.</li><li>Lena Marsh studied it in 2019.</li><li>Lena found that it was used every week.</li></ul>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "It was studied in 2019."
+    },
+    {
+     "label": "B",
+     "html": "It was built in 1921."
+    },
+    {
+     "label": "C",
+     "html": "It is a small town."
+    },
+    {
+     "label": "D",
+     "html": "It was used every week."
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.A",
+    "subskill": "RX.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9618"
+  },
+  {
+   "qid": "FX4-070",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 70
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 470. The residents of Minsk Hollow built a paper bridge in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9616"
+  },
+  {
+   "qid": "FX4-071",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 71
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 471. The residents of Querrin built a paper bridge in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9637"
+  },
+  {
+   "qid": "FX4-072",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 72
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 472. The residents of Larkfield built a reed choir in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9638"
+  },
+  {
+   "qid": "FX4-073",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 73
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 473. The residents of Brennmoor built a reed choir in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9619"
+  },
+  {
+   "qid": "FX4-074",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 74
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 474. In 1921, the residents of Oskaville built a salt road ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9617"
+  },
+  {
+   "qid": "FX4-075",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 75
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 475. In 1921, the residents of Tamsin Bay built a salt road ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9639"
+  },
+  {
+   "qid": "FX4-076",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 76
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 476. In 1921, the residents of Corrow built a lantern market ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9640"
+  },
+  {
+   "qid": "FX4-077",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 77
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 477. In 1921, the residents of Hallet Point built a lantern market ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "1921, and"
+    },
+    {
+     "label": "B",
+     "html": "1921 and,"
+    },
+    {
+     "label": "C",
+     "html": "1921, and,"
+    },
+    {
+     "label": "D",
+     "html": "1921 and"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.A",
+    "subskill": "RG.A.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9620"
+  },
+  {
+   "qid": "FX4-078",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 78
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 478. In 1921, the residents of Minsk Hollow built a moss garden ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9618"
+  },
+  {
+   "qid": "FX4-079",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 79
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 479. In 1921, the residents of Querrin built a moss garden ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9641"
+  },
+  {
+   "qid": "FX4-080",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 80
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 480. In 1921, the residents of Larkfield built a seed library ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9642"
+  },
+  {
+   "qid": "FX4-081",
+   "batch": "FX4",
+   "source": {
+    "set": "FX4",
+    "page": 81
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text so that it conforms to the conventions of Standard English?</p>",
+   "passage_html": "<p>Made-up text 481. In 1921, the residents of Brennmoor built a seed library ______ it is still used every week by people who live nearby.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "is"
+    },
+    {
+     "label": "B",
+     "html": "are"
+    },
+    {
+     "label": "C",
+     "html": "were"
+    },
+    {
+     "label": "D",
+     "html": "have been"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RG",
+    "skill": "RG.B",
+    "subskill": "RG.B.1",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9621"
+  }
+ ]
+}

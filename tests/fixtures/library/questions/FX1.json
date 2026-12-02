@@ -1,0 +1,410 @@
+{
+ "batch": "FX1",
+ "title": "Fixture (made-up)",
+ "source_type": "fixture",
+ "schema": 1,
+ "questions": [
+  {
+   "qid": "FX1-001",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 1
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 101. The residents of Hallet Point built a glass orchard in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "C",
+   "key": "C",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.1",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9101"
+  },
+  {
+   "qid": "FX1-002",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 2
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 102. The residents of Minsk Hollow built a paper bridge in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.2",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9102"
+  },
+  {
+   "qid": "FX1-003",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 3
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 103. The residents of Querrin built a paper bridge in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [
+    {
+     "file": "figures/FX1/FX1-003_f1.png",
+     "alt": "A bar graph of visitors to a made-up museum from 2019 to 2022.",
+     "position": "before_stem",
+     "width": 320,
+     "caption": "",
+     "method": "redraw",
+     "drive_id": "DRV:figures/FX1/FX1-003_f1.png"
+    }
+   ],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "B",
+   "key": "B",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.3",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9103"
+  },
+  {
+   "qid": "FX1-004",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 4
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 104. The residents of Larkfield built a reed choir in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "A",
+   "key": "A",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.4",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9104"
+  },
+  {
+   "qid": "FX1-005",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 5
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 105. The residents of Brennmoor built a reed choir in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "D",
+   "key": "D",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.3",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 2,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9105"
+  },
+  {
+   "qid": "FX1-006",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 6
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice completes the text with the most logical transition?</p>",
+   "passage_html": "<p>Made-up text 106. The residents of Oskaville built a salt road in 1921. ______ visitors began to arrive only decades later, after a newspaper described it.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "Similarly,"
+    },
+    {
+     "label": "B",
+     "html": "However,"
+    },
+    {
+     "label": "C",
+     "html": "For example,"
+    },
+    {
+     "label": "D",
+     "html": "In addition,"
+    }
+   ],
+   "key_source": "C",
+   "key": "C",
+   "accepted": [],
+   "tags": {
+    "domain": "RX",
+    "skill": "RX.B",
+    "subskill": "RX.B.5",
+    "subskill2": "",
+    "difficulty": "H",
+    "level": 3,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RH9106"
+  },
+  {
+   "qid": "FX1-007",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 7
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 107. In 1921, the residents of Tamsin Bay built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "C",
+   "key": "C",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.4",
+    "subskill2": "",
+    "difficulty": "E",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RE9107"
+  },
+  {
+   "qid": "FX1-008",
+   "batch": "FX1",
+   "source": {
+    "set": "FX1",
+    "page": 8
+   },
+   "type": "mcq",
+   "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
+   "passage_html": "<p>Made-up text 108. In 1921, the residents of Corrow built a lantern market. For many years it was known only to the people who lived nearby. In 2019, the researcher Lena Marsh studied the town records and found that it had been used every week.</p>",
+   "figures": [],
+   "choices": [
+    {
+     "label": "A",
+     "html": "fell from 2019 to 2020."
+    },
+    {
+     "label": "B",
+     "html": "stayed the same every year."
+    },
+    {
+     "label": "C",
+     "html": "was highest in 2021."
+    },
+    {
+     "label": "D",
+     "html": "was lowest in 2022."
+    }
+   ],
+   "key_source": "A",
+   "key": "A",
+   "accepted": [],
+   "tags": {
+    "domain": "RI",
+    "skill": "RI.B",
+    "subskill": "RI.B.5",
+    "subskill2": "",
+    "difficulty": "M",
+    "level": 1,
+    "tag_status": "est"
+   },
+   "twin_group": null,
+   "flags": [],
+   "status": "keep",
+   "version": "A",
+   "version_of": null,
+   "transcription_notes": "made-up fixture",
+   "code": "RM9108"
+  }
+ ]
+}
