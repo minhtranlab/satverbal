@@ -16,7 +16,7 @@ console.log('[server: Focus now cached per student]');
   const A = C.createStudent(T, 'Anh (test)', []).student_code, B = C.createStudent(T, 'Binh (test)', []).student_code;
   C.appendObjects_('Responses', [].concat(rows(A, 'RX.B', 'RX.B.2', 'M', 2, [1, 0, 0, 1, 0, 0, 1, 0, 0, 0]), rows(B, 'RX.B', 'RX.B.1', 'E', 2, [0, 0, 1, 0, 0])));
   let n = 0; const real = C.mySkillsOf_; C.mySkillsOf_ = function () { n++; return real.apply(this, arguments); };
-  const home = code => { C._tables = {}; C._pre = null; C._preRef = null; C._forceFresh = false; return G.call('homeData', [code]); };   // a new execution, cache kept
+  const home = code => { C.resetMemo_(); C._tables = {}; C._pre = null; C._preRef = null; C._forceFresh = false; return G.call('homeData', [code]); };   // a new execution, cache kept
   const f1 = home(A).focus; const n1 = n;
   home(A); home(A); const f3 = home(A).focus;
   check(n1 === 1 && n <= 2 && JSON.stringify(f1) === JSON.stringify(f3) && f1.length >= 1, 'Home ×4: My skills built ' + n + '× (was 4×), same Focus now (' + f1.map(x => x.name + ' ' + x.pct + '% ' + x.d).join(', ') + ')');
@@ -35,11 +35,20 @@ console.log('[server: Focus now cached per student]');
   check(n === k + 1, 'a batch goes live → rebuilt (library version is in the token)');
   k = n; C.onEdit({ range: { getSheet: () => ({ getName: () => 'Responses' }) } }); home(A);
   check(n === k + 1, 'a hand edit of Responses in the Sheet (onEdit) → every Focus now rebuilt');
-  k = n; C._forceFresh = true; G.call('homeData', [A]); C._forceFresh = false;
+  k = n; C.resetMemo_(); C._forceFresh = true; G.call('homeData', [A]); C._forceFresh = false;
   check(n === k + 1, 'a fresh read (Refresh) → rebuilt, never from the cache');
   k = n; C.flushTabCache_(); home(A);
   check(n === k + 1, '?flush=1 (new epoch) → rebuilt');
   C.mySkillsOf_ = real;
+  // the picker's live / new counts come from a small cached list ([qid, skill, subskill]) — same numbers as from the rows
+  const strip = h => JSON.stringify(h.domains);
+  C.resetMemo_(); C._forceFresh = true; const ref = G.call('homeData', [A]); C._forceFresh = false;
+  home(A); let nq = 0; const rq = C.questionRows_; C.questionRows_ = function () { nq++; return rq.apply(this, arguments); };
+  const h2 = home(A); C.questionRows_ = rq;
+  check(nq === 0 && strip(h2) === strip(ref), 'Home from the cache: no Questions rows read, same picker counts (' + h2.domains.map(d => d.domain + ' ' + d.skills.map(k => k.live + '/' + k.fresh).join(',')).join(' · ') + ')');
+  k = 0; const bt2 = C.readTable_('Batches').rows.find(x => x.batch === 'FX5'); C.updateRow_('Batches', bt2._row, { live: 'Yes' }); C._tables = {};
+  const h3 = home(A); C.resetMemo_(); C._forceFresh = true; const ref3 = G.call('homeData', [A]); C._forceFresh = false;
+  check(strip(h3) === strip(ref3) && strip(h3) !== strip(h2), 'a batch goes live → the cached list is rebuilt (new counts)');
 }
 
 (async () => {

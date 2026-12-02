@@ -221,6 +221,22 @@ function batchLive_() {
   return _batchLive;
 }
 /** Questions a student can be served: status live, version A, batch live. */
+/** SVL #18: what Home needs of the live pool — [qid, skill, subskill] only — cached by the Questions + Batches versions + epoch
+ *  (the whole Questions snapshot, 2,000+ rows, was the biggest part of Home). Fresh reads (Refresh) build it from the rows. */
+function livePoolLite_() {
+  var c = null, base = '';
+  if (!_forceFresh) try {
+    c = CacheService.getScriptCache();
+    var g = c.getAll([tabVerKey_('Questions'), tabVerKey_('Batches'), EPOCH_KEY_]) || {};
+    if (g[tabVerKey_('Questions')] && g[tabVerKey_('Batches')] && g[EPOCH_KEY_]) {
+      base = 'svl_pl_' + g[tabVerKey_('Questions')] + '_' + g[tabVerKey_('Batches')] + '_' + g[EPOCH_KEY_];
+      var hit = cacheGetBig_(base); if (hit) return JSON.parse(hit);
+    }
+  } catch (e) { c = null; }
+  var out = livePool_().map(function (r) { return [String(r.qid), clean_(r.skill), clean_(r.subskill)]; });
+  if (c && base) try { cachePutBig_(base, JSON.stringify(out)); } catch (e) {}
+  return out;
+}
 function livePool_() {
   var live = batchLive_();
   return questionRows_().filter(function (r) {

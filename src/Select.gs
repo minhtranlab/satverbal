@@ -482,7 +482,7 @@ function startReviewCore_(code) {
 function homeData(code) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
   var st = requireStudent_(code), codeN = normCode_(st.student_code), S = getSettings_();
-  var pool = livePool_(), tries = firstTries_(codeN), hist = historyOf_(codeN, tries);
+  var pool = livePoolLite_(), tries = firstTries_(codeN), hist = historyOf_(codeN, tries);   // SVL #18: [qid, skill, subskill]
   var acc = {};
   tries.forEach(function (t) {
     [t.skill, 's:' + t.subskill].forEach(function (k) { var o = acc[k] = acc[k] || { n: 0, r: 0 }; o.n++; if (t.right) o.r++; });
@@ -493,7 +493,7 @@ function homeData(code) {
   };
   var count = {};
   pool.forEach(function (r) {
-    [clean_(r.skill), 's:' + clean_(r.subskill)].forEach(function (k) { var c = count[k] = count[k] || { live: 0, fresh: 0 }; c.live++; if (!hist[String(r.qid)]) c.fresh++; });
+    [r[1], 's:' + r[2]].forEach(function (k) { var c = count[k] = count[k] || { live: 0, fresh: 0 }; c.live++; if (!hist[r[0]]) c.fresh++; });
   });
   var domains = [], dIdx = {};
   SKILLS_.forEach(function (r) {
