@@ -24,6 +24,17 @@ def fig_bars(path):
     d.text((ox - 60, 14), 'visitors', fill=0)
     im.save(path, optimize=True)
 
+def fig_table(path):
+    """SVL #14: a made-up wide table (CB-style crop, 200 dpi): rainfall (mm) in invented towns."""
+    W, H = 1100, 300
+    im = Image.new('L', (W, H), 255); d = ImageDraw.Draw(im)
+    d.text((380, 8), 'Made-up Rainfall in Four Invented Towns (mm)', fill=0)
+    for r in range(5): d.line([(20, 40 + r * 60), (W - 20, 40 + r * 60)], fill=0, width=2)
+    for c in range(5): d.line([(20 + c * 265, 40), (20 + c * 265, 280)], fill=0, width=2)
+    for r, row in enumerate([['Town', '2019', '2020', '2021'], ['Larkfield', '410', '388', '402'], ['Corrow', '512', '530', '498'], ['Querrin', '275', '301', '290']]):
+        for c, v in enumerate(row): d.text((40 + c * 265, 62 + r * 60), v, fill=0)
+    im.save(path, optimize=True)
+
 PLACES = ['Larkfield', 'Brennmoor', 'Oskaville', 'Tamsin Bay', 'Corrow', 'Hallet Point', 'Minsk Hollow', 'Querrin']
 THINGS = ['a seed library', 'a tide clock', 'a glass orchard', 'a paper bridge', 'a reed choir', 'a salt road', 'a lantern market', 'a moss garden']
 PEOPLE = ['Ada Venn', 'Rui Talmadge', 'Ines Okoro', 'Tomas Ewer', 'Lena Marsh', 'Kofi Brandt', 'Mira Sol', 'Paul Ostrow']
@@ -84,6 +95,10 @@ def mcq(no, sk, ss, diff, lvl, key, figs=None, batch='FX1'):
 
 FIG = [{'file': 'figures/FX1/FX1-003_f1.png', 'alt': 'A bar graph of visitors to a made-up museum from 2019 to 2022.', 'position': 'before_stem',
         'width': 320, 'caption': '', 'method': 'redraw', 'drive_id': 'DRV:figures/FX1/FX1-003_f1.png'}]
+# SVL #14: a CB-style table above the passage (position before_passage, crop width in pt → shown at 4/3 = 528 px)
+FIG_T = [{'file': 'figures/FX1/FX1-007_f1.png', 'alt': 'Table titled "Made-up Rainfall in Four Invented Towns (mm)". All values are in the image.', 'position': 'before_passage',
+          'width': 396, 'caption': '', 'kind': 'table', 'method': 'crop', 'crop': {'page': 1, 'box': [100, 100, 496, 208], 'unit': 'pt', 'dpi': 200}, 'clean': 'none',
+          'drive_id': 'DRV:figures/FX1/FX1-007_f1.png'}]
 # FX1 (8 items): Transitions RX.B.1–5 (one with a figure) + Command of Evidence RI.B.4–5
 Q = [
   mcq(1, 'RX.B', 'RX.B.1', 'E', 1, 'C'),
@@ -92,7 +107,7 @@ Q = [
   mcq(4, 'RX.B', 'RX.B.4', 'H', 1, 'A'),
   mcq(5, 'RX.B', 'RX.B.3', 'H', 2, 'D'),
   mcq(6, 'RX.B', 'RX.B.5', 'H', 3, 'C'),
-  mcq(7, 'RI.B', 'RI.B.4', 'E', 1, 'C'),
+  mcq(7, 'RI.B', 'RI.B.4', 'E', 1, 'C', FIG_T),
   mcq(8, 'RI.B', 'RI.B.5', 'M', 1, 'A'),
 ]
 for q in Q: q['code'] = 'R%s%d' % (q['tags']['difficulty'], 9100 + int(q['qid'][-3:]))   # made-up short codes (RE9101 …)
@@ -155,6 +170,7 @@ for b, title, qs in [('FX2', 'Fixture 2 (made-up, adaptive)', fx2()), ('FX3', 'F
               open(os.path.join(LIB, 'questions', b + '.json'), 'w'), indent=1, ensure_ascii=False)
     print('%s: %d made-up questions' % (b, len(qs)))
 fig_bars(os.path.join(LIB, 'figures', 'FX1', 'FX1-003_f1.png'))
+fig_table(os.path.join(LIB, 'figures', 'FX1', 'FX1-007_f1.png'))
 # SVL #4: made-up teacher-only explanations (the real ones: rationales/<BATCH>.json on the private Drive, never here)
 os.makedirs(os.path.join(LIB, 'rationales'), exist_ok=True)
 json.dump({'batch': 'FX1', 'private': 'TEACHER ONLY (made-up fixture)',

@@ -104,7 +104,13 @@ a { color: var(--blue); }
 .q-elim.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 .q-text { font-size: 17px; line-height: 1.6; margin: 18px 0 16px; overflow-x: auto; }
 .q-text p { margin: 0 0 .7em; }
-.q-fig { margin: 12px 0; text-align: center; } .q-fig img { max-width: 100%; height: auto; }
+.q-fig { margin: 12px 0; text-align: center; overflow-x: auto; } .q-fig img { max-width: 100%; height: auto; }
+/* SVL #14 figures: CB tables / graphs at the top of the passage pane; never shrunk below 83 % (inline min-width) → the box scrolls */
+.q-fig-top { margin: 0 0 16px; } .q-fig img.fig-zoom { cursor: zoom-in; }
+.fig-zoom-ov { position: fixed; inset: 0; z-index: 9000; background: rgba(20, 24, 33, .72); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 48px 12px 24px; }
+.fig-zoom-ov .fz-box { background: #fff; padding: 12px; border-radius: 8px; max-width: none; }
+.fig-zoom-ov .fz-box img { display: block; max-width: none; height: auto; }
+.fig-zoom-ov .fz-close { position: fixed; top: 10px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #fff; font-size: 26px; line-height: 1; cursor: pointer; }
 .tz-fig { margin: 10px 0; text-align: center; } .tz-fig img, .q-pass img { max-width: 100%; height: auto; }
 .q-pass .tz-table { margin: 10px 0; } .q-pass ul { padding-left: 22px; } .q-pass p { margin: 0 0 12px; }
 .q-text table, .tz-table { border-collapse: collapse; margin: 10px auto; }
@@ -1091,13 +1097,6 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 #scr-skills .hz-btn, #scr-skill .hz-btn, #scr-mist .hz-btn { color: var(--ms-on-acc); }
 #scr-skills .hz-btn.ghost, #scr-skill .hz-btn.ghost, #scr-mist .hz-btn.ghost { background: transparent; color: var(--hz-acc); }
 /* My mistakes + question lists */
-.mm-list { display: flex; flex-direction: column; gap: 12px; }
-.mm-row { position: relative; border: 1px solid var(--hz-line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
-.mm-row.top { border: 2px solid var(--hz-acc); background: var(--ms-top); }
-.mm-badge { align-self: flex-start; font: 700 11.5px var(--hz-sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ms-on-acc); background: var(--hz-acc); border-radius: 999px; padding: 2px 9px; }
-.mm-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.mm-h b { font-size: 16px; } .mm-n { font: 700 15px var(--hz-sans); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.mm-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13.5px; color: var(--hz-muted); }
 .mm-tr { font-weight: 600; color: var(--hz-ink); }
 .mm-see { align-self: flex-start; font-size: 14px; }
 .mm-qs { display: flex; flex-direction: column; }
@@ -1161,7 +1160,8 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 .pc-lv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .pc-lab { font-weight: 700; }
 .pc-lv .go-box { width: 26px; height: 26px; }
 .pc-qbox summary { cursor: pointer; font-weight: 700; } .pc-qbody { margin-top: 8px; }
-.pc-qbody img { max-width: 100%; height: auto; } .pc-fig { margin: 6px 0; }
+.pc-qbody img { max-width: 100%; height: auto; } .pc-fig { margin: 6px 0; overflow-x: auto; }
+.pc-pass { font-family: "Noto Serif", Georgia, serif; line-height: 1.6; padding: 8px 10px; margin-bottom: 10px; background: #f7f8fb; border-radius: 6px; } .pc-pass p { margin: 0 0 8px; }
 .pc-chs { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
 .pc-ch { border: 1.5px solid var(--line); border-radius: 8px; padding: 6px 10px; } .pc-ch.no { opacity: .55; text-decoration: line-through; } .pc-ch.ok { border-color: var(--green); }
 .pc-up .gl-up { display: flex; flex-direction: column; gap: 8px; } .pc-up .gl-uph { font-weight: 700; }
@@ -1176,5 +1176,30 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 /* #119 Present = the question + tools + Show answer + Refresh + "Q<n> · updated" only */
 #scr-test.going.present .q-mark, #scr-test.going.present .q-elim, #scr-test.going.present #btn-nav,
 #scr-test.going.present #btn-back, #scr-test.going.present #btn-next { display: none !important; }
+/* #121 My skills re-layout: home Focus now, This week's gains, the mistakes pie, the teacher's progress + pie row */
+.hm-focus { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 16px; margin: 12px 0 4px; padding: 12px 16px; border: 1px solid var(--hz-line); border-radius: 14px; background: #fffaf0; }
+.hm-fh { font: 700 15px var(--hz-sans); color: var(--hz-ink); padding-top: 6px; }
+.hm-flist { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.hm-frow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.hm-fname { font-weight: 600; min-width: 0; overflow-wrap: anywhere; } .hm-fat { color: var(--hz-muted); font-size: 14px; } .hm-fat b { color: var(--hz-ink); }
+.hm-five { margin-left: auto; font-size: 14px !important; padding: 5px 14px !important; }
+.ms-glist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.ms-glist li { display: inline-flex; align-items: baseline; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #edf9f0; border: 1px solid #bfe3c9; font-size: 14.5px; }
+.ms-gplus { color: #1f7a3d; } .ms-gup { color: var(--ms-up-t); font-weight: 600; } .ms-gup em { color: var(--hz-faint); font-style: normal; font-weight: 500; }
+.mm-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; }
+.mm-svg { width: 132px; height: 132px; flex: none; }
+.mm-sl { stroke: #fff; stroke-width: 1.5; cursor: pointer; transition: opacity .15s; }
+.mm-pie:has(.mm-sl.on) .mm-sl:not(.on) { opacity: .45; }
+.mm-leg { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 180px; }
+.mm-lr { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 14px; text-align: left; cursor: pointer; color: var(--hz-ink); }
+.mm-lr:hover, .mm-lr.on { background: #f1f3f9; } .mm-lr i, .mm-ph i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+.mm-lr b { font-variant-numeric: tabular-nums; }
+.mm-pan { margin-top: 12px; border: 1px solid var(--hz-line); border-radius: 12px; padding: 10px 14px; background: #fbfcff; }
+.mm-ph { display: flex; align-items: center; gap: 8px; } .mm-ph b { flex: 1; } .mm-close { font-size: 20px; line-height: 1; padding: 0 4px; }
+.mm-tab { border-collapse: collapse; margin: 6px 0 8px; font-size: 14px; } .mm-tab th { text-align: left; color: var(--hz-muted); font-weight: 600; padding: 3px 14px 3px 0; vertical-align: top; } .mm-tab td { padding: 3px 0; }
+.mm-tr.up { color: #c92a2a; } .mm-tr.down { color: #2f9e44; }
+.ms-top2 { margin: 8px 0 18px; } .ms-top2 .ms-card { margin-top: 0; }
+.ms-wide .ms-chart { max-width: 640px; }
+@media (max-width: 560px) { .hm-fh { flex-basis: 100%; padding-top: 0; } }
 </style>
 

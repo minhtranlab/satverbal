@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.2.1 (2026-12-02, speed: the Math Gym #35 data layer — one Sheet call per tab, Students / Classes from the snapshot, writes patch the call\'s copy, one cache key per question)';
+var APP_VERSION = 'v0.2.2 (2026-12-02, Information and Ideas live: CB tables / graphs above the passage, readable + tap to enlarge; My skills re-layout from SML v0.22)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -486,6 +486,12 @@ function setProfile_(s, n) {
   };
 }
 
+/** SVL #14: display width of a figure in CSS px. A College Board crop gives its width in pt (crop.unit "pt") → × 96/72, the
+ *  size it has on the printed CB page (table text ≈ 12–13 px); other figures: width as given (px). */
+function figWidth_(f) {
+  var w = Number(f.width) || 0; if (!w) return null;
+  return f.crop && /^pt$/i.test(String(f.crop.unit || '')) ? Math.round(w * 4 / 3) : w;
+}
 /** Client-safe question object — whitelist only (never key, accepted, tags, source, notes). Figures: src only when given. */
 function clientQuestion_(q, withFigs) {
   return {
@@ -493,7 +499,7 @@ function clientQuestion_(q, withFigs) {
     stem_html: q.stem_html || '', passage_html: q.passage_html || '',
     figures: (q.figures || []).map(function (f, i) {
       var o = { fid: q.qid + '#' + i, src: withFigs ? figSrc_(f) : '', alt: f.alt || '', position: f.position || 'before_stem',
-               width: f.width || null, caption: f.caption || '' };
+               width: figWidth_(f), caption: f.caption || '' };
       if (o.position === 'in_choice') o.choice = String(f.choice || '');        // a graph as an answer choice (OLD2-2-09, CB …)
       if (o.position === 'in_stem') o.after_p = Number(f.after_p) || 0;         // between the stem's paragraphs
       return o;

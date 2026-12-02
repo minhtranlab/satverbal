@@ -318,7 +318,30 @@
    "type": "mcq",
    "stem_html": "<p>Which choice most effectively uses data from the graph to complete the statement?</p>",
    "passage_html": "<p>Made-up text 107. In 1921, the residents of Tamsin Bay built a salt road. For many years it was known only to the people who lived nearby. In 2019, the researcher Tomas Ewer studied the town records and found that it had been used every week.</p>",
-   "figures": [],
+   "figures": [
+    {
+     "file": "figures/FX1/FX1-007_f1.png",
+     "alt": "Table titled \"Made-up Rainfall in Four Invented Towns (mm)\". All values are in the image.",
+     "position": "before_passage",
+     "width": 396,
+     "caption": "",
+     "kind": "table",
+     "method": "crop",
+     "crop": {
+      "page": 1,
+      "box": [
+       100,
+       100,
+       496,
+       208
+      ],
+      "unit": "pt",
+      "dpi": 200
+     },
+     "clean": "none",
+     "drive_id": "DRV:figures/FX1/FX1-007_f1.png"
+    }
+   ],
    "choices": [
     {
      "label": "A",
