@@ -40,6 +40,9 @@ for (const f of files) {
   // 2c. SVL: passages / explanations of the real library never in the repo (only the made-up fixtures carry passage_html)
   if (!inFixtures && f !== 'tests/no_leak_test.js' && /\\?"(passage_html|explanation_html|rationale_html|explain_vi)\\?"\s*:\s*\\?"[^"\\]{3}/.test(s)) bad(f, 'passage / explanation text in the repo');
   if (/(^|\/)explain\/[^/]+\.json$/.test(f)) bad(f, 'private explain file (data/library/explain) in the repo');
+  // SVL #4: no real College Board item anywhere (qid CB-<8 hex>), no real batch / rationale file
+  if (f !== 'tests/no_leak_test.js' && /\bCB-[0-9a-f]{8}\b/.test(s)) bad(f, 'a real College Board qid (CB-xxxxxxxx)');
+  if (/(^|\/)(questions|rationales)\/CB-[A-Z]{3}-[EMH]\.json$/.test(f)) bad(f, 'a real CB batch / rationale file');
   // 3. source shipped to Apps Script: no embedded form data
   if (f.startsWith('src/')) {
     if (/\\?"key\\?"\s*:\s*\\?["\[]/.test(s)) bad(f, 'answer key field ("key": …) in shipped source');

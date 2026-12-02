@@ -50,7 +50,7 @@ check(C.readTable_('Students').rows.find(r => r.student_code === 'FX-T01').class
 G.fresh(); G.call('saveClass', [T, { class_id: 'C-002x', name: 'Solo (test)', student_codes: ['FX-T01'] }]);
 G.fresh(); check(C.readTable_('Students').rows.find(r => r.student_code === 'FX-T01').classes === 'Pair (test), Solo (test)', 'a student can be in several classes');
 G.fresh(); const th = G.call('teacherHome', [T]);
-check(th.classes.length === 2 && th.classes[0].members.length === 2 && th.mistake_types.length === 7, 'teacher home: 2 classes, members, Minh\'s 7 mistake types');
+check(th.classes.length === 2 && th.classes[0].members.length === 2 && th.mistake_types.length === 8, 'teacher home: 2 classes, members, Minh\'s 8 mistake types (SVL list)');
 
 console.log('Assignment builder');
 G.fresh();
@@ -132,11 +132,11 @@ G.fresh();
 const tk = G.call('teacherKey', [T, order[0]]);
 check(tk.key.length >= 1 && /LOGIN/.test(throws(() => G.call('teacherKey', ['FX-T01', order[0]]))), '#50 teacherKey: the key for the teacher only (a student code is refused)');
 G.fresh();
-const tg = G.call('tagMistake', [T, sb.set_id, order[1], 'Careless Calculation', 'sign']);
-check(tg.ok && tg.review_added === true, 'tag "Careless Calculation" on a RIGHT answer → item added to the student\'s Review');
+const tg = G.call('tagMistake', [T, sb.set_id, order[1], 'Careless / Rushed', 'sign']);
+check(tg.ok && tg.review_added === true, 'tag "Careless / Rushed" on a RIGHT answer → item added to the student\'s Review');
 G.fresh();
 const rr = C.readTable_('Responses').rows.find(r => r.set_id === sb.set_id && r.qid === order[1]);
-check(rr.mistake_type === 'Careless Calculation' && rr.tagged_in === 'app', 'Responses.mistake_type + tagged_in app');
+check(rr.mistake_type === 'Careless / Rushed' && rr.tagged_in === 'app', 'Responses.mistake_type + tagged_in app');
 check(/FORM/.test(throws(() => G.call('tagMistake', [T, sb.set_id, order[1], 'Bad Type', '']))), 'only Minh\'s 7 types');
 G.fresh(); check(G.call('tagMistake', [T, sb.set_id, order[3], 'Not A Mistake', '']).review_added === false, '"Not A Mistake" → no Review');
 // a tag typed in the Sheet

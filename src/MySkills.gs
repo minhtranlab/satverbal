@@ -192,8 +192,8 @@ function mySkillsOf_(codeN, asTeacher) {
 
   return {
     ok: true, v: 3, today: today, window: MS_.WINDOW, min_n: MS_.MIN_N, week_min: MS_.WEEK_MIN, n_all: A.length,
-    domains: doms,
-    skills: skills.map(function (o) {
+    domains: asTeacher ? doms : doms.filter(function (d) { return skills.some(function (o) { return o.d === d.d && (o.n || o.subs.some(function (s) { return s.live; })); }); }),
+    skills: skills.filter(function (o) { return asTeacher || o.n || o.subs.some(function (s) { return s.live; }); }).map(function (o) {   // SVL #4: hidden until loaded
       var x = { k: o.k, d: o.d, name: o.name, n: o.n, pct: o.pct, level: o.level, steps: o.steps, src: o.src, fd: o.fd, f_pct: o.f_pct,
                 by: o.by, gain: o.gain,
                 subs: o.subs.map(function (s) { var y = { ss: s.ss, name: s.name, n: s.n, pct: s.pct, live: s.live }; if (asTeacher) y.sets = s.sets; return y; }) };

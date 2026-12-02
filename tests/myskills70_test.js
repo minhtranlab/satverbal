@@ -71,7 +71,7 @@ console.log('[server: v3 position, gains, focus]');
   tag('FXQ7', 'Misread A Detail'); tag('FXQ8', 'Misread A Detail'); tag('FXQ10', 'Not A Mistake');
   d = G.call('mySkills', ['FX-T01']);
   check(!d.mistakes.enough && d.mistakes.n === 2, 'My mistakes: 2 tags (+ "Not A Mistake") → hidden');
-  tag('FXQ19', 'Misread A Detail'); tag('FXQ34', 'Careless Calculation');
+  tag('FXQ19', 'Misread A Detail'); tag('FXQ34', 'Careless / Rushed');
   d = G.call('mySkills', ['FX-T01']);
   check(d.mistakes.enough && d.mistakes.types[0].t === 'Misread A Detail' && d.mistakes.types[0].n === 3, 'from 3 tags: Misread 3 on top');
 }
@@ -140,7 +140,7 @@ console.log('[server: practice by sub-skill]');
       check(/^\+3$/.test(await page.$eval('#ms-map .ms-lrow[data-k="RC.B"] .ms-lg', e => e.textContent)) && (await page.$$('#ms-map .ms-lrow[data-k="RC.B"] .ms-lad i.up')).length === 3, dev + ': RC.B gained 3 blocks this week: 3 green blocks + "+3"');
       const fx = await page.$eval('#ms-focus', e => e.innerText);
       check(/\d+% at (Easy|Medium|Hard)/.test(fx) || (!(await page.$('#ms-focus .ms-frow')) && /Nothing below 80% yet/.test(fx)), dev + ': Focus "n% at Medium" (' + fx.replace(/\s+/g, ' ') + ')');
-      check(!/\b[EMH][123]\b/.test(await page.$eval('#ms-map', e => e.innerText)) && (await page.$$('#ms-map .ms-pr')).length === 10, dev + ': no "M2 / H1" text; a Practise button on each of the 10 rows');
+      check(!/\b[EMH][123]\b/.test(await page.$eval('#ms-map', e => e.innerText)) && (await page.$$('#ms-map .ms-pr')).length === (await page.$$('#ms-map .ms-lrow')).length && (await page.$$('#ms-map .ms-pr')).length >= 2, dev + ': no "M2 / H1" text; a Practise button on each skill row the student sees (' + (await page.$$('#ms-map .ms-pr')).length + ', hidden: no live item, no answer)');
       await full(page, 'ms70_skills' + tag);
       if (dev === 'desktop1280') {
         await page.click('[data-ms-vs="30"]'); await sleep(100);

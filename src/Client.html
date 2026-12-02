@@ -438,7 +438,7 @@
             '<button type="button" class="hz-btn" id="btn-start">Start ' + nOn + ' questions</button></div>' +
             (fresh ? '<p class="sm-new"><button type="button" class="hz-link" id="btn-keepset">Keep my unfinished set</button></p>' : '');
       box.innerHTML = '<div class="sm-col sm-c1"><p class="sm-colh">Area</p>' + r.domains.map(function (x, i) {
-          return '<button type="button" class="sm-it' + (x === d ? ' cur' : '') + '" data-d="' + i + '"><span class="n">' + esc(x.name) + '</span><span class="cnt">' + x.fresh + ' new</span></button>'; }).join('') + '</div>' +
+          return '<button type="button" class="sm-it' + (x === d ? ' cur' : '') + '" data-d="' + i + '" data-dc="' + esc(x.domain) + '"><span class="n">' + esc(x.name) + '</span><span class="cnt">' + x.fresh + ' new</span></button>'; }).join('') + '</div>' +
         '<div class="sm-col sm-c2"><p class="sm-colh">Skill</p>' + d.skills.map(function (x) {
           var un = openSetOf(r, 'practice', x.skill);
           return '<button type="button" class="sm-it sk' + (x === k ? ' cur' : '') + (x.live ? '' : ' off') + '" data-k="' + esc(x.skill) + '">' + dot(x.dot) + '<span>' + esc(x.name) + (un ? ' <em class="sm-unf">unfinished</em>' : '') + '</span><span class="cnt">' + (x.live ? x.fresh + ' new' : 'none yet') + '</span></button>'; }).join('') + '</div>' +

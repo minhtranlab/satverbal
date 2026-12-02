@@ -118,7 +118,7 @@ const T = 'TEACH-FX-9';
     rs = cv('all');
     check(row(rs, q1).gone && !row(rs, q1).gone_old, 'All time → listed again');
 
-    G().fresh(); G().call('tagMistake', [T, c.set_id, q0, 'Careless Calculation', '']);   // FX-T03's new wrong answer tagged → q0 gone over again
+    G().fresh(); G().call('tagMistake', [T, c.set_id, q0, 'Careless / Rushed', '']);   // FX-T03's new wrong answer tagged → q0 gone over again
     rs = cv('d30'); check(row(rs, q0).gone && !row(rs, q0).gone_old, 'tag the new wrong answer → gone over again');
     console.log('[class list on the page]');
     const p2 = (await E.newPage('desktop1280')).page;
@@ -141,7 +141,7 @@ const T = 'TEACH-FX-9';
     console.log('[student test screen: no blank paper]');
     { const sp = (await E.newPage('ipad')).page;
       await H.login(sp, E.url, 'FX-T01'); await sp.waitForSelector('#picker .sm-it');
-      await sp.click('#picker [data-d="2"]'); await sp.click('#picker [data-k="RX.B"]'); await sp.click('#picker [data-n="5"]'); await sp.click('#btn-start');
+      await sp.click('#picker [data-dc="RX"]'); await sp.click('#picker [data-k="RX.B"]'); await sp.click('#picker [data-n="5"]'); await sp.click('#btn-start');
       await sp.waitForSelector('#btn-begin'); await sp.click('#btn-begin'); await sp.waitForSelector('#qwrap .q.on');
       const st = await sp.evaluate(() => { const q = document.querySelector('#scr-test .q.on'), host = q.classList.contains('split') ? q.querySelector('.q-side') : q; return getComputedStyle(host, '::after').content; });
       check(st === 'none' || st === 'normal', 'student test screen: no blank paper (::after ' + st + ')'); }

@@ -5,6 +5,8 @@
 // Each figure in the uploaded JSON gets its Drive file id (drive_id); a file this tool uploaded before is replaced in place
 // (same id). The local files are never changed. Uses the clasp login in ~/.clasprc.json (scope drive.file: it only sees
 // files and folders it created itself). NEVER put library files in the repo: they hold questions + answer keys.
+// SVL #4: when <data/library>/private/rationales/<BATCH>.json exists, its College Board explanations go to rationales/<BATCH>.json
+// (TEACHER ONLY: only rationale_html per qid; the server reads it in teacher functions only, never in a student payload).
 // Afterwards the Sheet picks the batch up at the next deploy, or in the Apps Script editor: run syncLibrary.
 import fs from 'fs'; import os from 'os'; import path from 'path';
 
@@ -57,7 +59,7 @@ async function put(name, parent, mime, body) {
   return r.id;
 }
 
-const qFolder = await folder('questions', LIBRARY_FOLDER), fRoot = await folder('figures', LIBRARY_FOLDER);
+const qFolder = await folder('questions', LIBRARY_FOLDER), fRoot = await folder('figures', LIBRARY_FOLDER), rFolder = await folder('rationales', LIBRARY_FOLDER);
 for (const batch of batches) {
   const file = path.join(lib, 'questions', batch + '.json');
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -73,4 +75,12 @@ for (const batch of batches) {
   data.uploaded_at = new Date().toISOString();
   const id = await put(batch + '.json', qFolder, 'application/json', JSON.stringify(data));
   console.log(`${dry ? '[dry] ' : ''}${batch}: ${data.questions.length} questions, ${nFig} figures → questions/${batch}.json (id ${id})`);
+  const rf = [path.join(lib, 'private', 'rationales', batch + '.json'), path.join(lib, 'rationales', batch + '.json')].find(p => fs.existsSync(p));
+  if (rf) {
+    const R = JSON.parse(fs.readFileSync(rf, 'utf8')), items = {};
+    const qids = new Set(data.questions.map(x => x.qid));
+    for (const [qid, x] of Object.entries(R.items || {})) { if (qids.has(qid) && x.rationale_html) items[qid] = { rationale_html: x.rationale_html }; }
+    const rid = await put(batch + '.json', rFolder, 'application/json', JSON.stringify({ batch, private: 'TEACHER ONLY — College Board explanations', items }));
+    console.log(`${dry ? '[dry] ' : ''}${batch}: ${Object.keys(items).length} teacher-only explanations → rationales/${batch}.json (id ${rid})`);
+  }
 }

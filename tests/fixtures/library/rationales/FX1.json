@@ -1,0 +1,30 @@
+{
+ "batch": "FX1",
+ "private": "TEACHER ONLY (made-up fixture)",
+ "items": {
+  "FX1-001": {
+   "rationale_html": "<p>Made-up explanation FX1-001: choice C fits the text.</p>"
+  },
+  "FX1-002": {
+   "rationale_html": "<p>Made-up explanation FX1-002: choice B fits the text.</p>"
+  },
+  "FX1-003": {
+   "rationale_html": "<p>Made-up explanation FX1-003: choice B fits the text.</p>"
+  },
+  "FX1-004": {
+   "rationale_html": "<p>Made-up explanation FX1-004: choice A fits the text.</p>"
+  },
+  "FX1-005": {
+   "rationale_html": "<p>Made-up explanation FX1-005: choice D fits the text.</p>"
+  },
+  "FX1-006": {
+   "rationale_html": "<p>Made-up explanation FX1-006: choice C fits the text.</p>"
+  },
+  "FX1-007": {
+   "rationale_html": "<p>Made-up explanation FX1-007: choice C fits the text.</p>"
+  },
+  "FX1-008": {
+   "rationale_html": "<p>Made-up explanation FX1-008: choice A fits the text.</p>"
+  }
+ }
+}

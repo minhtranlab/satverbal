@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.1.0 (2026-12-02, first SAT Verbal Lib: the SAT Math Lib v0.21.2 engine, passage left / question right, MCQ only, R skills)';
+var APP_VERSION = 'v0.2.0 (2026-12-02, first real library: 1,419 College Board items (SEC, EOI, CAS), teacher-only CB explanations, Verbal mistake types)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -292,7 +292,7 @@ var SETTINGS_DEFAULTS_ = {
   probes_per_set: 1, standin_min: 3, strong_r: 0.85, block_days: 7, retry_wait_days: 2, progress_dot_min: 3,
   dot_green: 0.8, dot_amber: 0.5, guess_min_time_sec: 15, fast_ratio: 0.5, slow_ratio: 1.5,
   mistake_placeholder: '— choose a mistake type —',
-  mistake_types: "Concept Gap; Didn't Understand The Question; Misread A Detail; Careless Calculation; Wrong Input/Format; Others; Not A Mistake",
+  mistake_types: "Concept Gap; Didn't Understand The Question; Misread A Detail; Unknown Word; Fell For A Trap; Careless / Rushed; Others; Not A Mistake",   // Minh 02/12 (SVL #4)
   ask_note_max: 200,
   // #48 leaving the window (recorded for the teacher; students are not told — SVL has no placement test yet)
   away_min_sec: 2, away_flag_sec: 20, away_notice_placement: 'Yes',
@@ -1129,7 +1129,8 @@ function teacherReview(code, setId) {
 /** #62 the keys (+ accepted forms, CB explanation) of a go-over set — ONLY in the teacher's go-over payloads (requireTeacher_ first). */
 function goKeys_(qids) {
   var out = {};
-  libQuestions_(qids).forEach(function (q) { out[q.qid] = { key: keyShow_(q), type: q.type || 'mcq', rationale_html: q.rationale_html || '', cb_id: (q.source || {}).cb_question_id || '' }; });
+  var qs = libQuestions_(qids), rat = libRationales_(qs.map(function (q) { return q.qid; }));   // SVL #4: rationales from the teacher-only files
+  qs.forEach(function (q) { out[q.qid] = { key: keyShow_(q), type: q.type || 'mcq', rationale_html: rat[q.qid] || '', cb_id: (q.source || {}).cb_question_id || '' }; });
   return out;
 }
 /** #50 go-over: what the teacher needs next to a question — never its key. Level (with the override), the CB label,
@@ -1167,7 +1168,7 @@ function teacherKey(code, qid) {
   requireTeacher_(code);
   var q = libQuestions_([String(qid)])[0];
   if (!q) throw new Error('FORM: Question not found in the library.');
-  return { ok: true, qid: q.qid, type: q.type || 'mcq', key: keyShow_(q), rationale_html: q.rationale_html || '', cb_id: (q.source || {}).cb_question_id || '' };
+  return { ok: true, qid: q.qid, type: q.type || 'mcq', key: keyShow_(q), rationale_html: libRationales_([q.qid])[q.qid] || '', cb_id: (q.source || {}).cb_question_id || '' };
 }
 /** #50 the teacher's level for a question (go-over screen): Item_Overrides, one row per qid, last write wins, history in log.
  *  The Drive files are never edited. Undo = the same call with the old level. */

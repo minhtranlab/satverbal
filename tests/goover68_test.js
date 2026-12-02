@@ -60,7 +60,7 @@ console.log('[server: a tag resolves the open Ask; its Undo opens it again]');
         const pos = await page.evaluate(() => { const m = document.querySelector('.go-mk').getBoundingClientRect(), d = document.querySelector('#go-det').getBoundingClientRect(), v = document.querySelector('#view-bar').getBoundingClientRect(); return m.right <= d.left + 2 && Math.abs(m.top + m.height / 2 - d.top - d.height / 2) < 6 && m.top >= v.top - 2 && m.bottom <= v.bottom + 2; });
         check(pos && /Mistake/.test(await page.$eval('.go-mk', e => e.innerText)), 'top bar: "Mistake [select]" right before Details');
         const opts = await page.$$eval('#go-mt option', a => a.map(o => o.value));
-        check(opts.length === 8 && opts[0] === '', 'placeholder + the 7 mistake types from Settings');
+        check(opts.length === 9 && opts[0] === '', 'placeholder + the 8 Verbal mistake types from Settings');
         await page.selectOption('#go-mt', 'Concept Gap');
         await page.waitForSelector('.go-mk-ok'); await page.waitForFunction(() => window.SMLX && SMLX.WQ.list.length === 0);
         G().fresh(); let r = row(G(), s1.set_id, q[0]);

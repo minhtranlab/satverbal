@@ -67,7 +67,7 @@ console.log('[server: one key at a time (Fix)]');
     console.log('[Back / Backspace / Exit]');
     await page.goBack(); await sleep(300);
     check(await page.$('#scr-home.on') && await hash() === '#home', 'Back on the home page: stays in the app');
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#picker [data-n="5"]');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#picker [data-n="5"]');
     await page.click('#btn-start'); await page.waitForSelector('#btn-begin'); await page.click('#btn-begin');
     await page.waitForSelector('#qwrap .q.on'); await waitMath(page);
     check(await hash() === '#set', 'in a set = #set');

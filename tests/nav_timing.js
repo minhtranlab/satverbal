@@ -25,7 +25,7 @@ const TAG = process.argv[2] || 'run', LAT = Number(process.argv[3] || 2500);
       else await (await box.$('.ch-row[data-l="' + (right ? k : ['A', 'B', 'C', 'D'].find(l => l !== k)) + '"] .ch')).click();
     };
     // practice by skill
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#picker [data-n="5"]');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#picker [data-n="5"]');
     await t('practice: Start → first screen', async () => { await page.click('#btn-start'); await page.waitForSelector('#btn-begin', { timeout: 30000 }); });
     await page.click('#btn-begin'); await page.waitForSelector('#qwrap .q.on');
     await answerOn(false); await nextQ('practice: Next → next question');

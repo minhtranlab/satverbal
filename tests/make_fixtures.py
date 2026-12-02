@@ -155,3 +155,8 @@ for b, title, qs in [('FX2', 'Fixture 2 (made-up, adaptive)', fx2()), ('FX3', 'F
               open(os.path.join(LIB, 'questions', b + '.json'), 'w'), indent=1, ensure_ascii=False)
     print('%s: %d made-up questions' % (b, len(qs)))
 fig_bars(os.path.join(LIB, 'figures', 'FX1', 'FX1-003_f1.png'))
+# SVL #4: made-up teacher-only explanations (the real ones: rationales/<BATCH>.json on the private Drive, never here)
+os.makedirs(os.path.join(LIB, 'rationales'), exist_ok=True)
+json.dump({'batch': 'FX1', 'private': 'TEACHER ONLY (made-up fixture)',
+           'items': {q['qid']: {'rationale_html': '<p>Made-up explanation %s: choice %s fits the text.</p>' % (q['qid'], q['key'])} for q in Q}},
+          open(os.path.join(LIB, 'rationales', 'FX1.json'), 'w'), indent=1)

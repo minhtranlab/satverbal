@@ -5,6 +5,9 @@
  *   questions/<BATCH>.json        one file per batch (schema: Intake's data/library/SCHEMA.md) — text only, keys included
  *   figures/<BATCH>/<qid>_f<n>.png the figure images; each figure in the JSON carries its Drive file id (drive_id),
  *                                  written by tools/upload_library.mjs
+ *   rationales/<BATCH>.json       SVL #4: College Board explanations, TEACHER ONLY ({items: {qid: {rationale_html, …}}}). Read
+ *                                  only by libRationales_(), which only teacher functions call (go-over keys, Show answer,
+ *                                  Practise with teacher Control). Never merged into a question object.
  * Server only: batch text and figure bytes are cached in CacheService (chunks ≤ 90 000 chars, 6 h, keyed by file id +
  * last-updated time). A question reaches a browser only inside getSet / getFigures / getReview of a signed-in student's
  * own set, through clientQuestion_() (Code.gs) — never the key, accepted forms, tags, source, rationale.
@@ -18,6 +21,7 @@
 
 var LIB_QUESTIONS_FOLDER = 'questions';
 var LIB_FIGURES_FOLDER = 'figures';
+var LIB_RATIONALES_FOLDER = 'rationales';      // SVL #4 teacher-only CB explanations
 var CACHE_CHUNK = 90000;
 
 /* ---------------- cache helpers ---------------- */
@@ -79,6 +83,45 @@ function libBatch_(batch) {
   var data = JSON.parse(text);
   if (String(data.batch) !== batch) throw new Error('Library file ' + batch + '.json holds batch ' + data.batch);
   return (_batch[batch] = data);
+}
+
+/** SVL #4: {qid: rationale_html} for the given qids — TEACHER ONLY (callers check requireTeacher_ first). File per batch in
+ *  rationales/<BATCH>.json, cached like a batch file (key = file id + last update). Missing file / item → ''. */
+var _ratIdx = null, _ratB = {};
+function libRationales_(qids) {
+  var out = {};
+  if (!qids || !qids.length) return out;
+  if (!_ratIdx) {
+    var cache = CacheService.getScriptCache(), hit = cache.get('svl_rat_idx');
+    if (hit) _ratIdx = JSON.parse(hit);
+    else {
+      _ratIdx = {};
+      try {
+        var fit = DriveApp.getFolderById(LIBRARY_FOLDER_ID).getFoldersByName(LIB_RATIONALES_FOLDER);
+        while (fit.hasNext()) {
+          var it = fit.next().getFiles();
+          while (it.hasNext()) {
+            var f = it.next(), m = /^([A-Za-z0-9][A-Za-z0-9_-]*)\.json$/.exec(f.getName());
+            if (m && !f.isTrashed()) _ratIdx[m[1]] = f.getId() + '|' + f.getLastUpdated().getTime();
+          }
+        }
+        cache.put('svl_rat_idx', JSON.stringify(_ratIdx), 600);
+      } catch (e) { console.error('RATIONALES FOLDER NOT READABLE: ' + e); }
+    }
+  }
+  var byQ = {}; questionRows_().forEach(function (r) { byQ[String(r.qid)] = String(r.batch); });
+  qids.forEach(function (qid) {
+    var b = byQ[String(qid)], ref = b && _ratIdx[b];
+    if (!ref) { out[qid] = ''; return; }
+    if (!_ratB[b]) {
+      var base = 'svl_r_' + ref.replace(/[^A-Za-z0-9]/g, '_'), text = cacheGetBig_(base);
+      if (text === null) { text = DriveApp.getFileById(ref.split('|')[0]).getBlob().getDataAsString('UTF-8'); cachePutBig_(base, text); }
+      _ratB[b] = (JSON.parse(text) || {}).items || {};
+    }
+    var x = _ratB[b][String(qid)] || {};
+    out[qid] = String(x.rationale_html || '');
+  });
+  return out;
 }
 
 /** Questions by qid, in the given order, keys from the Questions tab where Minh typed one (Sheet wins). Unknown qids are skipped. */

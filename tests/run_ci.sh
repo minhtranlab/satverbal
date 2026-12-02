@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 bash setup.sh
 run() { echo "::group::$*"; env "$@"; echo "::endgroup::"; }
 run node no_leak_test.js      # repo holds no question data / keys / secrets
+run node verbal4_test.js      # SVL #4: CB explanations teacher only, hidden 0-live skills, v0.2 defaults, payload whitelist
 run node verbal3_test.js      # SVL #3: R skills + profile, MCQ only, passage left / question right, no Math tools, English only
 run node set_test.js          # Sheet update, library loader, login, home, set, whitelist, figures, submit, result, review, teacher
 run node practice_test.js     # adaptive selection + Levels, fix tries, Review, Ask teacher, short codes

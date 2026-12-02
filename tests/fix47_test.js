@@ -46,7 +46,7 @@ console.log('[server]');
 
     console.log('[picker: default 5, unfinished set]');
     await H.login(page, E.url, 'FX-T01'); await page.waitForSelector('#picker .sm-it');
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]');
     check(/^Start 5 questions$/.test(await page.$eval('#btn-start', e => e.textContent)) && await page.$eval('#picker [data-n="5"]', e => e.classList.contains('on')), 'fresh skill: 5 picked by default, "Start 5 questions"');
     await page.click('#btn-start'); await begin();
     check(/of 5/.test(await page.$eval('#nav-label', e => e.textContent)), 'Start 5 questions → a 5-question set');
@@ -55,7 +55,7 @@ console.log('[server]');
     for (let i = 0; i < 2; i++) { await (await page.$('#qwrap .q.on .ch, #qwrap .q.on .spr-in')).click().catch(() => {}); const sp = await page.$('#qwrap .q.on .spr-in'); if (sp) await sp.fill('7'); await page.click('#btn-next'); await sleep(150); }
     await page.click('#btn-exit'); await page.waitForSelector('#modal-root.on'); await page.click('#modal-root .btns button:last-child');
     await page.waitForSelector('#picker .sm-it'); await page.waitForSelector('#wq-dot.ok', { timeout: 15000 }); await sleep(800);
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]');
     await page.waitForSelector('#btn-cont');
     const cont = await page.$eval('#btn-cont', e => e.textContent), done = await page.$eval('.sm-contn', e => e.textContent);
     check(cont === 'Continue 5-question set' && /2\/5 done/.test(done) && !(await page.$('#picker [data-n]')) && await page.$('#btn-newset'), 'unfinished set: "' + cont + '" · ' + done + ' · "Start a new set instead" (no size buttons)');
@@ -78,7 +78,7 @@ console.log('[server]');
     E.st.gas.sheets.Sets.rows.forEach(r => { if (r[0] === curOpen.set_id) { const i = E.st.gas.sheets.Sets.rows[0].indexOf('n'); r[i] = 10; } });
     E.st.gas.fresh(); E.st.gas.ctx.CacheService.getScriptCache().put('smlv__epoch', 'e' + Date.now(), 600);
     await page.evaluate(() => { const o = (window.SML && window.SML.home && window.SML.home.open) || []; o.length = 0; });
-    await page.click('#picker [data-d="1"]'); await page.click('#picker [data-d="0"]'); await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]');
+    await page.click('#picker [data-dc="RI"]'); await page.click('#picker [data-dc="RI"]'); await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]');
     if (await page.$('#btn-start')) {
       await page.click('#btn-start'); await page.waitForSelector('#modal-root.on');
       const m = await page.$eval('#modal-root', e => e.innerText);

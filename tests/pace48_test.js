@@ -75,7 +75,7 @@ console.log('[server: practice tells the student nothing]');
     console.log('[browser: practice — recorded silently]');
     const { page } = await E.newPage('desktop1280');
     await H.login(page, E.url, 'FX-T01'); await page.waitForSelector('#picker .sm-it');
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#btn-start');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]'); await page.click('#btn-start');
     await page.waitForSelector('#btn-begin'); await page.click('#btn-begin'); await page.waitForSelector('#qwrap .q.on'); await waitMath(page);
     check(!/leave/i.test(await page.$eval('#v-directions', e => e.innerText).catch(() => '')), 'practice start screen: no line about leaving');
     await leave(page, 1000, false);

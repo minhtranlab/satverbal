@@ -12,7 +12,7 @@ console.log('[server]');
 {
   const G = makeGas(), C = G.ctx;
   const sk = C.SKILLS_, doms = [...new Set(sk.map(r => r.domain))], skills = [...new Set(sk.map(r => r.skill))];
-  check(doms.join() === 'RI,RC,RX,RG' && skills.length === 10 && sk.length === 40, 'skills: 4 domains (RI RC RX RG) · 10 skills · 40 sub-skills');
+  check(doms.join() === 'RI,RC,RX,RG' && skills.length === 10 && sk.length === 41, 'skills: 4 domains (RI RC RX RG) · 10 skills · 41 sub-skills (v1.1 + the new Boundaries one)');
   const names = [...new Set(sk.map(r => r.skill_name))];
   check(['Central Ideas and Details', 'Command of Evidence', 'Inferences', 'Words in Context', 'Text Structure and Purpose', 'Cross-Text Connections',
     'Rhetorical Synthesis', 'Transitions', 'Boundaries', 'Form, Structure, and Sense'].every(n => names.includes(n)), 'skill names exactly like the College Board website');
@@ -20,9 +20,10 @@ console.log('[server]');
   check(sk.every(r => /^R[ICXG]\.[A-C](\.\d+)?$/.test(r.subskill) && r.subskill.startsWith(r.skill + '.') && r.skill.startsWith(r.domain + '.')), 'codes: domain RI… → skill RI.A → sub-skill RI.A.1 (never H / P / Q / S)');
   const prof = C.SKILL_PROFILE_DEFAULTS_;
   check(prof.length === 10 && prof.reduce((a, p) => a + p[2], 0) === 100 && prof.find(p => p[0] === 'RC.C')[1] === 'M,H', 'Skill_Profile defaults: 10 rows, weights 100, Cross-Text M,H only');
+  check(sk.some(r => r.subskill === 'RG.A.6'), 'the new Boundaries sub-skill RG.A.6 (🧭 #12)');
   const tn = C.TIME_NORMS_DEFAULT_.slice(1);
-  check(tn.every(r => r[0] === 'RW' && r[3] === 'mcq') && skills.every(k => ['E', 'M', 'H'].every(d => tn.some(r => r[1] === k && r[2] === d))), 'Time_Norms: RW rows for every skill × E / M / H (+ "*")');
-  check(C.timeNormFor_('mcq', 'E', 'RG.A').target === 30 && C.timeNormFor_('mcq', 'H', 'RC.C').target === 115 && C.timeNormFor_('mcq', 'M', 'ZZ').target === 60, 'time norm by skill (Boundaries E 30 s · Cross-Text H 115 s), else the "*" row');
+  check(tn.length === 3 && tn.every(r => r[0] === 'RW' && r[1] === '*' && r[4] === '71' && r[5] === '36' && r[6] === '107'), 'Time_Norms: 71 s for every skill, fast 36 / slow 107 (SVL #4)');
+  check(C.timeNormFor_('mcq', 'E', 'RG.A').target === 71 && C.timeNormFor_('mcq', 'H', 'RC.C').slow === 107, 'time norm: the "*" row for every skill (a skill row in the tab would still win)');
   check(C.isCorrect_({ type: 'mcq', key: 'B' }, 'b') && !C.isCorrect_({ type: 'mcq', key: 'B' }, 'C') && C.cleanAnswer_({ type: 'mcq', choices: [{ label: 'A' }, { label: 'B' }] }, '3/4') === null, 'grading: multiple choice only (a typed "3/4" is not an answer)');
   check(typeof C.sprCorrect_ === 'undefined' && typeof C.plRoute_ === 'undefined' && typeof C.modBuild_ === 'undefined' && typeof C.bookSpec_ === 'undefined' && typeof C.desmosKey_ === 'undefined',
     'Math-only parts dropped (grid-in, placement, module, book, Desmos)');
@@ -36,7 +37,7 @@ console.log('[server]');
   check(!tabs.some(t => /Placement|Modules|Item_Forms|Book_|Gridin_/.test(t)) && tabs.includes('Teacher_Sessions'), 'Sheet tabs: no Math-only tabs; Practise with teacher kept');
   const qp = G.call('questionPanel', [T, 'RE9101']);
   check(qp.ok && qp.q.qid === 'FX1-001', 'teacher search by an SVL short code (RE9101) finds the question');
-  check(C.APP_VERSION.indexOf('v0.1.0') === 0 && C.SHEET_ID !== undefined, 'APP_VERSION v0.1.0');
+  check(/^v0\.\d+\.\d+ \(/.test(C.APP_VERSION), 'APP_VERSION ' + C.APP_VERSION.split(' ')[0]);
 }
 
 (async () => {
@@ -46,9 +47,9 @@ console.log('[server]');
     const { page } = await E.newPage('desktop1280');
     await H.login(page, E.url, 'FX-T01'); await page.waitForSelector('#picker .sm-it');
     const areas = await page.$$eval('#picker .sm-c1 .sm-it .n', a => a.map(e => e.textContent));
-    check(areas.join('|') === 'Information and Ideas|Craft and Structure|Expression of Ideas|Standard English Conventions', 'home: the 4 areas (' + areas.join(' · ') + ')');
+    check(areas.join('|') === 'Information and Ideas|Expression of Ideas', 'home: the areas with live questions, College Board names (' + areas.join(' · ') + ')');
     check(/SAT Verbal Lib/.test(await page.$eval('#scr-home', e => e.innerText)) && !/SAT Math/.test(await page.evaluate(() => document.body.innerText)), 'the name is SAT Verbal Lib; "SAT Math" nowhere');
-    await page.click('#picker [data-d="2"]'); await page.click('#picker [data-k="RX.B"]');
+    await page.click('#picker [data-dc="RX"]'); await page.click('#picker [data-k="RX.B"]');
     await shot(page, 'svl3_home');
     check(!(await page.$('script[src*="mathjax"], script[src*="desmos"], script[src*="mathquill"]')), 'no math library on the page');
     await page.click('#btn-start'); await page.waitForSelector('#btn-begin'); await page.click('#btn-begin'); await page.waitForSelector('#qwrap .q.on');
@@ -97,7 +98,7 @@ console.log('[server]');
     console.log('[iPad]');
     const { page: ip } = await E.newPage('ipad');
     await H.login(ip, E.url, 'FX-T03'); await ip.waitForSelector('#picker .sm-it');
-    await ip.tap('#picker [data-d="2"]'); await ip.tap('#picker [data-k="RX.B"]'); await ip.tap('#btn-start'); await ip.waitForSelector('#btn-begin'); await ip.tap('#btn-begin');
+    await ip.tap('#picker [data-dc="RX"]'); await ip.tap('#picker [data-k="RX.B"]'); await ip.tap('#btn-start'); await ip.waitForSelector('#btn-begin'); await ip.tap('#btn-begin');
     await ip.waitForSelector('#qwrap .q.on.split'); await sleep(300);
     check(await ip.evaluate(() => document.querySelector('#qwrap .q.on .q-side').getBoundingClientRect().right <= innerWidth + 1), 'iPad: both panes on screen');
     await shot(ip, 'svl3_ipad_split');

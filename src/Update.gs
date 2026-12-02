@@ -44,7 +44,7 @@ function currentStamp_() {
 function doUpdate_() {
   var steps = [['tabs', ensureTabs_], ['settings', ensureSettingsRows_], ['texts', syncSheetTexts_], ['time norms', ensureTimeNorms_],
                ['skills', syncSkills_], ['skill profile', ensureSkillProfile_], ['library', syncLibrary_], ['students', syncStudents_], ['tags', syncTaggedReview_], ['asks backfill', backfillAskTags_],
-               ['dropdown', ensureMistakeDropdown_], ['check', checkSheet_], ['cache', flushTabCache_]];
+               ['svl v0.2 defaults', svlV02Defaults_], ['dropdown', ensureMistakeDropdown_], ['check', checkSheet_], ['cache', flushTabCache_]];
   var notes = [], failed = 0, log = [];
   _forceFresh = true; _readMode = 'fresh'; _tables = {};               // the update reads and writes the Sheet itself (row numbers)
   steps.forEach(function (s) {
@@ -62,4 +62,27 @@ function writeStamp_(line) {
   var cur = currentStamp_();
   var fields = { key: UPDATE_SETTING, value: txt_(stamp_()), meaning: SETTING_MEANINGS_.code_version + ' Last run: ' + line.slice(0, 1500) };
   if (cur._row) updateRow_('Settings', cur._row, fields); else appendObjects_('Settings', [fields]);
+}
+
+/** SVL #4 (v0.2): two defaults changed after the Sheet was made (v0.1). Each one is replaced only while it still holds the
+ *  v0.1 content (an edit by Minh is kept). Safe to repeat. */
+var SVL_V01_MISTAKES_ = "Concept Gap; Didn't Understand The Question; Misread A Detail; Careless Calculation; Wrong Input/Format; Others; Not A Mistake";
+function svlV02Defaults_() {
+  var notes = [];
+  var row = readTable_('Settings').rows.filter(function (r) { return String(r.key).trim() === 'mistake_types'; })[0];
+  if (row && String(row.value).trim() === SVL_V01_MISTAKES_) {
+    updateRow_('Settings', row._row, { value: SETTINGS_DEFAULTS_.mistake_types }); notes.push('mistake types: Verbal list');
+  }
+  var sh = ss_().getSheetByName(TIME_NORMS_TAB);
+  if (sh && sh.getLastRow() > 1) {
+    var v = sh.getRange(2, 1, sh.getLastRow() - 1, 2).getValues();
+    var v01 = v.length === 33 && v.every(function (r) { return String(r[0]) === 'RW' && /^(R[ICXG]\.[A-C]|\*)$/.test(String(r[1])); });
+    if (v01) {
+      sh.getRange(2, 1, sh.getLastRow() - 1, sh.getLastColumn()).clearContent();
+      var rows = TIME_NORMS_DEFAULT_.slice(1).map(function (r) { return r.map(function (x, j) { return j >= 4 ? Number(x) : x; }); });
+      sh.getRange(2, 1, rows.length, rows[0].length).setValues(rows);
+      _timeNorms = null; notes.push('time norms: 71 s for every skill');
+    }
+  }
+  return notes.join(', ') || 'v0.2 defaults: nothing to change';
 }

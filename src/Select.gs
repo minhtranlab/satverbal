@@ -511,6 +511,10 @@ function homeData(code) {
     }
   });
   domains.forEach(function (d) { delete d._s; });
+  // SVL #4: a skill with no live question is hidden from students until its batch is loaded (Batches live = Yes); an area with
+  // no such skill too. The teacher page keeps every skill.
+  domains.forEach(function (d) { d.skills = d.skills.filter(function (k) { return k.live > 0; }); });
+  domains = domains.filter(function (d) { return d.skills.length; });
   var sets = readTable_('Sets').rows.filter(function (s) { return normCode_(s.student_code) === codeN && !isHidden_(s); });
   var plSet = {}; sets.forEach(function (s) { if (String(s.kind) === 'placement') plSet[String(s.set_id)] = 1; });
   var open = sets.filter(function (s) { return isOpenStatus_(s.status) && String(s.kind) !== 'assignment' && String(s.kind) !== 'placement' && String(s.kind) !== PWT_KIND; }).map(function (s) {

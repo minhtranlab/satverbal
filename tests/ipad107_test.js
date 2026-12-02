@@ -120,7 +120,7 @@ async function goOver(E, dev, key, qids) {
         await page.waitForSelector('#scr-test.going #go-show');
       } else {
         await H.login(page, E.url, 'FX-T01'); await page.waitForSelector('#picker .sm-it');
-        await page.tap('#picker [data-d="2"]'); await page.tap('#picker [data-k="RX.B"]'); await page.tap('#picker [data-n="5"]'); await page.tap('#btn-start');
+        await page.tap('#picker [data-dc="RX"]'); await page.tap('#picker [data-k="RX.B"]'); await page.tap('#picker [data-n="5"]'); await page.tap('#btn-start');
         await page.waitForSelector('#btn-begin'); await page.tap('#btn-begin'); await page.waitForSelector('#qwrap .q.on');
         for (let i = 0; i < 5 && !(await page.$('#qwrap .q.on.split')); i++) { await page.tap('#btn-next'); await sleep(250); }
       }

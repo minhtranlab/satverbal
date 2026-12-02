@@ -18,8 +18,8 @@ const { setup, shot, englishOnly, login, waitMath, check, summary, sleep } = req
     await page.waitForSelector('#picker .sm-it');
     await shot(page, 'e2e_home');
     check(await page.$eval('#home-hello', e => /^Hi Test\./.test(e.textContent)), 'greeting with first name');
-    check((await page.$$('#picker .sm-c1 .sm-it')).length === 4, '4 areas');
-    await page.click('#picker [data-d="2"]');                     // Expression of Ideas (the 3rd area)
+    check((await page.$$('#picker .sm-c1 .sm-it')).length === 2, 'the 2 areas with live items (FX1: Information and Ideas, Expression of Ideas)');
+    await page.click('#picker [data-dc="RX"]');                     // Expression of Ideas (the 3rd area)
     const lf = await page.$('#picker [data-k="RX.B"]');
     check(!!lf, 'Transitions in the skill column');
     await lf.click();
