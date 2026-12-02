@@ -8,7 +8,7 @@
 // Afterwards the Sheet picks the batch up at the next deploy, or in the Apps Script editor: run syncLibrary.
 import fs from 'fs'; import os from 'os'; import path from 'path';
 
-const LIBRARY_FOLDER = ''; // Drive › "SAT Verbal Lib - Library" (private) — set in SVL ticket #3 step 4
+const LIBRARY_FOLDER = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3'; // Drive › "SAT Verbal Lib - Library" (private, made by this login)
 const args = process.argv.slice(2), dry = args.includes('--dry');
 const [lib, ...batches] = args.filter(a => a !== '--dry');
 if (!lib || !batches.length) { console.error('usage: node tools/upload_library.mjs <data/library> BATCH [BATCH …] [--dry]'); process.exit(2); }

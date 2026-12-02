@@ -13,8 +13,8 @@
  * Source of truth: github.com/minhtranlab/satverbal — every push to main deploys automatically (README.md).
  */
 
-var SHEET_ID = '';                          // "SAT Verbal Lib – Data" — set when Minh has made the Sheet (ticket #3 step 4)
-var LIBRARY_FOLDER_ID = '';                  // Drive: "SAT Verbal Lib - Library" (private) — set in ticket #3 step 4
+var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
+var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
 var APP_VERSION = 'v0.1.0 (2026-12-02, first SAT Verbal Lib: the SAT Math Lib v0.21.2 engine, passage left / question right, MCQ only, R skills)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 

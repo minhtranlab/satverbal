@@ -4,7 +4,7 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const H = require('./h'); const { check, sleep } = H;
 const SITE = path.join(__dirname, '..', 'site');
-const LIVE = 'https://script.google.com/macros/s/' + (fs.readFileSync(path.join(__dirname, '..', '.deployment'), 'utf8').trim() || 'DEPLOYMENT_ID') + '/exec';   // SVL: placeholder until the first deploy
+const LIVE = 'https://script.google.com/macros/s/' + fs.readFileSync(path.join(__dirname, '..', '.deployment'), 'utf8').trim() + '/exec';   // SVL: placeholder until the first deploy
 
 console.log('[wrapper page: static]');
 const html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8');
