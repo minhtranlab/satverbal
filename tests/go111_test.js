@@ -55,11 +55,11 @@ const T = 'TEACH-FX-9';
       return { h: parseFloat(a.height), vh: sc.clientHeight, content: a.content, canvas: cv ? cv.getBoundingClientRect().height : 0, sh: (q.classList.contains('split') ? q.querySelector('.q-side') : tm).scrollHeight }; });
     check(paper.content !== 'none' && paper.h >= paper.vh * 0.95, 'Go over: one screen of blank paper under the question (' + Math.round(paper.h) + ' px; the question area is ' + paper.vh + ' px tall)');
     check(paper.canvas >= paper.sh - 2, 'the pen layer covers it (' + Math.round(paper.canvas) + ' / ' + paper.sh + ' px)');
-    await page.$eval('#tmain', e => { e.scrollTop = e.scrollHeight; }); await sleep(200);
-    const b0 = await (await page.$('#tmain canvas.pen-cv')).boundingBox();
+    await page.$eval('#scr-test .q.on .q-side', e => { e.scrollTop = e.scrollHeight; });   // SVL: the question pane of the split item await sleep(200);
+    const b0 = await (await page.$('#scr-test .q.on .q-side canvas.pen-cv')).boundingBox();
     await page.click('#pen-finger'); await sleep(100);                        // draw there with the mouse-like tap path
     await page.mouse.move(b0.x + 100, b0.y + b0.height - 150); await page.mouse.down(); for (let i = 1; i <= 8; i++) await page.mouse.move(b0.x + 100 + i * 20, b0.y + b0.height - 150); await page.mouse.up();
-    const inkLow = await page.$eval('#tmain canvas.pen-cv', c => { const r = window.devicePixelRatio || 1, d = c.getContext('2d').getImageData(0, Math.round((c.height / r - 200) * r), c.width, Math.round(100 * r)).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
+    const inkLow = await page.$eval('#scr-test .q.on .q-side canvas.pen-cv', c => { const r = window.devicePixelRatio || 1, d = c.getContext('2d').getImageData(0, Math.round((c.height / r - 200) * r), c.width, Math.round(100 * r)).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i]) n++; return n; });
     check(inkLow > 50, 'a stroke on the blank paper at the bottom (' + inkLow + ' px of ink)');
     await page.evaluate(() => { try { localStorage.removeItem('sml_finger_draws'); } catch (e) {} });
     await page.$eval('#tmain', e => { e.scrollTop = 0; });

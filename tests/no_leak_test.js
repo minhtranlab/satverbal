@@ -37,6 +37,9 @@ for (const f of files) {
     if (/stem_html|passage_html|"key"\s*:|data:image\/|TEST-[A-Z0-9]{6}/.test(s)) bad(f, 'question data / key / figure / student code on the Pages site');
     if ((s.match(/https?:\/\/[^\s"'<>)]+/g) || []).some(u => !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$|^http:\/\/www\.w3\.org\//.test(u))) bad(f, 'the Pages site loads something other than the app link');
   }
+  // 2c. SVL: passages / explanations of the real library never in the repo (only the made-up fixtures carry passage_html)
+  if (!inFixtures && f !== 'tests/no_leak_test.js' && /\\?"(passage_html|explanation_html|rationale_html|explain_vi)\\?"\s*:\s*\\?"[^"\\]{3}/.test(s)) bad(f, 'passage / explanation text in the repo');
+  if (/(^|\/)explain\/[^/]+\.json$/.test(f)) bad(f, 'private explain file (data/library/explain) in the repo');
   // 3. source shipped to Apps Script: no embedded form data
   if (f.startsWith('src/')) {
     if (/\\?"key\\?"\s*:\s*\\?["\[]/.test(s)) bad(f, 'answer key field ("key": …) in shipped source');

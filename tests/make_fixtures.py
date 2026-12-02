@@ -72,9 +72,12 @@ CHOICES = {
   'RG.B': ['is', 'are', 'were', 'have been'],
 }
 
+LONG = ''.join('<p>Made-up paragraph %d. The records describe the weather, the harvest, the names of the families who '
+               'kept the place clean, and the small repairs made each spring; none of this changes the answer, but it makes '
+               'the passage long enough to scroll inside its own pane, like a long SAT passage.</p>' % i for i in range(1, 9))
 def mcq(no, sk, ss, diff, lvl, key, figs=None, batch='FX1'):
     return {'qid': '%s-%03d' % (batch, no), 'batch': batch, 'source': {'set': batch, 'page': no}, 'type': 'mcq',
-            'stem_html': '<p>%s</p>' % STEMS[sk], 'passage_html': passage(no + 100 * int(batch[2:]), sk),
+            'stem_html': '<p>%s</p>' % STEMS[sk], 'passage_html': passage(no + 100 * int(batch[2:]), sk) + (LONG if batch == 'FX1' and no in (1, 2, 4) else ''),
             'figures': figs or [], 'choices': [{'label': l, 'html': h} for l, h in zip('ABCD', CHOICES[sk])], 'key_source': key, 'key': key, 'accepted': [],
             'tags': {'domain': sk.split('.')[0], 'skill': sk, 'subskill': ss, 'subskill2': '', 'difficulty': diff, 'level': lvl, 'tag_status': 'est'},
             'twin_group': None, 'flags': [], 'status': 'keep', 'version': 'A', 'version_of': None, 'transcription_notes': 'made-up fixture'}

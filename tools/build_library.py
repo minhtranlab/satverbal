@@ -8,7 +8,7 @@ exist (and are not huge), no source names / watermarks in any text. Exit code 1 
 import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SK = json.loads(re.search(r'var SKILLS_ = (\[.*\]);', open(os.path.join(HERE, '..', 'src', 'Skills.gs'), encoding='utf-8').read(), re.S).group(1))
+SK = json.loads(re.search(r'var SKILLS_ = (\[.*?\]);\n', open(os.path.join(HERE, '..', 'src', 'Skills.gs'), encoding='utf-8').read(), re.S).group(1))
 SKILLS = {r['skill'] for r in SK}
 SUBS = {r['subskill'] for r in SK if r['subskill']}
 BANNED = re.compile(r'dsatuz|@DSAT|stewiesat|flashsat|www\.|\.com\b', re.I)
@@ -33,6 +33,7 @@ def check_batch(lib, batch):
             if str(q.get('key', '')).upper() not in labels: e('key %r not a choice' % q.get('key'))
         elif t == 'spr':
             counts['spr'] += 1
+            e('grid-in (spr): SVL is multiple choice only')
             if q.get('choices'): e('spr with choices')
             if not str(q.get('key', '')).strip(): e('spr without key')
             if not q.get('accepted'): warns.append('%s: spr without accepted list (only the key is graded)' % qid)

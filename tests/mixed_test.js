@@ -58,12 +58,12 @@ check(row.level_at_start === 'E' && row.slots.split(',').length === 5, 'new stud
 console.log('Codes: teacher only');
 G.fresh();
 const t = G.call('getSet', ['FX-T01', sp.set_id, {}]);
-check(t.questions.every(x => !('code' in x)) && !/"code"\s*:\s*"[EMH]\d/.test(JSON.stringify(t)), 'student set payload: no short code');
+check(t.questions.every(x => !('code' in x)) && !/"code"\s*:\s*"R?[EMH]\d/.test(JSON.stringify(t)), 'student set payload: no short code');
 const fq = t.questions[1].qid;
 doSet('FX-T01', sp.set_id, () => 'wrong', { [fq]: 'help' });
 G.fresh();
 const rv = G.call('getReview', ['FX-T01', sp.set_id]), fx = G.call('getFix', ['FX-T01', sp.set_id]), res = G.call('getResult', ['FX-T01', sp.set_id]), home = G.call('homeData', ['FX-T01']);
-check(![rv, fx, res, home].some(x => /"code"\s*:\s*"[EMH]\d/.test(JSON.stringify(x))), 'review, fix, result, home: no short code');
+check(![rv, fx, res, home].some(x => /"code"\s*:\s*"R?[EMH]\d/.test(JSON.stringify(x))), 'review, fix, result, home: no short code');
 const ar = C.readTable_('Responses').rows.find(r => r.set_id === sp.set_id && r.qid === fq);
 check(String(ar.ask_code).replace(/^'/, '') === Q[fq].code, 'Ask teacher → the code is kept for the teacher (Responses.ask_code ' + Q[fq].code + ')');
 const tr = G.call('teacherReview', ['TEACH-FX-9', sp.set_id]);

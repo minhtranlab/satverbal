@@ -160,7 +160,7 @@ console.log('[server]');
     await c.waitForSelector('#scr-result.on #pwt-qs', { timeout: 15000 });
     const tTxt = await c.$eval('#scr-result', e => e.innerText);
     check(/Right\s*1\s*\/2/i.test(tTxt) && /Wrong\s*1\s*\/2/i.test(tTxt) && /Time/.test(tTxt) && !/Estimated score|Best Score/.test(tTxt), 'End → the teacher sees the summary (Right 1/2 · Wrong 1/2 · time · no SAT score)');
-    check(/Skipped \(key problem\): [A-Z]\d+/.test(await c.$eval('#pwt-skipped', e => e.innerText)), '#115 teacher summary: the Skipped line with the code');
+    check(/Skipped \(key problem\): R?[A-Z]\d+/.test(await c.$eval('#pwt-skipped', e => e.innerText)), '#115 teacher summary: the Skipped line with the code');
     await shot(c, 'teacher_summary_after_end');
     await sleep(1500);
     check(await s.$('#scr-test.pwt #btn-check') !== null && !(await s.$('#scr-result.on')), 'student: nothing happens by itself (no live push)');
