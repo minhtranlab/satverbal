@@ -124,17 +124,33 @@ function libRationales_(qids) {
   return out;
 }
 
+/** SVL v0.2.1 (Math Gym #35, minhtranlab/math@346451f): each question of a library file in its own cache key (the key holds the
+ *  file's version), so a call that needs 5 questions reads ~10 KB, not the whole batch (~500 KB) + its JSON.parse. */
+function libQKey_(idx, batch, qid) { var ref = idx[batch]; return ref ? 'svl_q_' + ref.replace(/[^A-Za-z0-9]/g, '_').slice(-60) + '_' + String(qid).replace(/[^A-Za-z0-9_-]/g, '_') : ''; }
+function libQuestionsToCache_(idx, batch, list) {
+  try {
+    var put = {}, n = 0, c = CacheService.getScriptCache();
+    list.forEach(function (x) { var k = libQKey_(idx, batch, x.qid), t = JSON.stringify(x); if (k && t.length < 95000) { put[k] = t; n++; } if (n >= 40) { c.putAll(put, 21600); put = {}; n = 0; } });
+    if (n) c.putAll(put, 21600);
+  } catch (e) {}
+}
+
 /** Questions by qid, in the given order, keys from the Questions tab where Minh typed one (Sheet wins). Unknown qids are skipped. */
 function libQuestions_(qids) {
   var rows = questionRows_(), byQ = {};
   rows.forEach(function (r) { byQ[String(r.qid)] = r; });
   var need = {};
   qids.forEach(function (q) { var r = byQ[q]; if (r) (need[String(r.batch)] = need[String(r.batch)] || {})[q] = 1; });
-  var found = {};
+  var found = {}, idx = libIndex_(), keyOf = {}, ks = [];
+  Object.keys(need).forEach(function (b) { Object.keys(need[b]).forEach(function (q) { var k = libQKey_(idx, b, q); if (k) { keyOf[q] = k; ks.push(k); } }); });
+  var hit = {}; try { if (ks.length) hit = CacheService.getScriptCache().getAll(ks) || {}; } catch (e) { hit = {}; }   // #35: one small key per question, one round trip
   Object.keys(need).forEach(function (b) {
+    var miss = Object.keys(need[b]).filter(function (q) { var t = keyOf[q] && hit[keyOf[q]]; if (t) { try { found[q] = JSON.parse(t); return false; } catch (e) {} } return true; });
+    if (!miss.length) return;
     var data = libBatch_(b);
     if (!data) { console.error('LIBRARY: batch file ' + b + '.json not found'); return; }
     (data.questions || []).forEach(function (q) { if (need[b][q.qid]) found[q.qid] = q; });
+    libQuestionsToCache_(idx, b, data.questions || []);
   });
   return qids.filter(function (q) { return found[q]; }).map(function (qid) {
     var q = JSON.parse(JSON.stringify(found[qid])), r = byQ[qid], k = sheetKey_(r, q);

@@ -104,6 +104,7 @@ class Sheet {
   insertRowsAfter(a, n) { this.maxRows += n; this.grows++; }
   getLastRow() { let n = 0; this.rows.forEach((r, i) => { if (r.some(v => v !== '' && v !== null && v !== undefined)) n = i + 1; }); return n; }
   getLastColumn() { let c = 0; this.rows.forEach(r => r.forEach((v, j) => { if (v !== '' && v !== null && v !== undefined) c = Math.max(c, j + 1); })); return c; }
+  getDataRange() { return this.getRange(1, 1, Math.max(this.getLastRow(), 1), Math.max(this.getLastColumn(), 1)); }
   getMaxColumns() { return this.maxCols; }
   insertColumnsAfter(a, n) { this.maxCols += n; }
   getFrozenRows() { return this.frozen; } setFrozenRows(n) { this.frozen = n; return this; }
@@ -217,8 +218,8 @@ function createGas(appDir, tabs, opts = {}) {
     ctx, sheets, order, cache: store, cstats, dstats, drive: driveState,
     calls() { return CALLS; }, resetCalls() { CALLS = 0; },
     admin(fn) { return ctx[fn + '_'](); },
-    call(fn, args) { if (typeof ctx[fn] !== 'function' || fn.endsWith('_')) throw new Error('No such server function: ' + fn); ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; return ctx[fn](...args); },   // one call = one fresh execution
-    fresh() { ['_settings', '_qrows', '_batchLive', '_skillIdx', '_libIdx', '_timeNorms', '_ss', '_plForms', '_skProf', '_ovr', '_plItems', '_asgTitle', '_modTab'].forEach(k => { if (k in ctx) ctx[k] = null; }); ctx._batch = {}; ctx._setQ = {}; ctx._plLatest = {}; ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; for (const k of [...store.keys()]) if (/^sml[vth]_/.test(k)) store.delete(k); }, // = a new Apps Script execution
+    call(fn, args) { if (typeof ctx[fn] !== 'function' || fn.endsWith('_')) throw new Error('No such server function: ' + fn); ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; return ctx[fn](...args); },   // one call = one fresh execution
+    fresh() { ['_settings', '_qrows', '_batchLive', '_skillIdx', '_libIdx', '_timeNorms', '_ss', '_plForms', '_skProf', '_ovr', '_plItems', '_asgTitle', '_modTab'].forEach(k => { if (k in ctx) ctx[k] = null; }); ctx._batch = {}; ctx._setQ = {}; ctx._plLatest = {}; ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; ctx._ratIdx = null; ctx._ratB = {}; for (const k of [...store.keys()]) if (/^sml[vth]_/.test(k)) store.delete(k); }, // = a new Apps Script execution
     shift(ms) { SHIFT += ms; }, resetShift() { SHIFT = 0; },
     table(name) { const k = Object.keys(sheets).find(x => sheets[x].name === name); const rows = sheets[k].rows; const h = rows[0]; return rows.slice(1).filter(r => r.some(v => v !== '')).map(r => Object.fromEntries(h.map((k, i) => [k, r[i] === undefined ? '' : shown(r[i])]))); }
   };

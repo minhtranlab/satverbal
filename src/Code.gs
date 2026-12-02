@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.2.0 (2026-12-02, first real library: 1,419 College Board items (SEC, EOI, CAS), teacher-only CB explanations, Verbal mistake types)';
+var APP_VERSION = 'v0.2.1 (2026-12-02, speed: the Math Gym #35 data layer — one Sheet call per tab, Students / Classes from the snapshot, writes patch the call\'s copy, one cache key per question)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -76,7 +76,11 @@ var _forceFresh = false, _perfAllowInactive = false;                            
 // one CacheService round trip costs ~50 ms: a read-only call fetches the version + first chunk of every usual tab at once
 var PRELOAD_TABS_ = ['Settings', 'Students', 'Classes', 'Assignments', 'Sets', 'Responses', 'Tries', 'Levels', 'Review', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Item_Overrides'];
 var _pre = null;
-var REF_TABS_ = ['Settings', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Item_Overrides'];
+/** Tabs read from the versioned snapshot even in a write call (token checked; every app write + onEdit + ?flush bumps it).
+ *  SVL v0.2.1 (Math Gym #35, minhtranlab/math@788a1e1): + Students, Classes (small, written only by teacher functions). The
+ *  per-answer tabs and Teacher_Sessions (written by the student's Check, SML #117) are still read from the Sheet in write calls. */
+var REF_TABS_ = ['Settings', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Item_Overrides', 'Students', 'Classes'];
+var _preRef = null;   // #35: the REF snapshots' tokens + first chunks in ONE cache round trip per call
 function cachedReads_() { if (_forceFresh) return; _readMode = 'cached'; preloadTabs_(); }
 function preloadTabs_() {
   _pre = null;
@@ -92,7 +96,7 @@ function onEdit(e) {
 function tabVerKey_(name) { return 'smlv_' + name; }
 function tabHeadKey_(name) { return 'smlh_' + name; }
 function tabChanged_(name) {
-  delete _tables[name]; _pre = null;
+  delete _tables[name]; _pre = null; _preRef = null;
   try { CacheService.getScriptCache().put(tabVerKey_(name), newToken_(), 21600); } catch (e) {}
   _dirtyTabs[name] = 1;
   if (!_inLock) commitWrites_();                                    // a write outside the lock is committed at once
@@ -111,7 +115,7 @@ function commitWrites_() {
 /** #118 run fn under the ScriptLock (flush before release, see scriptLock_), reading fresh rows inside it. */
 function withLock_(fn) {
   var lock = scriptLock_(); lock.waitLock(20000);
-  try { _tables = {}; _pre = null; return fn(); } finally { lock.releaseLock(); }
+  try { _tables = {}; _pre = null; _preRef = null; return fn(); } finally { lock.releaseLock(); }
 }
 function scriptLock_() {
   var l = LockService.getScriptLock(), held = false;
@@ -123,7 +127,7 @@ function scriptLock_() {
 }
 /** Drop every snapshot at once (new epoch): after a deploy, and ?flush=1 after edits made with other tools. */
 function flushTabCache_() {
-  _tables = {}; _pre = null;
+  _tables = {}; _pre = null; _preRef = null;
   try { var c = CacheService.getScriptCache(); c.put(EPOCH_KEY_, newToken_(), 21600); c.put('sml_dirty_sync', '1', 21600); } catch (e) {}
   return 'cache: flushed';
 }
@@ -143,7 +147,10 @@ function tabToken_(name, got, c, make) {
 function tabFromCache_(name) {
   try {
     var c = CacheService.getScriptCache(), hk = tabHeadKey_(name);
-    var g = _pre && PRELOAD_TABS_.indexOf(name) >= 0 ? _pre : (c.getAll([tabVerKey_(name), hk, EPOCH_KEY_]) || {});
+    if (!_pre && !_preRef && REF_TABS_.indexOf(name) >= 0) {             // #35: every REF tab's token + first chunk at once
+      var ks = [EPOCH_KEY_]; REF_TABS_.forEach(function (n) { ks.push(tabVerKey_(n), tabHeadKey_(n)); }); _preRef = c.getAll(ks) || {};
+    }
+    var g = _pre && PRELOAD_TABS_.indexOf(name) >= 0 ? _pre : _preRef && REF_TABS_.indexOf(name) >= 0 ? _preRef : (c.getAll([tabVerKey_(name), hk, EPOCH_KEY_]) || {});
     var v = tabToken_(name, g, c, false), head = g[hk];
     if (!v || !head) return null;
     var nl = head.indexOf('\n'), meta = JSON.parse(head.slice(0, nl));
@@ -199,9 +206,8 @@ function hasTab_(name) {
 }
 function readTableSheet_(name) {
   var sh = sheet_(name);
-  var lastRow = sh.getLastRow(), lastCol = sh.getLastColumn();
-  if (lastCol < 1) return { sh: sh, headers: [], idx: {}, rows: [] };
-  var values = sh.getRange(1, 1, Math.max(lastRow, 1), lastCol).getValues();
+  var values = sh.getDataRange().getValues();                              // #35: one call (was getLastRow + getLastColumn + getValues)
+  if (!values.length || !values[0].length || (values.length === 1 && values[0].join('') === '')) return { sh: sh, headers: [], idx: {}, rows: [] };
   var headers = values[0].map(function (h) { return String(h).trim(); });
   var idx = {};
   headers.forEach(function (h, i) { if (h && !(h in idx)) idx[h] = i; });
@@ -251,7 +257,12 @@ function appendObjects_(name, objs) {
   try {
     ensureGrid_(sh, start + data.length - 1, headers.length);
     sh.getRange(start, 1, data.length, headers.length).setValues(data);
+    var memo = _tables[name];
     tabChanged_(name);
+    if (memo) {                                                       // #35: the call's copy gets the new rows → no re-read in this call
+      data.forEach(function (row, i) { var o = { _row: start + i }; headers.forEach(function (h, j) { if (h && !(h in o)) o[h] = memoCell_(row[j]); }); memo.rows.push(o); });
+      _tables[name] = memo;
+    }
   } catch (e) {
     console.error('WRITE FAILED appendObjects_(' + name + ', ' + data.length + ' rows at row ' + start + '): ' + e);
     throw e;
@@ -273,13 +284,17 @@ function updateRow_(name, rowNum, fields) {
       sh.getRange(rowNum, cols[k] + 1, 1, vals.length).setValues([vals]);
       k = j + 1;
     }
+    var memo = _tables[name], mr = memo ? memo.rows.filter(function (x) { return x._row === rowNum; })[0] : null;
     tabChanged_(name);
+    if (mr) { cols.forEach(function (i) { var v = fields[headers[i]]; mr[headers[i]] = memoCell_(v === null ? '' : v); }); _tables[name] = memo; }   // #35: the call's copy stays right
   } catch (e) {
     console.error('WRITE FAILED updateRow_(' + name + ', row ' + rowNum + '): ' + e);
     throw e;
   }
 }
 
+/** #35: a value as a later read would see it ("'3/4" → "3/4"). Dates stay text ("yyyy-MM-dd HH:mm:ss"; toMs_ reads both). */
+function memoCell_(v) { return typeof v === 'string' && v.charAt(0) === "'" ? v.slice(1) : v; }
 /** A value read back from the Sheet, written again as the same text ("3/4" must not become a date, "=…" never a formula). */
 function keepCell_(v) {
   if (typeof v !== 'string' || v === '') return v;
