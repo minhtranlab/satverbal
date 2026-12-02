@@ -820,7 +820,7 @@
     if (resumed && A.st.part_starts[curPart()] && !A.st.ended[curPart()]) log('resume', null, A.st.phase);
     route(true);
     startLoops();
-    A.figs = {}; setTimeout(loadFigures, 300);
+    A.figs = {}; A.figBusy = {}; setTimeout(loadFigures, 300);
   }
 
   /** Show whatever the state says we are on. */
@@ -1106,19 +1106,40 @@
     document.addEventListener('keydown', key);
   }
   document.addEventListener('click', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.classList.contains('fig-zoom') && !t.closest('#scr-test.pen-on')) figZoom(t); });
-  /** Figures not sent with the set (spec v1.1 §6.1): fetched in the background, then put into their <img>. */
-  function loadFigures() {
-    if (A.view) return;
-    var need = [];
-    (A.test.questions || []).forEach(function (q) { (q.figures || []).forEach(function (f) { if (!f.src && !(A.figs && A.figs[f.fid])) need.push(f.fid); }); });
-    if (!need.length) return;
-    A.figs = A.figs || {};
-    call('getFigures', A.code, A.st.session_id, need).then(function (r) {
+  /** Figures not sent with the set (spec v1.1 §6.1): fetched in the background, then put into their <img>.
+   *  SVL #18: small calls (2 questions at a time, in order) instead of one big one, and goTo asks first for the figures of the
+   *  question just opened + the next 2 (figPreload) → no blank table when Next is pressed fast. A figure in flight is never asked twice. */
+  function figNeed(qs) {
+    var need = []; A.figs = A.figs || {}; A.figBusy = A.figBusy || {};
+    (qs || []).forEach(function (q) { ((q && q.figures) || []).forEach(function (f) { if (!f.src && !A.figs[f.fid] && !A.figBusy[f.fid]) need.push(f.fid); }); });
+    return need;
+  }
+  function figFetch(need) {
+    if (!need.length || A.view || !A.test) return Promise.resolve();
+    var sid = A.st.session_id;
+    need.forEach(function (fid) { A.figBusy[fid] = 1; });
+    return call('getFigures', A.code, sid, need).then(function (r) {
       Object.keys(r.figures || {}).forEach(function (fid) {
         A.figs[fid] = r.figures[fid];
         $$('img[data-fid]').forEach(function (img) { if (img.getAttribute('data-fid') === fid && !img.getAttribute('src')) img.setAttribute('src', r.figures[fid]); });
       });
-    }).catch(function () { setTimeout(loadFigures, 8000); });
+    }).then(function () { need.forEach(function (fid) { delete A.figBusy[fid]; }); },
+            function (e) { need.forEach(function (fid) { delete A.figBusy[fid]; }); throw e; });
+  }
+  function loadFigures() {
+    if (A.view || !A.test) return;
+    var qs = A.test.questions || [], i = 0;
+    (function step() {                                                // in order, 2 questions per call
+      if (A.view || !A.test || A.test.questions !== qs) return;
+      while (i < qs.length && !figNeed(qs.slice(i, i + 2)).length) i += 2;
+      if (i >= qs.length) return;
+      figFetch(figNeed(qs.slice(i, i + 2))).then(function () { i += 2; step(); }, function () { setTimeout(step, 8000); });
+    })();
+  }
+  /** SVL #18: the question just opened + the next 2 — their figures first (a call of its own, beside the background one). */
+  function figPreload(l, i) {
+    if (A.view || !A.test) return;
+    figFetch(figNeed((l || []).slice(i, i + 3))).catch(function () {});
   }
   function buildQuestion(q, i, d) {
     var split = d.layout === 'split' && !!q.passage_html;                // SVL: passage left / question right (Bluebook RW)
@@ -1212,6 +1233,7 @@
     $('#btn-next').disabled = false;
     hideHlToolbar(); closePops();
     refreshQ(q.qid);
+    figPreload(l, i);                                                   // SVL #18
     // SVL: no grid-in box to fill
     if (A.view) {
       viewBar(q);

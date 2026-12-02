@@ -543,8 +543,37 @@ function homeData(code) {
 /** #121 "Focus now" on the home page (moved from My skills): the same data — up to 3 skills, % at the difficulty that gave
  *  the position — each with Practise 5. */
 function homeFocus_(codeN) {
+  // SVL #18: cached per student (CacheService, 6 h). The token = this student's answer version (bumped by every app write of
+  // their Responses / Levels / Sets rows, see focusTouch_) + the versions of every tab the list depends on (library, skills,
+  // settings, overrides) + the epoch (?flush) + a global bump (hand edits in the Sheet). The teacher's Refresh reads fresh.
+  var key = 'svl_focus_' + codeN, c = null, tok = '';
+  if (!_forceFresh) try {
+    c = CacheService.getScriptCache();
+    var ks = [key, focusVerKey_(codeN), FOCUS_GLOBAL_KEY_, EPOCH_KEY_].concat(FOCUS_DEP_TABS_.map(tabVerKey_)), g = c.getAll(ks) || {};
+    if (!g[focusVerKey_(codeN)]) { g[focusVerKey_(codeN)] = newToken_(); c.put(focusVerKey_(codeN), g[focusVerKey_(codeN)], 21600); }
+    tok = ks.slice(1).map(function (k) { return g[k] || '-'; }).join('|');
+    if (g[key]) { var hit = JSON.parse(g[key]); if (hit.t === tok) return hit.f; }
+  } catch (e) { c = null; }
+  var f;
   try {
     var m = mySkillsOf_(codeN);
-    return m.focus.map(function (k) { var x = m.skills.filter(function (y) { return y.k === k; })[0]; return x ? { k: x.k, name: x.name, pct: x.f_pct, d: x.fd } : null; }).filter(Boolean);
+    f = m.focus.map(function (k) { var x = m.skills.filter(function (y) { return y.k === k; })[0]; return x ? { k: x.k, name: x.name, pct: x.f_pct, d: x.fd } : null; }).filter(Boolean);
   } catch (e) { return []; }
+  if (c && tok) try { c.put(key, JSON.stringify({ t: tok, f: f }), 21600); } catch (e) {}
+  return f;
+}
+var FOCUS_STU_TABS_ = ['Responses', 'Levels', 'Sets'];
+var FOCUS_DEP_TABS_ = ['Settings', 'Skills', 'Skill_Profile', 'Questions', 'Batches', 'Item_Overrides', 'Time_Norms'];
+var FOCUS_GLOBAL_KEY_ = 'svl_focus_g';
+function focusVerKey_(codeN) { return 'svl_fv_' + codeN; }
+/** SVL #18: an app write of a student's Responses / Levels / Sets rows → that student's Focus now is out of date.
+ *  codes = the students touched; none known → every student (global bump). */
+function focusTouch_(name, codes) {
+  if (FOCUS_STU_TABS_.indexOf(name) < 0) return;
+  try {
+    var c = CacheService.getScriptCache(), put = {}, n = 0;
+    (codes || []).forEach(function (x) { var k = normCode_(x); if (k) { put[focusVerKey_(k)] = newToken_(); n++; } });
+    if (!n) put[FOCUS_GLOBAL_KEY_] = newToken_();
+    c.putAll(put, 21600);
+  } catch (e) {}
 }

@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.2.2 (2026-12-02, Information and Ideas live: CB tables / graphs above the passage, readable + tap to enlarge; My skills re-layout from SML v0.22)';
+var APP_VERSION = 'v0.2.3 (2026-12-02, faster Home: Focus now cached per student; figures load the opened question + next 2 first)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -89,7 +89,7 @@ function preloadTabs_() {
 /** Simple trigger: a hand edit in the Sheet → that tab's snapshot is out of date; Students / Classes / Responses → sync on the next teacher page. */
 function onEdit(e) {
   try {
-    var n = e.range.getSheet().getName(); tabChanged_(n);
+    var n = e.range.getSheet().getName(); tabChanged_(n); focusTouch_(n, []);   // SVL #18: a hand edit → every Focus now
     if (/^(Students|Classes|Responses)$/.test(n)) CacheService.getScriptCache().put('sml_dirty_sync', '1', 21600);
   } catch (x) {}
 }
@@ -259,6 +259,7 @@ function appendObjects_(name, objs) {
     sh.getRange(start, 1, data.length, headers.length).setValues(data);
     var memo = _tables[name];
     tabChanged_(name);
+    focusTouch_(name, objs.map(function (o) { return o.student_code; }));   // SVL #18
     if (memo) {                                                       // #35: the call's copy gets the new rows → no re-read in this call
       data.forEach(function (row, i) { var o = { _row: start + i }; headers.forEach(function (h, j) { if (h && !(h in o)) o[h] = memoCell_(row[j]); }); memo.rows.push(o); });
       _tables[name] = memo;
@@ -286,6 +287,7 @@ function updateRow_(name, rowNum, fields) {
     }
     var memo = _tables[name], mr = memo ? memo.rows.filter(function (x) { return x._row === rowNum; })[0] : null;
     tabChanged_(name);
+    focusTouch_(name, [fields.student_code || (mr && mr.student_code) || '']);   // SVL #18 (unknown row → every student)
     if (mr) { cols.forEach(function (i) { var v = fields[headers[i]]; mr[headers[i]] = memoCell_(v === null ? '' : v); }); _tables[name] = memo; }   // #35: the call's copy stays right
   } catch (e) {
     console.error('WRITE FAILED updateRow_(' + name + ', row ' + rowNum + '): ' + e);

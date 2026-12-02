@@ -71,7 +71,7 @@ function start(port) {
         let out;
         try { st.gas.fresh(); out = { result: st.gas.call(fn, args) }; } catch (e) { out = { error: e.message }; if (!/^(LOGIN|SESSION|FORM)/.test(e.message)) console.error('RPC error', fn, e.stack); }
         const txt = JSON.stringify(out);
-        st.rpcLog.push({ fn, req: body.length, res: txt });
+        st.rpcLog.push(fn === 'getFigures' ? { fn, req: body.length, res: txt, args } : { fn, req: body.length, res: txt });   // SVL #18: which figures were asked
         setTimeout(() => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(txt); }, st.latency);
       });
       return;
