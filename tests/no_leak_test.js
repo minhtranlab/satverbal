@@ -43,6 +43,9 @@ for (const f of files) {
   // SVL #4: no real College Board item anywhere (qid CB-<8 hex>), no real batch / rationale file
   if (f !== 'tests/no_leak_test.js' && /\bCB-[0-9a-f]{8}\b/.test(s)) bad(f, 'a real College Board qid (CB-xxxxxxxx)');
   if (/(^|\/)(questions|rationales)\/CB-[A-Z]{3}-[EMH]\.json$/.test(f)) bad(f, 'a real CB batch / rationale file');
+  // SVL #22: no real old-app batch file (questions/TR.json …) and no old-app qid (TR-012, RS-107 …) outside this test
+  if (/(^|\/)questions\/(GR|TR|RS|TS|DT|SU|MI|CE|LC|CT|DR|RH|VT\d?)\.json$/.test(f)) bad(f, 'a real old-app batch file');
+  if (f !== 'tests/no_leak_test.js' && f !== 'src/SheetText.gs' && /\b(TR|RS|TS|DT|SU|MI|CE|LC|CT)-\d{3}\b/.test(s)) bad(f, 'a real old-app qid (TR-012 …)');
   // 3. source shipped to Apps Script: no embedded form data
   if (f.startsWith('src/')) {
     if (/\\?"key\\?"\s*:\s*\\?["\[]/.test(s)) bad(f, 'answer key field ("key": …) in shipped source');

@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.2.3 (2026-12-02, faster Home: Focus now cached per student; figures load the opened question + next 2 first)';
+var APP_VERSION = 'v0.2.4 (2026-12-03, old-app items live: only status keep served — stored / candidate never)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */

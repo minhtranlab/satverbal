@@ -28,10 +28,16 @@ async function token() {
   return (access = j.access_token);
 }
 async function api(url, opts = {}) {
-  const r = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + await token(), ...(opts.headers || {}) } });
-  const t = await r.text();
-  if (!r.ok) throw new Error(r.status + ' ' + url.split('?')[0] + ': ' + t.slice(0, 300));
-  return t ? JSON.parse(t) : {};
+  for (let i = 0; ; i++) {                                            // SVL #22: Drive's per-minute quota (403 / 429) or a 5xx → wait and retry
+    const r = await fetch(url, { ...opts, headers: { Authorization: 'Bearer ' + await token(), ...(opts.headers || {}) } });
+    const t = await r.text();
+    if (r.ok) return t ? JSON.parse(t) : {};
+    const busy = r.status === 429 || r.status >= 500 || (r.status === 403 && /quota|rate ?limit/i.test(t));
+    if (!busy || i >= 7) throw new Error(r.status + ' ' + url.split('?')[0] + ': ' + t.slice(0, 300));
+    const wait = Math.min(90, 15 * (i + 1));
+    console.log('  Drive busy (' + r.status + '), waiting ' + wait + ' s …');
+    await new Promise(ok => setTimeout(ok, wait * 1000));
+  }
 }
 const q = s => encodeURIComponent(s);
 async function find(name, parent, folder) {

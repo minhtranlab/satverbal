@@ -267,13 +267,16 @@ var QUESTION_COLS_FROM_FILE_ = ['batch', 'version', 'version_of', 'type', 'domai
                                 'twin_group', 'key', 'accepted', 'key_source', 'cb_question_id', 'flags', 'tag_status', 'code'];
 function questionRowFromFile_(batch, q) {
   var t = q.tags || {}, src = q.source || {};
+  // SVL #22: only "keep" is served. File status → Questions status: keep (or none) → live · candidate → candidate ·
+  // excluded → excluded · stored / anything else (CB copies, duplicates, dropped items) → stored (never served)
   var st = String(q.status || 'keep').toLowerCase();
+  st = st === 'keep' || st === 'live' ? 'live' : st === 'candidate' || st === 'excluded' ? st : 'stored';
   return {
     qid: q.qid, code: txt_(q.code || ''), batch: batch, version: q.version || 'A', version_of: q.version_of || '', type: q.type || 'mcq',
     domain: t.domain || '', skill: txt_(t.skill || ''), subskill: txt_(t.subskill || ''), subskill2: txt_(t.subskill2 || ''),
     difficulty: t.difficulty || '', level: t.level || '', twin_group: q.twin_group || '',
     key: txt_(q.key), accepted: txt_((q.accepted || []).join('|')), key_source: txt_(q.key_source || ''),
-    cb_question_id: txt_(src.cb_question_id || ''), status: st === 'candidate' ? 'candidate' : st === 'excluded' ? 'excluded' : 'live',
+    cb_question_id: txt_(src.cb_question_id || ''), status: st,
     flags: (q.flags || []).join(','), tag_status: t.tag_status || '', added_at: nowIso_(), note: ''
   };
 }
@@ -283,7 +286,7 @@ function questionRowFromFile_(batch, q) {
 /** Library → Sheet. New qids get a Questions row; existing rows are REFRESHED from the file for Intake-owned columns
  *  (FILE_OWNED_: tags, version, twin group, code …), so a rebuilt batch (fixed key, item turned into version B) reaches
  *  the app. Minh's edits stay: a key / accepted list he typed (≠ key_file / accepted_file = what the file said last time)
- *  wins; status hold / excluded he set stays; status live ↔ candidate follows the file. A qid that left its batch file →
+ *  wins; status hold / excluded he set stays; status live ↔ candidate ↔ stored follows the file. A qid that left its batch file →
  *  status excluded (note "not in file"). Batches: new rows live = No, counts refreshed. */
 var FILE_OWNED_ = ['batch', 'version', 'version_of', 'type', 'domain', 'skill', 'subskill', 'subskill2', 'difficulty', 'level', 'twin_group',
                    'key_source', 'cb_question_id', 'flags', 'tag_status', 'code'];
@@ -324,7 +327,7 @@ function syncLibrary_() {
         if (now !== C(o[p[1]])) { o[p[1]] = f[p[0]]; ch = true; }
       });
       var st = C(o.status).toLowerCase(), fs = f.status;
-      if ((st === 'live' || st === 'candidate' || !st) && st !== fs) { o.status = fs; ch = true; if (fs === 'candidate') toB++; }
+      if ((st === 'live' || st === 'candidate' || st === 'stored' || !st) && st !== fs) { o.status = fs; ch = true; if (fs === 'candidate') toB++; }   // SVL #22: stored follows the file too
     } else if (read[C(r.batch)] && C(o.status).toLowerCase() !== 'excluded') {
       o.status = 'excluded'; o.note = (C(o.note) ? C(o.note) + ' · ' : '') + 'not in file ' + nowIso_().slice(0, 10); ch = true; gone++;
     }
