@@ -815,6 +815,7 @@
     // make sure every part has a state slot (profile may have changed)
     res.profile.parts.forEach(function (p) { if (!A.st.parts[p.part]) A.st.parts[p.part] = { cur: 0, ans: {}, elim: {}, mark: {}, ask: {}, hl: {}, elimMode: false }; });
     LS.set('tz_active', { code: A.code, session_id: sid, form_id: res.session.form_id });
+    A.st.zoom = zoomLoad('student', A.st.zoom || 1);                    // SVL #31 D: the size this device chose
     applyZoom();
     $('#fb-name').textContent = res.session.student_name || A.student.name;
     var pending = local && local.pendingSubmit;
@@ -1761,6 +1762,7 @@
     $('#fb-name').textContent = teacher ? (d.student || '') : A.student.name; setSaveDot('');
     $('#btn-view-back').textContent = A.viewBack ? 'Back to the list' : 'Back to result';
     scr.classList.toggle('fixing', !!fix);
+    if (!scr.classList.contains('going')) A.st.zoom = zoomLoad('student', A.st.zoom || 1);   // SVL #31 D: review / Fix / Practise with teacher
     applyZoom();
     built = null;
     viewPart(q0.part, qlist(q0.part).indexOf(q0));
@@ -2060,6 +2062,7 @@
     $('#scr-test').classList.add('going');
     $('#scr-test').classList.toggle('present', !!G.o.present);          // #119 Present: no Mark for Review / ABC / Question n of n / Back / Next
     if (G.o.present && A.st) { A.st.zoom = presZoomGet(); applyZoom(); }   // #126 the Present zoom of this device
+    else if (A.st) { A.st.zoom = zoomLoad('go', 1); applyZoom(); }        // SVL #31 D: the teacher's go-over zoom of this device
     // SVL: no grid-in, so no folding directions pane (SML #126 part 4 not copied)
     notesSync();
     $('#fb-name').textContent = G.o.who || '';
@@ -2099,7 +2102,7 @@
       (LIVE ? '' : '<button type="button" class="btn-outline" id="go-stu" aria-pressed="' + sh + '">Student\'s answer</button>') +
       (k ? '<span class="go-key">Correct answer: <b>' + esc(k.key.join(' or ')) + '</b></span>' + (k.rationale_html ? '<button type="button" class="hz-link" id="go-rat">CB explanation</button>' : '')
          : '<button type="button" class="btn-blue" id="go-show">Show answer</button>') +
-      (LIVE && PRES ? pwtFoot(LIVE) : '');                                // #126 Present: zoom + Refresh + "Q<n> · updated" in the bottom bar
+      (LIVE && PRES ? pwtFoot(LIVE) : '<span class="pres-r">' + zoomBtns() + '</span>');   // #126 Present: zoom + Refresh + "Q<n> · updated"; SVL #31 D: go-over zoom too
     // the strip above the bottom bar: what the student(s) entered (after "Student's answer")
     var box = qBox(q.qid), who = sh ? goWho(G, q) : null, picks = {};
     var strip = '';
@@ -2132,7 +2135,7 @@
     var gd = $('#go-det'); if (gd) gd.onclick = function () { goDrawer(!G.drawer); };
     if (!PRES) { goMkBind(G, q); goAskBind(G, q); }
     if (LIVE) pwtStripBind(G);
-    if (LIVE && PRES) presZoomBind();
+    if (PRES || !LIVE) presZoomBind();                                   // SVL #31 D: Present and the teacher's go-over
     if ($('#go-stu')) $('#go-stu').onclick = function () {
       G.shown[q.qid] = !G.shown[q.qid];
       if (G.shown[q.qid] && !G.rows && G.o.side) G.o.side.rows().then(function (r) { G.rows = r || []; goRefresh(); }).catch(function (e) { G.rows = []; toast(errMsg(e)); goRefresh(); });
@@ -2174,21 +2177,27 @@
   }
   /** #126 Present's bottom bar (one bar less: no Q bar on top, no strip): A− / A+ · Refresh · "Q<n> · updated hh:mm:ss". */
   function pwtFoot(L) {
-    return '<span class="pres-r"><span class="pres-z" role="group" aria-label="Text size"><button type="button" class="btn-outline pz" id="pz-out" aria-label="Smaller text" title="Smaller text">A−</button>' +
-      '<button type="button" class="btn-outline pz" id="pz-in" aria-label="Bigger text" title="Bigger text">A+</button></span>' +
+    return '<span class="pres-r">' + zoomBtns() +
       '<button type="button" class="btn-outline" id="gl-ref">Refresh</button>' +
       '<span class="muted gl-at" id="gl-at">' + (L.now ? (L.no ? 'Q' + L.no + ' · ' : '') + 'updated ' + new Date(L.now).toTimeString().slice(0, 8) : '') + '</span></span>';
   }
   /* #126 Present zoom: A− / A+ change the question's size (the same zoom as More → Zoom, 80–200 %). The pen ink is stored with
      the zoom it was drawn at and redrawn to scale, so it stays on the same spot. Remembered on this device. */
   var PZ_KEY = 'sml_present_zoom';
+  /** SVL #31 D: A− · 100 % · A+ — visible buttons (never in a menu) on Present and the teacher's go-over. */
+  function zoomBtns() {
+    var z = Math.round(((A.st && A.st.zoom) || 1) * 100);
+    return '<span class="pres-z" role="group" aria-label="Text size"><button type="button" class="btn-outline pz" id="pz-out" aria-label="Smaller text" title="Smaller text">A−</button>' +
+      '<span class="pz-v" id="pz-v" aria-live="polite">' + z + '%</span>' +
+      '<button type="button" class="btn-outline pz" id="pz-in" aria-label="Bigger text" title="Bigger text">A+</button></span>';
+  }
   function presZoomGet() { try { var z = Number(localStorage.getItem(PZ_KEY)); return z >= 0.8 && z <= 2 ? z : 1; } catch (e) { return 1; } }
   function presZoom(z) {
     if (!A.st) return; A.st.zoom = Math.round(Math.max(0.8, Math.min(2, z)) * 10) / 10; applyZoom();
-    try { localStorage.setItem(PZ_KEY, String(A.st.zoom)); } catch (e) {}
+    zoomSave();                                                          // Present → its key; SVL go-over → svl_go_zoom
   }
   function presZoomBind() {
-    var a = $('#pz-out'), b = $('#pz-in'), z = (A.st && A.st.zoom) || 1;
+    var a = $('#pz-out'), b = $('#pz-in'), z = (A.st && A.st.zoom) || 1, v = $('#pz-v'); if (v) v.textContent = Math.round(z * 100) + '%';
     if (a) { a.disabled = z <= 0.8; a.onclick = function () { presZoom(((A.st && A.st.zoom) || 1) - 0.1); presZoomBind(); }; }
     if (b) { b.disabled = z >= 2; b.onclick = function () { presZoom(((A.st && A.st.zoom) || 1) + 0.1); presZoomBind(); }; }
   }
@@ -3043,9 +3052,16 @@
     if (A.pl && set.away_notice) toast('You just left the test window. Your teacher can see this.', 4000);
   }
   function setZoom(z) {
-    A.st.zoom = Math.round(Math.max(0.8, Math.min(1.8, z)) * 10) / 10; persist(); applyZoom();
+    A.st.zoom = Math.round(Math.max(0.8, Math.min(1.8, z)) * 10) / 10; persist(); applyZoom(); zoomSave();
   }
-  function applyZoom() { var z = (A.st && A.st.zoom) || 1; document.documentElement.style.setProperty('--z', z); $('#zoom-val').textContent = Math.round(z * 100) + '%'; if (PEN.cvs.length) setTimeout(penSize, 60); }
+  /* SVL #31 D (Minh 03/12: "Verbal rất cần zoom"): the zoom level is remembered on this device (localStorage, try/catch), one
+     for each kind of screen — the student (every set, Home sets, Practise with teacher, Fix, review), the teacher's go-over and
+     Present — so a long passage stays at the size the reader chose. */
+  var ZOOM_KEY = { student: 'svl_zoom', go: 'svl_go_zoom', present: 'sml_present_zoom' };
+  function zoomCtx() { var sc = $('#scr-test'); return sc && sc.classList.contains('going') ? (sc.classList.contains('present') ? 'present' : 'go') : 'student'; }
+  function zoomLoad(ctx, dflt) { try { var z = Number(localStorage.getItem(ZOOM_KEY[ctx || zoomCtx()])); return z >= 0.8 && z <= 2 ? z : (dflt || 1); } catch (e) { return dflt || 1; } }
+  function zoomSave() { try { if (A.st) localStorage.setItem(ZOOM_KEY[zoomCtx()], String(A.st.zoom)); } catch (e) {} }
+  function applyZoom() { var z = (A.st && A.st.zoom) || 1; document.documentElement.style.setProperty('--z', z); $('#zoom-val').textContent = Math.round(z * 100) + '%'; var pv = $('#pz-v'); if (pv) pv.textContent = Math.round(z * 100) + '%'; if (PEN.cvs.length) setTimeout(penSize, 60); }
   function showHelp() {
     modal('Help', '<ul style="padding-left:18px;margin:0">' +
       '<li><b>Timer</b> — top centre. <i>Hide</i> hides it (it keeps running). It turns red and stays visible in the last 5 minutes. At 0:00 the part ends and your answers are saved.</li>' +

@@ -107,6 +107,7 @@ a { color: var(--blue); }
 .q-fig { margin: 12px 0; text-align: center; overflow-x: auto; } .q-fig img { max-width: 100%; height: auto; }
 /* SVL #14 figures: CB tables / graphs at the top of the passage pane; never shrunk below 83 % (inline min-width) → the box scrolls */
 .q-fig-top { margin: 0 0 16px; } .q-fig img.fig-zoom { cursor: zoom-in; }
+#qwrap .q-fig img { max-width: calc(100% * var(--z, 1)); }   /* SVL #31 D: a zoom makes the figure bigger like the text (the box scrolls) */
 .fig-zoom-ov { position: fixed; inset: 0; z-index: 9000; background: rgba(20, 24, 33, .72); display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 48px 12px 24px; }
 .fig-zoom-ov .fz-box { background: #fff; padding: 12px; border-radius: 8px; max-width: none; }
 .fig-zoom-ov .fz-box img { display: block; max-width: none; height: auto; }
@@ -1143,7 +1144,7 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 .t-pwt-one { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .t-pwt-one button { padding: 6px 14px; min-height: 34px; font-size: 14.5px; }
 .pc { max-width: 720px; margin: 0 auto; }
-.pc-top { display: flex; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 3; background: #fff; padding: 6px 0; }
+.pc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; position: sticky; top: 0; z-index: 3; background: #fff; padding: 6px 0; }
 .pc-top .t-back { margin: 0; } .pc-title { font-weight: 700; font-size: 18px; flex: 1; }
 .pc-top #pc-ref { min-height: 40px; padding: 8px 18px; }
 .pc-at { margin: 0 0 8px; font-size: 14px; } .pc-at.gl-err { color: var(--red); font-weight: 600; }
@@ -1159,6 +1160,7 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 .pc-rat img { max-width: 100%; height: auto; }
 .pc-lv { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; } .pc-lab { font-weight: 700; }
 .pc-lv .go-box { width: 26px; height: 26px; }
+.pc-lv .go-lv { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 100%; }   /* SVL #31 D: at a big Control zoom the boxes wrap (no sideways scroll) */
 .pc-qbox summary { cursor: pointer; font-weight: 700; } .pc-qbody { margin-top: 8px; }
 .pc-qbody img { max-width: 100%; height: auto; } .pc-fig { margin: 6px 0; overflow-x: auto; }
 .pc-pass { font-family: "Noto Serif", Georgia, serif; line-height: 1.6; padding: 8px 10px; margin-bottom: 10px; background: #f7f8fb; border-radius: 6px; } .pc-pass p { margin: 0 0 8px; }
@@ -1219,7 +1221,10 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 #scr-test.going.present #fb-left { width: 100%; }
 #scr-test.going.present #fb-go { flex: 1; min-width: 0; }
 #fb-go .pres-r { margin-left: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-#fb-go .pres-z { display: inline-flex; gap: 4px; }
+#fb-go .pres-z { display: inline-flex; gap: 4px; align-items: center; }
+#fb-go .pz-v, .pc-z .pz-v { min-width: 44px; text-align: center; font: 600 14px/1 "Noto Sans", system-ui, sans-serif; color: var(--ink-2, #4a5263); }   /* SVL #31 D */
+.pc-z { display: inline-flex; gap: 4px; align-items: center; margin-left: auto; } .pc-z .pz { min-width: 44px; padding: 6px 10px; font-weight: 700; } .pc-z .pz:disabled { opacity: .4; }
+#pc-main { zoom: var(--pcz, 1); }
 #fb-go .pz { min-width: 46px; padding: 8px 10px; font-weight: 700; }
 #fb-go .pz:disabled { opacity: .4; }
 #fb-go .gl-at { white-space: nowrap; }

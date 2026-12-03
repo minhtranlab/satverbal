@@ -630,10 +630,25 @@
     pwtFrom(); X.exitViewerQuiet && X.exitViewerQuiet(); X.show('scr-teacher'); T.view = 'pwtc';
     PC = { sid: sid, who: who, d: null, rat: false, undo: null };
     body().innerHTML = '<div class="pc" id="pc"><div class="pc-top"><button type="button" class="hz-link t-back" id="t-back">← Back</button><span class="pc-title">Control</span>' +
+      '<span class="pc-z" role="group" aria-label="Text size"><button type="button" class="btn-outline pz" id="pcz-out" aria-label="Smaller text" title="Smaller text">A−</button><span class="pz-v" id="pcz-v">100%</span>' +
+      '<button type="button" class="btn-outline pz" id="pcz-in" aria-label="Bigger text" title="Bigger text">A+</button></span>' +
       '<button type="button" class="btn-blue" id="pc-ref">Refresh</button></div><p class="muted pc-at" id="pc-at"></p><div id="pc-main"><div class="spinner"></div></div></div>';
     $('#t-back').onclick = function () { pwtBack(); };
     $('#pc-ref').onclick = pcLoad;
+    pcZoom(0);
     pcLoad();
+  }
+  /* SVL #31 D: Control's own zoom (A− / A+ in its top bar, 80–200 %), remembered on this device. */
+  var PCZ_KEY = 'svl_ctl_zoom';
+  function pcZoom(d) {
+    var z = 1; try { z = Number(localStorage.getItem(PCZ_KEY)) || 1; } catch (e) {}
+    z = Math.round(Math.max(0.8, Math.min(2, z + d)) * 10) / 10;
+    try { localStorage.setItem(PCZ_KEY, String(z)); } catch (e) {}
+    var pc = $('#pc'); if (pc) pc.style.setProperty('--pcz', z);
+    var v = $('#pcz-v'); if (v) v.textContent = Math.round(z * 100) + '%';
+    var a = $('#pcz-out'), b = $('#pcz-in');
+    if (a) { a.disabled = z <= 0.8; a.onclick = function () { pcZoom(-0.1); }; }
+    if (b) { b.disabled = z >= 2; b.onclick = function () { pcZoom(0.1); }; }
   }
   function pcLoad() {
     var me = PC; if (!me) return;
