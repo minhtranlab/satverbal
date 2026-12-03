@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.2.4 (2026-12-03, old-app items live: only status keep served — stored / candidate never)';
+var APP_VERSION = 'v0.3.0-A (2026-12-03, #31 A save speed: fixed snapshot chunk keys, one cache write per save, Google storage errors retried, numbered tries)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -95,22 +95,40 @@ function onEdit(e) {
 }
 function tabVerKey_(name) { return 'smlv_' + name; }
 function tabHeadKey_(name) { return 'smlh_' + name; }
+/** SVL #31 (Math Gym #77): FIXED chunk keys, overwritten each time; every chunk starts with "<version@epoch>|". The old keys had the
+ *  version in the name (smlt_<tab>_<version>_<i>): each save made a new set of ~1 MB kept 15 min → Google's script cache filled,
+ *  evicted everything and calls read every tab from the Sheet again (12–22 s). */
+function tabChunkKey_(name, i) { return 'smlc_' + name + '_' + i; }
 function tabChanged_(name) {
   delete _tables[name]; _pre = null; _preRef = null;
-  try { CacheService.getScriptCache().put(tabVerKey_(name), newToken_(), 21600); } catch (e) {}
   _dirtyTabs[name] = 1;
   if (!_inLock) commitWrites_();                                    // a write outside the lock is committed at once
+  // #31: under the lock nothing is put here — the release (after the flush) gives every written tab its new token in ONE putAll
 }
 /* #117 Writes are committed before anyone else can read them: every script lock is taken with scriptLock_(), whose
    releaseLock() first runs SpreadsheetApp.flush() (Google: flush before releasing a lock, or the next caller may still read
    the old cells) and then bumps the version token of every tab written again — so no reader can keep a snapshot it took
    from the Sheet between the write and the flush. */
-var _inLock = 0, _dirtyTabs = {};
+var _inLock = 0, _dirtyTabs = {}, _relPut = {};
 function commitWrites_() {
-  try { SpreadsheetApp.flush(); } catch (e) {}
-  var d = _dirtyTabs; _dirtyTabs = {};
-  var c = null; try { c = CacheService.getScriptCache(); } catch (e) {}
-  if (c) Object.keys(d).forEach(function (n) { try { c.put(tabVerKey_(n), newToken_(), 21600); } catch (e) {} });
+  try { withRetry_(function () { SpreadsheetApp.flush(); }); } catch (e) {}
+  var d = _dirtyTabs, put = _relPut; _dirtyTabs = {}; _relPut = {};
+  Object.keys(d).forEach(function (n) { put[tabVerKey_(n)] = newToken_(); });
+  if (!Object.keys(put).length) return;
+  try { CacheService.getScriptCache().putAll(put, 21600); } catch (e) {}   // #31: one cache write per save (tokens + Focus now versions)
+}
+/** SVL #31 (Math Gym #77): Google's transient errors ("reading from storage … DEADLINE_EXCEEDED", "Service error", "timed out" …)
+ *  on a Sheet read / write / flush → wait 0.4 / 1.2 / 2.5 s and try again; any other error at once. */
+var RETRY_WAIT_ = [400, 1200, 2500];
+function transient_(e) { return /DEADLINE_EXCEEDED|storage|Service (error|unavailable)|timed out|temporarily|Internal error|try again later|Too many simultaneous|backend error/i.test(String((e && e.message) || e)); }
+function withRetry_(fn) {
+  for (var i = 0; ; i++) {
+    try { return fn(); } catch (e) {
+      if (i >= RETRY_WAIT_.length || !transient_(e)) throw e;
+      try { console.warn('retry ' + (i + 1) + ' after: ' + ((e && e.message) || e)); } catch (x) {}
+      Utilities.sleep(RETRY_WAIT_[i]);
+    }
+  }
 }
 /** #118 run fn under the ScriptLock (flush before release, see scriptLock_), reading fresh rows inside it. */
 function withLock_(fn) {
@@ -120,10 +138,17 @@ function withLock_(fn) {
 function scriptLock_() {
   var l = LockService.getScriptLock(), held = false;
   return {
-    waitLock: function (ms) { l.waitLock(ms); held = true; _inLock++; },
+    waitLock: function (ms) { preLock_(); l.waitLock(ms); held = true; _inLock++; },
     tryLock: function (ms) { var ok = l.tryLock(ms); if (ok) { held = true; _inLock++; } return ok; },
     releaseLock: function () { if (held) { held = false; _inLock = Math.max(0, _inLock - 1); commitWrites_(); } l.releaseLock(); }
   };
+}
+/** SVL #31 (Math Gym #77): before waiting for the lock — open the spreadsheet and read the small reference snapshots (Settings,
+ *  Students) so the lock is held for less time. Never a per-answer tab (those are read again inside the lock, #117). */
+function preLock_() {
+  try { ss_(); } catch (e) {}
+  if (_inLock || _forceFresh) return;
+  ['Settings', 'Students'].forEach(function (n) { try { if (!_tables[n]) readTable_(n); } catch (e) {} });
 }
 /** Drop every snapshot at once (new epoch): after a deploy, and ?flush=1 after edits made with other tools. */
 function flushTabCache_() {
@@ -157,9 +182,9 @@ function tabFromCache_(name) {
     if (meta.v !== v || !(meta.n >= 1)) return null;
     var parts = [head.slice(nl + 1)];
     if (meta.n > 1) {
-      var keys = []; for (var i = 1; i < meta.n; i++) keys.push('smlt_' + name + '_' + v + '_' + i);
-      var got = c.getAll(keys) || {};
-      for (var j = 0; j < keys.length; j++) { if (got[keys[j]] === undefined || got[keys[j]] === null) return null; parts.push(got[keys[j]]); }
+      var keys = []; for (var i = 1; i < meta.n; i++) keys.push(tabChunkKey_(name, i));
+      var got = c.getAll(keys) || {}, pre = v + '|';
+      for (var j = 0; j < keys.length; j++) { var x = got[keys[j]]; if (!x || x.lastIndexOf(pre, 0) !== 0) return null; parts.push(x.slice(pre.length)); }   // #31 each chunk carries its version
     }
     var o = JSON.parse(parts.join(''), function (k, val) { return val && typeof val === 'object' && '$d' in val ? new Date(val.$d) : val; });
     return tableObj_(name, o.headers, o.rows);
@@ -168,11 +193,11 @@ function tabFromCache_(name) {
 function tabToCache_(name, t, ver) {
   try {
     var c = CacheService.getScriptCache(), v = ver;
-    if (!v) return;                                                     // readTable_ always sets the version BEFORE reading
+    if (!v || _dirtyTabs[name]) return;                                 // readTable_ always sets the version BEFORE reading; #31 a tab written in this call: no snapshot
     var rows = t.rows.map(function (r) { var o = {}; Object.keys(r).forEach(function (k) { var x = r[k]; o[k] = Object.prototype.toString.call(x) === '[object Date]' ? { $d: x.getTime() } : x; }); return o; });
     var s = JSON.stringify({ headers: t.headers, rows: rows }), put = {}, n = Math.ceil(s.length / TAB_CHUNK) || 1;
     if (n > 60) return;                                               // too big for the cache: read the Sheet
-    for (var i = 1; i < n; i++) put['smlt_' + name + '_' + v + '_' + i] = s.slice(i * TAB_CHUNK, (i + 1) * TAB_CHUNK);
+    for (var i = 1; i < n; i++) put[tabChunkKey_(name, i)] = v + '|' + s.slice(i * TAB_CHUNK, (i + 1) * TAB_CHUNK);   // #31 the same keys every time
     put[tabHeadKey_(name)] = JSON.stringify({ v: v, n: n }) + '\n' + s.slice(0, TAB_CHUNK);
     c.putAll(put, TAB_CACHE_SEC);
   } catch (e) {}
@@ -188,7 +213,7 @@ function readTable_(name) {
   if (_tables[name]) return _tables[name];
   var t = null, ver = null;
   // #43: reference tabs (never updated by row number in a student's write call) come from the snapshot in write calls too
-  if (_readMode === 'cached' || (!_forceFresh && REF_TABS_.indexOf(name) >= 0)) {
+  if ((_readMode === 'cached' || (!_forceFresh && REF_TABS_.indexOf(name) >= 0)) && !_dirtyTabs[name]) {   // #31 written in this call → the Sheet
     t = tabFromCache_(name);
     if (t) return (_tables[name] = t);
   }
@@ -206,7 +231,7 @@ function hasTab_(name) {
 }
 function readTableSheet_(name) {
   var sh = sheet_(name);
-  var values = sh.getDataRange().getValues();                              // #35: one call (was getLastRow + getLastColumn + getValues)
+  var values = withRetry_(function () { return sh.getDataRange().getValues(); });   // #31 Google storage errors retried                              // #35: one call (was getLastRow + getLastColumn + getValues)
   if (!values.length || !values[0].length || (values.length === 1 && values[0].join('') === '')) return { sh: sh, headers: [], idx: {}, rows: [] };
   var headers = values[0].map(function (h) { return String(h).trim(); });
   var idx = {};
@@ -256,7 +281,7 @@ function appendObjects_(name, objs) {
   var start = sh.getLastRow() + 1;
   try {
     ensureGrid_(sh, start + data.length - 1, headers.length);
-    sh.getRange(start, 1, data.length, headers.length).setValues(data);
+    withRetry_(function () { sh.getRange(start, 1, data.length, headers.length).setValues(data); });
     var memo = _tables[name];
     tabChanged_(name);
     focusTouch_(name, objs.map(function (o) { return o.student_code; }));   // SVL #18
@@ -282,7 +307,7 @@ function updateRow_(name, rowNum, fields) {
     for (var k = 0; k < cols.length; ) {
       var j = k; while (j + 1 < cols.length && cols[j + 1] === cols[j] + 1) j++;
       var vals = cols.slice(k, j + 1).map(function (i) { var v = fields[headers[i]]; return v === null ? '' : v; });
-      sh.getRange(rowNum, cols[k] + 1, 1, vals.length).setValues([vals]);
+      withRetry_(function () { sh.getRange(rowNum, cols[k] + 1, 1, vals.length).setValues([vals]); });
       k = j + 1;
     }
     var memo = _tables[name], mr = memo ? memo.rows.filter(function (x) { return x._row === rowNum; })[0] : null;
@@ -1029,7 +1054,7 @@ function getFix(code, setId, one) {
 }
 
 /** One fix try: graded on the server at once. Answers only right / wrong + tries left — never the key. */
-function checkTry(code, setId, qid, answer, timeSec) {
+function checkTry(code, setId, qid, answer, timeSec, tryNo) {
   var lock = scriptLock_();
   lock.waitLock(20000);
   try {
@@ -1039,6 +1064,11 @@ function checkTry(code, setId, qid, answer, timeSec) {
     var r = responsesOf_(setId).filter(function (x) { return String(x.qid) === String(qid); })[0];
     if (!q || !r) throw new Error('SESSION: Question not found.');
     var tries = triesOf_(setId, qid), fx = fixState_(q, r, tries);
+    var dup = tryAgain_(q, tries, answer, tryNo); if (dup) {             // #31: the page sent this try again (its reply was lost) → saved once
+      var rr = responsesOf_(setId);
+      dup.best = { right: rr.filter(function (x) { return Number(x.best_correct) === 1; }).length, n: rr.length };
+      dup.status = fx.status; dup.tries_left = fx.tries_left; dup.tried = fx.tried; return dup;
+    }
     var out = function (extra) {
       var rows = responsesOf_(setId);
       var o = { ok: true, qid: q.qid, best: { right: rows.filter(function (x) { return Number(x.best_correct) === 1; }).length, n: rows.length } };
@@ -1067,6 +1097,15 @@ function checkTry(code, setId, qid, answer, timeSec) {
   } finally { lock.releaseLock(); }
 }
 
+/** SVL #31 (Math Gym #77) never twice: the page numbers its tries (tryNo = 1, 2 …). When the Sheet already holds try tryNo of this
+ *  question with the same answer, the page is sending it again after a lost reply → that try's saved result, nothing written.
+ *  A different answer for an existing try number = the page is behind → the usual rules answer. */
+function tryAgain_(q, tries, answer, tryNo) {
+  var n = Math.round(Number(tryNo) || 0); if (!n || !q || tries.length < n) return null;
+  var t = tries.filter(function (x) { return Number(x.try_no) === n; })[0]; if (!t) return null;
+  var a = cleanAnswer_(q, answer); if (a === null || a === '' || clean_(t.answer) !== String(a)) return null;
+  return { ok: true, dup: true, qid: q.qid, correct: Number(t.correct) === 1, n_tries: tries.length };
+}
 /** #43 Fix feels instant: the key of the ONE Fix question the student has open (encoded), fetched while they think. The
  *  browser shows right / wrong at once; checkTry still records every try and is the truth. Not for a question already
  *  right, fixed or locked. */

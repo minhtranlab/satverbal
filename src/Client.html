@@ -35,7 +35,7 @@
   /* ---- write queue (#42): a change shows on screen at once; the save runs in the background, in order, retried once.
      If it still fails, the screen is put back (job.undo) and a clear message says what was not saved. Nothing is lost while
      moving around inside the app; closing the tab with unsaved changes asks first. "Saving… / Saved ✓" bottom right. ---- */
-  var WQ = { list: [], busy: false, seq: 0, idle: [] };
+  var WQ = { list: [], busy: false, seq: 0, idle: [] }, QUIET_WAIT = [4000, 8000, 15000, 30000];
   function saveDot(state, msg) {
     var d = $('#wq-dot'); if (!d) { d = el('div', { id: 'wq-dot', role: 'status', 'aria-live': 'polite' }); document.body.appendChild(d); }
     d.className = state; d.textContent = msg || (state === 'busy' ? 'Saving…' : state === 'ok' ? 'Saved ✓' : 'Not saved');
@@ -63,6 +63,10 @@
       }).catch(function (e) {
         var appMsg = /^(Error:\s*)?(LOGIN|SESSION|FORM):/.test(String((e && e.message) || e));
         if (n < 1 && !appMsg) { setTimeout(function () { attempt(n + 1); }, 1500); return; }   // retry once (network)
+        // SVL #31 (Math Gym #77): a try / an autosave is never given up while the page is open — quiet waits 4, 8, 15, then every
+        // 30 s ("Saving … (slow connection)"); the server knows each try by its number, so a try that arrived before its reply
+        // was lost is saved once. Saves stay in order (one at a time).
+        if (job.quiet && !appMsg) { saveDot('busy', 'Saving … (slow connection)'); setTimeout(function () { attempt(n + 1); }, QUIET_WAIT[Math.min(n - 1, QUIET_WAIT.length - 1)]); return; }
         WQ.list.shift(); WQ.busy = false;
         try { if (job.undo) job.undo(); } catch (x) {}
         WQ.failed = true; saveDot('fail', 'Not saved'); $('#toast').classList.remove('on');
@@ -1381,7 +1385,7 @@
       if (A.home) (A.home.assignments || []).concat(A.home.open || []).forEach(function (x) { if (x.set_id === sid0) x.answered = nAns; });
     } catch (e) {}
     var pl = payload(); pl.pause = true;
-    enqueue({ label: 'Save', fn: 'autosave', args: [A.code, A.st.session_id, pl], done: function () { A.homeAt = 0; if ($('#scr-home').classList.contains('on')) showHome(); } });
+    enqueue({ label: 'Save', quiet: true, fn: 'autosave', args: [A.code, A.st.session_id, pl], done: function () { A.homeAt = 0; if ($('#scr-home').classList.contains('on')) showHome(); } });
     toast('Saved. Continue it from your home page.', 2500);
     showHome(true);
   }
@@ -1923,7 +1927,7 @@
                    tried: (q.tried || []).concat(!corr && mcq ? [a] : []), best: VW.best ? { right: VW.best.right + (corr ? 1 : 0), n: VW.best.n } : null };
       var sid = VW.sid;
       if (VW.pwt) { if (!q.n_tries && corr) mine.status = 'right'; }
-      enqueue({ label: 'Your try', fn: VW.pwt ? 'pwtCheck' : 'checkTry', args: [A.code, sid, q.qid, ans, secs], apply: function () { applyCheck(q, ans, mine); },
+      enqueue({ label: 'Your try', quiet: true, fn: VW.pwt ? 'pwtCheck' : 'checkTry', args: [A.code, sid, q.qid, ans, secs, n], apply: function () { applyCheck(q, ans, mine); },
         undo: function () {
           if (!VW || VW.sid !== sid) return;
           q.status = before.status; q.tried = before.tried; q.n_tries = before.n_tries; q.tries_left = before.tries_left; q.answer = before.answer;
@@ -1942,7 +1946,7 @@
       return;
     }
     btn.disabled = true;
-    call(VW.pwt ? 'pwtCheck' : 'checkTry', A.code, VW.sid, q.qid, ans, secs).then(function (r) {
+    call(VW.pwt ? 'pwtCheck' : 'checkTry', A.code, VW.sid, q.qid, ans, secs, (q.n_tries || 0) + 1).then(function (r) {
       if (r.ended) { pwtEnded(r); return; }
       if (r.stale) { pwtStale(r); return; }
       if (r.skipped) { pwtSkipped(q, r); return; }

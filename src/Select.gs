@@ -574,6 +574,7 @@ function focusTouch_(name, codes) {
     var c = CacheService.getScriptCache(), put = {}, n = 0;
     (codes || []).forEach(function (x) { var k = normCode_(x); if (k) { put[focusVerKey_(k)] = newToken_(); n++; } });
     if (!n) put[FOCUS_GLOBAL_KEY_] = newToken_();
+    if (_inLock) { Object.keys(put).forEach(function (k) { _relPut[k] = put[k]; }); return; }   // #31: with the tokens at the lock release
     c.putAll(put, 21600);
   } catch (e) {}
 }

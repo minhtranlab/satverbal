@@ -58,7 +58,7 @@ const MOCK_RUN = `<script>
 </script>`;
 
 function start(port) {
-  const st = { gas: makeGas(), offline: false, rpcLog: [], latency: 0 };
+  const st = { gas: makeGas(), offline: false, rpcLog: [], latency: 0, fnLatency: {}, lose: {}, fail: {} };
   st.reset = () => { st.gas = makeGas(); st.rpcLog = []; };
   const server = http.createServer((req, res) => {
     if (req.url === '/' || req.url.startsWith('/?')) { res.writeHead(200, { 'content-type': 'text/html; charset=utf-8' }); res.end(page()); return; }
@@ -68,11 +68,13 @@ function start(port) {
       req.on('end', () => {
         if (st.offline) { res.writeHead(503); res.end('offline'); return; }
         const { fn, args } = JSON.parse(body);
+        if (st.fail && st.fail[fn] > 0) { st.fail[fn]--; st.rpcLog.push({ fn, failed: true }); res.writeHead(503); res.end('failed'); return; }   // SVL #31: the call never reaches the server
         let out;
         try { st.gas.fresh(); out = { result: st.gas.call(fn, args) }; } catch (e) { out = { error: e.message }; if (!/^(LOGIN|SESSION|FORM)/.test(e.message)) console.error('RPC error', fn, e.stack); }
         const txt = JSON.stringify(out);
         st.rpcLog.push(fn === 'getFigures' ? { fn, req: body.length, res: txt, args } : { fn, req: body.length, res: txt });   // SVL #18: which figures were asked
-        setTimeout(() => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(txt); }, st.latency);
+        if (st.lose && st.lose[fn] > 0) { st.lose[fn]--; st.rpcLog[st.rpcLog.length - 1].lost = true; res.writeHead(503); res.end('lost'); return; }   // SVL #31: saved, but the reply is lost
+        setTimeout(() => { res.writeHead(200, { 'content-type': 'application/json' }); res.end(txt); }, (st.fnLatency && st.fnLatency[fn]) || st.latency);
       });
       return;
     }

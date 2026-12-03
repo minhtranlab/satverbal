@@ -35,11 +35,15 @@ function strict(obj, label) {
   } });
 }
 
+// SVL #31: inject Google's transient errors — FAIL.setValues / FAIL.getValues / FAIL.flush = how many calls fail next
+const FAIL = { setValues: 0, getValues: 0, flush: 0, msg: 'Exception: Service error: Spreadsheets (reading from storage (DEADLINE_EXCEEDED))' };
+function failNext_(op) { if (FAIL[op] > 0) { FAIL[op]--; throw new Error(FAIL.msg); } }
 class Range {
   constructor(sh, r, c, nr, nc) { Object.assign(this, { sh, r, c, nr, nc }); }
   cells(fn) { for (let i = 0; i < this.nr; i++) for (let j = 0; j < this.nc; j++) fn(this.r + i, this.c + j); return this; }
   getRow() { return this.r; } getColumn() { return this.c; } getNumRows() { return this.nr; } getNumColumns() { return this.nc; } getSheet() { return this.sh._proxy; }
   getValues() {
+    failNext_('getValues');
     const out = [];
     for (let i = 0; i < this.nr; i++) {
       const row = this.sh.rows[this.r - 1 + i] || [];
@@ -51,6 +55,7 @@ class Range {
   }
   getValue() { return this.getValues()[0][0]; }
   setValues(vals) {
+    failNext_('setValues');
     if (vals.length !== this.nr || vals.some(r => r.length !== this.nc)) throw new Error(`setValues dims ${vals.length}x${vals[0] && vals[0].length} vs ${this.nr}x${this.nc} on ${this.sh.name}`);
     for (let i = 0; i < this.nr; i++) {
       const ri = this.r - 1 + i;
@@ -162,7 +167,7 @@ function createGas(appDir, tabs, opts = {}) {
   const ctx = {
     console, JSON, Math, Object, Array, String, Number, Boolean, RegExp, Error, isNaN, parseInt, parseFloat, Promise,
     Date: SDate,
-    SpreadsheetApp: { openById: () => ss, getActiveSpreadsheet: () => ss, newDataValidation: rule, flush: () => {},
+    SpreadsheetApp: { openById: () => ss, getActiveSpreadsheet: () => ss, newDataValidation: rule, flush: () => { failNext_('flush'); },
       BorderStyle: { SOLID: 'SOLID' }, GroupControlTogglePosition: { BEFORE: 'BEFORE', AFTER: 'AFTER' },
       getUi: () => { throw new Error('no UI in this context'); } },
     Charts: { ChartHiddenDimensionStrategy: { SHOW_BOTH: 'SHOW_BOTH' } },
@@ -183,19 +188,19 @@ function createGas(appDir, tabs, opts = {}) {
       }
     },
     ContentService: { MimeType: { TEXT: 'TEXT' }, createTextOutput: t => ({ setMimeType() { return this; }, getContent: () => t }) },
-    Utilities: { formatDate: fmtDate, base64Encode: b => Buffer.from(b).toString('base64'), DigestAlgorithm: { SHA_256: 'sha256', MD5: 'md5' },
+    Utilities: { sleep: () => {}, formatDate: fmtDate, base64Encode: b => Buffer.from(b).toString('base64'), DigestAlgorithm: { SHA_256: 'sha256', MD5: 'md5' },
       computeDigest: (alg, str) => Array.from(require('crypto').createHash(alg).update(String(str), 'utf8').digest()).map(v => v > 127 ? v - 256 : v) },
     Session: { getScriptTimeZone: () => 'Asia/Ho_Chi_Minh', getActiveUser: () => ({ getEmail: () => '' }), getEffectiveUser: () => ({ getEmail: () => 'owner@x' }) },
     ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/TEST/exec' }) },
     HtmlService: { XFrameOptionsMode: { DEFAULT: 0, ALLOWALL: 1 } }
   };
   const driveState = { denied: false }; // true = DriveApp throws like in a simple trigger (no authorization)
-  const store = new Map(), cstats = { gets: 0, puts: 0 }, dstats = { reads: 0 };
+  const store = new Map(), cstats = { gets: 0, puts: 0, putAlls: 0, putCalls: 0 }, dstats = { reads: 0 };
   const cache = {
     get(k) { cstats.gets++; return store.has(k) ? store.get(k) : null; },
     getAll(ks) { cstats.gets++; const o = {}; ks.forEach(k => { if (store.has(k)) o[k] = store.get(k); }); return o; },
     put(k, v) { if (String(v).length > 100000) throw new Error('Cache value too large'); cstats.puts++; store.set(k, String(v)); },
-    putAll(o) { Object.keys(o).forEach(k => cache.put(k, o[k])); },
+    putAll(o) { cstats.putAlls++; Object.keys(o).forEach(k => { if (String(o[k]).length > 100000) throw new Error('Cache value too large'); cstats.puts++; store.set(k, String(o[k])); }); },
     remove(k) { store.delete(k); }
   };
   const iter = a => { let i = 0; return { hasNext: () => i < a.length, next: () => a[i++] }; };
@@ -215,11 +220,11 @@ function createGas(appDir, tabs, opts = {}) {
   // SVL: the Sheet / Drive ids stay empty in the repo until Minh made them (ticket #3) — the mock gives made-up ones
   if (!ctx.LIBRARY_FOLDER_ID && opts.libId) ctx.LIBRARY_FOLDER_ID = opts.libId; if (!ctx.SHEET_ID) ctx.SHEET_ID = 'FX-SHEET';
   return {
-    ctx, sheets, order, cache: store, cstats, dstats, drive: driveState,
+    ctx, sheets, order, cache: store, cstats, dstats, drive: driveState, FAIL,
     calls() { return CALLS; }, resetCalls() { CALLS = 0; },
     admin(fn) { return ctx[fn + '_'](); },
     call(fn, args) { if (typeof ctx[fn] !== 'function' || fn.endsWith('_')) throw new Error('No such server function: ' + fn); ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; return ctx[fn](...args); },   // one call = one fresh execution
-    fresh() { ['_settings', '_qrows', '_batchLive', '_skillIdx', '_libIdx', '_timeNorms', '_ss', '_plForms', '_skProf', '_ovr', '_plItems', '_asgTitle', '_modTab'].forEach(k => { if (k in ctx) ctx[k] = null; }); ctx._batch = {}; ctx._setQ = {}; ctx._plLatest = {}; ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; ctx._ratIdx = null; ctx._ratB = {}; for (const k of [...store.keys()]) if (/^sml[vth]_/.test(k)) store.delete(k); }, // = a new Apps Script execution
+    fresh() { ['_settings', '_qrows', '_batchLive', '_skillIdx', '_libIdx', '_timeNorms', '_ss', '_plForms', '_skProf', '_ovr', '_plItems', '_asgTitle', '_modTab'].forEach(k => { if (k in ctx) ctx[k] = null; }); ctx._batch = {}; ctx._setQ = {}; ctx._plLatest = {}; ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; ctx._ratIdx = null; ctx._ratB = {}; ctx._dirtyTabs = {}; ctx._relPut = {}; ctx._inLock = 0; for (const k of [...store.keys()]) if (/^sml[vthc]_/.test(k)) store.delete(k); }, // = a new Apps Script execution
     shift(ms) { SHIFT += ms; }, resetShift() { SHIFT = 0; },
     table(name) { const k = Object.keys(sheets).find(x => sheets[x].name === name); const rows = sheets[k].rows; const h = rows[0]; return rows.slice(1).filter(r => r.some(v => v !== '')).map(r => Object.fromEntries(h.map((k, i) => [k, r[i] === undefined ? '' : shown(r[i])]))); }
   };

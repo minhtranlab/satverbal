@@ -179,7 +179,7 @@ function pwtOpen(code, sid) {
 }
 
 /** Student: one try of the open question (try 1 = the first try of Practice; later tries = Fix). Right / wrong only. */
-function pwtCheck(code, sid, qid, answer, timeSec) {
+function pwtCheck(code, sid, qid, answer, timeSec, tryNo) {
   var lock = scriptLock_(); lock.waitLock(20000);
   try {
     var x = pwtStudent_(code, sid), t = x.t, s = x.s;
@@ -196,6 +196,14 @@ function pwtCheck(code, sid, qid, answer, timeSec) {
     var a = cleanAnswer_(q, answer);
     if (a === null) return { ok: false, msg: 'Choose one of the answers.' };
     if (a === '') return { ok: false, msg: 'Enter an answer first.' };
+    if (tryNo) {                                                      // #31: a try sent again after a lost reply → its saved result, nothing written
+      var dup = tryAgain_(q, triesOf_(sid, qid), answer, tryNo);
+      if (dup) {
+        var rd = responsesOf_(sid), r0 = rd.filter(function (z) { return String(z.qid) === qid; })[0], fx0 = r0 ? fixState_(q, r0, triesOf_(sid, qid)) : null;
+        dup.status = fx0 ? fx0.status : (dup.correct ? 'right' : 'open'); dup.tried = fx0 ? fx0.tried : []; dup.tries_left = null; dup.can_next = dup.correct; dup.first = Number(tryNo) === 1;
+        dup.best = { right: rd.filter(function (z) { return Number(z.best_correct) === 1; }).length, n: rd.length }; return dup;
+      }
+    }
     var secs = Math.max(0, Math.min(Number(timeSec) || 0, 3600)), now = nowIso_(), corr = isCorrect_(q, a), mcq = (q.type || 'mcq') === 'mcq';
     var r = responsesOf_(sid).filter(function (z) { return String(z.qid) === qid; })[0];
     if (!r) {                                                         // try 1 = a normal Responses row (Practice fields)
