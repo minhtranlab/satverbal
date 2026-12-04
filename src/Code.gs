@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.4.1 (2026-12-04, PDF wave 2 live: +702 real-test items; screenshot figures at their own pixels; after v0.4.0)';
+var APP_VERSION = 'v0.5.0 (2026-12-04, from SML v0.24.1 + v0.25.0: zoom pen fix, every Ask + Checked ✓ + A badge, Present auto-refresh + Back / Forward, Control Crossed out, time on screen, slow-right not counted)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -822,7 +822,7 @@ function fullEvents_(s, payload) {
 function deriveMetrics_(events, qids) {
   var m = {};
   qids.forEach(function (id) { m[id] = { visits: 0, time_ms: 0, first_visit_ms: null, order: null, answers: [], calc: false, ref: false, ever_marked: false,
-                                          iv: [], last_ans_t: null, away_n: 0, away_ms: 0 }; });
+                                          iv: [], last_ans_t: null, away_n: 0, away_ms: 0, away_iv: [] }; });
   var openQ = null, openT = 0, visitIdx = {}, order = 0, calcOpen = false, lastT = 0, resumeQ = null;
   function close(t) {
     if (openQ && m[openQ]) {
@@ -849,7 +849,7 @@ function deriveMetrics_(events, qids) {
       case 'q_leave': if (openQ === q) { if (String(e.value) === 'pagehide') resumeQ = q; close(t); } break;
       case 'review_open': case 'part_end': resumeQ = null; close(t); break;
       case 'select': case 'change': if (m[q]) { m[q].answers.push(String(e.value)); m[q].last_ans_t = t; } break;
-      case 'away': if (m[q]) { m[q].away_n++; m[q].away_ms += Math.max(0, Number(e.value) || 0); } break;
+      case 'away': if (m[q]) { var d = Math.max(0, Number(e.value) || 0); m[q].away_n++; m[q].away_ms += d; m[q].away_iv.push([t - d, t]); } break;
       case 'mark': if (m[q]) m[q].ever_marked = true; break;
       case 'calc_open': calcOpen = true; if (openQ && m[openQ]) m[openQ].calc = true; break;
       case 'calc_close': calcOpen = false; break;
@@ -862,6 +862,8 @@ function deriveMetrics_(events, qids) {
   // then; a revisit after it — no change — does not count). No answer event (old data) → all the time.
   qids.forEach(function (id) {
     var x = m[id];
+    // #129 the part of the away time that fell INSIDE this question's visits (a closed page is already outside them)
+    x.away_in_ms = x.away_iv.reduce(function (a, w) { return a + x.iv.reduce(function (b, v) { return b + Math.max(0, Math.min(v[1], w[1]) - Math.max(v[0], w[0])); }, 0); }, 0);
     if (x.last_ans_t === null) { x.ans_ms = x.time_ms; return; }
     x.ans_ms = x.iv.reduce(function (a, v) { return a + Math.max(0, Math.min(v[1], x.last_ans_t) - v[0]); }, 0);
   });
@@ -874,7 +876,7 @@ var SET_Q_CAP_SEC_ = 1200;
 function setTimeOf_(rows) {
   var sec = 0, capped = 0;
   rows.forEach(function (r) {
-    var t = Math.max(0, (Number(r.time_try1_sec) || 0) - (Number(r.away_sec) || 0));
+    var t = Math.max(0, (Number(r.time_try1_sec) || 0) - (Number(r.time_rule) === 2 ? 0 : Number(r.away_sec) || 0));   // #129 rule 2: away already out
     if (t > SET_Q_CAP_SEC_) { t = SET_Q_CAP_SEC_; capped++; }
     sec += t;
   });
@@ -911,9 +913,12 @@ function gradeSet_(s, state, events) {
     if (first && !fin) pattern = 'cleared';
     else if (first && fin && first !== fin) pattern = (firstCorr ? 'R' : 'W') + '→' + (corr ? 'R' : 'W');
     var tg = tags[q.qid] || ((q.tags) ? { domain: q.tags.domain, skill: q.tags.skill, subskill: q.tags.subskill, difficulty: q.tags.difficulty, level: q.tags.level } : {});
-    // #48: pace (Rushed / Slow, SLOW_RIGHT, GUESS_LIKELY, IDLE_LIKELY, placement bands) reads the time to the final answer;
-    // the total time on the question is kept (time_total_sec). A blank question: its time is "time on blank questions".
-    var totalSec = x.time_ms / 1000, timeSec = fin ? x.ans_ms / 1000 : totalSec;
+    // #129 (Minh 04/12, replaces #48's "time to the final answer"): the time of a question = ALL the time it was on the screen
+    // (every visit, checking after the answer too) minus the time the app was hidden / another window was used on it (away).
+    // Pace (Rushed / Slow), GUESS_LIKELY and IDLE_LIKELY read it. The time to the final answer stays in time_answer_sec
+    // (answering vs checking of the set). time_rule = 2 marks rows timed this way (older rows: to the final answer).
+    var totalSec = x.time_ms / 1000, ansSec = fin ? x.ans_ms / 1000 : totalSec, pl = String(s.kind) === 'placement';
+    var timeSec = pl ? ansSec : Math.max(0, totalSec - (x.away_in_ms || 0) / 1000);      // Placement keeps its bands' rule (to the final answer)
     var norm = timeNormFor_(q.type, tg.difficulty, tg.skill);
     var tp = timeProfile_(!!fin, corr, Math.min(timeSec, norm ? norm.slow * 3 : timeSec), norm, 120, S);
     var elim = ((ps.elim && ps.elim[q.qid]) || []).slice().sort();
@@ -930,7 +935,7 @@ function gradeSet_(s, state, events) {
       try1_answer: txt_(fin), try1_correct: fin ? (corr ? 1 : 0) : '', final_answer: txt_(fin), best_correct: corr ? 1 : 0,
       n_tries: fin ? 1 : 0, locked: '', fixed_at: '', n_changes: nCh, change_pattern: pattern, eliminated: elim.join(','),
       ever_marked: !!(x.ever_marked || (ps.mark && ps.mark[q.qid])), visits: x.visits,
-      time_try1_sec: round_(timeSec, 1), time_total_sec: round_(totalSec, 1), time_answer_sec: fin ? round_(timeSec, 1) : 0, pace_ratio: round_(tp.ratio, 2),
+      time_try1_sec: round_(timeSec, 1), time_total_sec: round_(totalSec, 1), time_answer_sec: fin ? round_(ansSec, 1) : 0, pace_ratio: round_(tp.ratio, 2), time_rule: pl ? '' : 2,
       away_n: x.away_n || '', away_sec: x.away_n ? round_(x.away_ms / 1000, 0) : '',
       calc_used: !!x.calc, ref_used: !!x.ref, profile: tp.profile, flags: flags.join(','), submitted_at: now,
       asked: ps.ask && q.qid in ps.ask ? 1 : '', ask_note: ps.ask && ps.ask[q.qid] ? txt_(ps.ask[q.qid]) : '',
