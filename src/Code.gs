@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.3.0 (2026-12-03, #31: save speed + never lose a save, icon pen bar + Redo, instant Next + faster teacher screens, zoom on every screen)';
+var APP_VERSION = 'v0.3.1 (2026-12-04, PDF wave 1 live: 532 real-test items; twin groups from the ledger; after v0.3.0)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */

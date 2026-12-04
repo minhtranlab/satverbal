@@ -11,9 +11,9 @@
 import fs from 'fs'; import os from 'os'; import path from 'path';
 
 const LIBRARY_FOLDER = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3'; // Drive › "SAT Verbal Lib - Library" (private, made by this login)
-const args = process.argv.slice(2), dry = args.includes('--dry');
-const [lib, ...batches] = args.filter(a => a !== '--dry');
-if (!lib || !batches.length) { console.error('usage: node tools/upload_library.mjs <data/library> BATCH [BATCH …] [--dry]'); process.exit(2); }
+const args = process.argv.slice(2), dry = args.includes('--dry'), keepFigs = args.includes('--keep-figures');
+const [lib, ...batches] = args.filter(a => !a.startsWith('--'));
+if (!lib || !batches.length) { console.error('usage: node tools/upload_library.mjs <data/library> BATCH [BATCH …] [--dry] [--keep-figures]'); process.exit(2); }
 
 const rcFile = process.env.CLASPRC || path.join(os.homedir(), '.clasprc.json');
 const rc = JSON.parse(fs.readFileSync(rcFile, 'utf8'));
@@ -71,10 +71,17 @@ for (const batch of batches) {
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
   if (data.batch !== batch) throw new Error(file + ' holds batch ' + data.batch);
   const fFolder = await folder(batch, fRoot);
-  let nFig = 0;
+  let nFig = 0, have = {};
+  if (keepFigs) {                                                     // SVL #28: --keep-figures = a figure already on Drive keeps its file (one list call, no upload)
+    let tok = '';
+    do { const r = await api(`https://www.googleapis.com/drive/v3/files?q=${q(`'${fFolder}' in parents and trashed = false`)}&fields=nextPageToken,files(id,name)&pageSize=1000` + (tok ? '&pageToken=' + tok : ''));
+      (r.files || []).forEach(x => { have[x.name] = x.id; }); tok = r.nextPageToken || ''; } while (tok);
+  }
   for (const qq of data.questions || []) for (const f of qq.figures || []) {
+    const name = path.basename(f.file);
+    if (keepFigs && have[name]) { f.drive_id = have[name]; delete f.src; nFig++; continue; }
     const png = fs.readFileSync(path.join(lib, f.file));
-    f.drive_id = await put(path.basename(f.file), fFolder, 'image/png', png);
+    f.drive_id = await put(name, fFolder, 'image/png', png);
     delete f.src;
     nFig++;
   }
