@@ -1288,4 +1288,11 @@ body.figz-open { overflow: hidden; }
 .t-rdate { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); font-weight: 600; }
 .go-ck { border: 1.5px solid #c9cfdb; background: #fff; color: #5b6478; border-radius: 999px; padding: 4px 12px; font: 700 13.5px/1.2 var(--hz-sans, 'Noto Sans', Arial, sans-serif); cursor: pointer; white-space: nowrap; }
 .go-ck.on { background: #1e8a4c; border-color: #1e8a4c; color: #fff; }
+/* SVL #43 (SML #130) Present bottom bar: Back / Forward / Current + auto refresh */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pres-nav { display: inline-flex; gap: 6px; align-items: center; }
+#scr-test.present #fb-go .pres-r { gap: 6px; } #scr-test.present #fb-go .btn-outline, #scr-test.present #fb-go .btn-blue { padding: 8px 11px; }
+#scr-test.present #fb-go .gl-at { font-size: 13px; }
+.pres-nav button[disabled] { opacity: .45; }
+.pres-auto select { font: inherit; font-size: 13.5px; padding: 6px 4px; border: 1.5px solid var(--line, #c9cfdb); border-radius: 8px; background: #fff; color: var(--ink); }
 </style>

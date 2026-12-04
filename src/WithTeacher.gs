@@ -376,6 +376,7 @@ function pwtLive(code, sid, mode, have) {
   }
   if (!qid) return { ok: true, live: info, waiting: true };
   // #126 the screen already holds this question (shown, or prefetched as the next one): no question again — live info only
+  if (present) info.qids = setQids_(s);                              // #130 Back / Forward on Present: the session's questions in order
   var same = (have || []).map(String).indexOf(qid) >= 0, d;
   if (same) { d = { ok: true, same: true }; info.no = setQids_(s).indexOf(qid) + 1; }
   else {
@@ -397,6 +398,25 @@ function pwtLive(code, sid, mode, have) {
     info.hint_html = '';                                             // #118 a place for a hint (later: from the private explain files)
   }
   d.live = info; d.t = Date.now() - T0;
+  return d;
+}
+/** #130 Present: an EARLIER question of this session (Back / Forward), read only — the question as the student answered it
+ *  (tries, crossed-out wrong tries, right / fixed), no key (Show answer fetches it), no code. */
+function pwtLiveAt(code, sid, qid) {
+  requireTeacher_(code);
+  var t = pwtFind_(sid); if (!t) throw new Error('SESSION: This session was not found.');
+  var s = findSet_(sid), st = findStudent_(t.student_code), qids = setQids_(s);
+  qid = String(qid || ''); if (qids.indexOf(qid) < 0) throw new Error('FORM: Not a question of this session.');
+  var d = goOverData(code, [qid]), q = setQuestions_(s).filter(function (x) { return x.qid === qid; })[0];
+  if (q) d.questions[0].label = 'Q' + q.display_no;
+  d.keys = {}; d.questions[0].meta = null; d.questions[0].code = '';
+  var r = respAllOf_(sid).filter(function (x) { return String(x.qid) === qid; })[0];
+  var info = { session_id: String(sid), student: st ? String(st.name || t.student_code) : String(t.student_code), status: String(t.status), mode: 'present',
+               now: Date.now(), qid: qid, no: qids.indexOf(qid) + 1, qids: qids, past: qid !== clean_(t.current_qid), current: clean_(t.current_qid) };
+  info.tries = triesOf_(sid, qid).map(function (x) { return { a: clean_(x.answer), ok: Number(x.correct) === 1, s: Math.round(Number(x.time_sec) || 0) }; });
+  info.skipped = !!(r && keySkip_(r));
+  info.state = info.skipped ? 'skipped' : !r ? 'working' : Number(r.try1_correct) === 1 ? 'right' : Number(r.best_correct) === 1 ? 'fixed' : 'wrong';
+  d.live = info;
   return d;
 }
 /** #126 Teacher screens (Present / Control), right after a Refresh: the question the student's next Next will open, read
