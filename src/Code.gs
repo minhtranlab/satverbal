@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.4.0 (2026-12-04, from SML v0.22.2–v0.24.0: highlighter one even stroke; Snapshot; ABC cross-out on every try + Control two columns; new figure zoom)';
+var APP_VERSION = 'v0.4.1 (2026-12-04, PDF wave 2 live: +702 real-test items; screenshot figures at their own pixels; after v0.4.0)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -520,6 +520,8 @@ function figWidth_(f) {
   if (!w) {                                                             // SVL #28: a PDF crop with no width → its box in pt (source_crop.bbox_pt = [x1, y1, x2, y2]) × 96/72
     var bb = f.source_crop && f.source_crop.bbox_pt;
     if (bb && bb.length === 4 && Number(bb[2]) > Number(bb[0])) return Math.round((Number(bb[2]) - Number(bb[0])) * 4 / 3);
+    var bp = f.source_crop && f.source_crop.bbox_px;                    // SVL #37: PDF wave 2 = screenshots of the digital test (1500 px pages);
+    if (bp && bp.length === 4 && Number(bp[2]) > Number(bp[0])) return Math.round(Number(bp[2]) - Number(bp[0]));   // the crop at its own pixels (table text ≈ 13 px)
     return null;
   }
   return f.crop && /^pt$/i.test(String(f.crop.unit || '')) ? Math.round(w * 4 / 3) : w;
