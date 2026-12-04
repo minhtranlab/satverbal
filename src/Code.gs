@@ -516,7 +516,12 @@ function setProfile_(s, n) {
 /** SVL #14: display width of a figure in CSS px. A College Board crop gives its width in pt (crop.unit "pt") → × 96/72, the
  *  size it has on the printed CB page (table text ≈ 12–13 px); other figures: width as given (px). */
 function figWidth_(f) {
-  var w = Number(f.width) || 0; if (!w) return null;
+  var w = Number(f.width) || 0;
+  if (!w) {                                                             // SVL #28: a PDF crop with no width → its box in pt (source_crop.bbox_pt = [x1, y1, x2, y2]) × 96/72
+    var bb = f.source_crop && f.source_crop.bbox_pt;
+    if (bb && bb.length === 4 && Number(bb[2]) > Number(bb[0])) return Math.round((Number(bb[2]) - Number(bb[0])) * 4 / 3);
+    return null;
+  }
   return f.crop && /^pt$/i.test(String(f.crop.unit || '')) ? Math.round(w * 4 / 3) : w;
 }
 /** Client-safe question object — whitelist only (never key, accepted, tags, source, notes). Figures: src only when given. */

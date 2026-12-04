@@ -15,6 +15,7 @@ console.log('[server: what the browser gets for a CB figure]');
   check(/^Table titled/.test(f.alt), 'alt text = kind + title (' + f.alt.slice(0, 40) + '…)');
   const fx3 = C.clientQuestion_(C.libQuestions_(['FX1-003'])[0], false).figures[0];
   check(fx3.width === 320 && fx3.position === 'before_stem', 'an older figure (px, no crop) keeps its width: ' + fx3.width);
+  check(C.figWidth_({ width: null, source_crop: { page: 7, bbox_pt: [40, 60, 566, 130] } }) === 701 && C.figWidth_({ width: null }) === null, 'SVL #28: a PDF crop with no width → its box (526 pt) × 4/3 = 701 px; nothing known → none');
 }
 
 async function figCheck(page, scope, label, dev) {
