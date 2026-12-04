@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.5.0 (2026-12-04, from SML v0.24.1 + v0.25.0: zoom pen fix, every Ask + Checked ✓ + A badge, Present auto-refresh + Back / Forward, Control Crossed out, time on screen, slow-right not counted)';
+var APP_VERSION = 'v0.5.1 (2026-12-04, "Right (slow — not counted)" for the teacher only; #44 library fixes)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */

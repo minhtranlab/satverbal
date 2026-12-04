@@ -57,6 +57,11 @@ console.log('[server: slow-right does not count]');
   const P = res.pwt, row = P.questions.find(x => x.qid === a1.q);
   check(P.n === 3 && P.right === 2 && P.wrong === 1 && P.slow === 1 && row.status === 'slow', 'session summary: 2 right · 1 wrong of 3 counted; the slow right listed as "slow" (' + JSON.stringify({ n: P.n, right: P.right, wrong: P.wrong, slow: P.slow }) + ')');
   check(res.first_try.n === 3 && res.first_try.right === 2, 'the session result counts 3 (the slow right in neither)');
+  // SVL #47 (SML #131) the label is the TEACHER's: the student's own summary shows a plain "Right" (and counts it), no explanatory line
+  G.fresh(); const stu = G.call('getResult', [SC, sid]), SP = stu.pwt, srow = SP.questions.find(x => x.qid === a1.q);
+  check(srow.status === 'right' && !SP.slow && SP.n === 4 && SP.right === 3 && SP.wrong === 1 && !/slow/i.test(JSON.stringify(SP.questions.map(x => x.status))),
+    '#47 student summary: a plain "Right" for it (4 questions, 3 right, 1 wrong), no "slow" anywhere');
+  check(R(a1.q).flags.includes('SLOW_HELP'), '#47 the data keeps SLOW_HELP (counts nothing for skill bars / levels)');
   // normal practice unchanged: a slow right counts as right (SLOW_RIGHT)
   const sp = G.call('startPractice', ['FX-T01', 'RX.B', 5]); G.fresh();
   const t = G.call('getSet', ['FX-T01', sp.set_id, {}]); const q0 = t.questions[0].qid, ans = { [q0]: kq(G, q0).key };
@@ -82,6 +87,12 @@ console.log('[page: the session summary says "Right (slow — not counted)"]');
     const tx = await page.$eval('#scr-result', e => e.innerText);
     check(/Right \(slow — not counted\)/.test(tx) && /not counted as right or wrong/.test(tx), 'summary: "Right (slow — not counted)" + the line explaining it');
     await H.shot(page, 'time43_slow_summary');
+    const { page: sp } = await E.newPage('ipad');
+    await H.login(sp, E.url, SC); await sp.waitForSelector('#scr-home');
+    await sp.evaluate(id => SMLX.call('getResult', SMLX.A.code, id).then(SMLX.renderResult), sid); await sp.waitForSelector('#scr-result.on #pwt-qs');
+    const sv = await sp.evaluate(() => ({ st: [...document.querySelectorAll('#pwt-qs tbody tr td')].map(x => x.textContent).join('|'), line: !!document.querySelector('#pwt-slowline'), r: document.querySelector('#score-first .v').textContent, body: document.querySelector('#scr-result').innerText }));
+    check(/✓ Right/.test(sv.st) && !sv.line && sv.r === '1/1' && !/not counted|Right \(slow/i.test(sv.body), '#47 the student\'s own summary: a plain "✓ Right" (Right ' + sv.r + '), no "not counted" label or line');
+    await H.shot(sp, 'time43_slow_summary_student');
   } catch (e) { console.error(e); check(false, 'exception: ' + e.message); }
   await E.close(); process.exit(H.summary() ? 1 : 0);
 })();

@@ -106,12 +106,21 @@ console.log('[static: "Practice" spelling]');
     const srv = g.table('Responses').find(r => r.set_id === s1.set_id && r.qid === pool[0]);
     check(srv.checked_at && srv.ask_status === 'resolved' && srv.resolved_by === 'checked', 'saved: checked_at + the Ask resolved (by checked)');
     await shot(p, 'marks43_checked_row');
+    // SVL #47 (Math Gym v0.21.0 follow-up): Undo of ✓ on the row shows the reopened "A" AT ONCE (before the server answers)
+    E.st.fnLatency = { checkQuestion: 3000 };
+    await p.click('.t-row[data-q="' + pool[0] + '"] [data-rck]'); await sleep(300);
+    const ru = (await rowInfo()).find(r => r.q === pool[0]);
+    check(ru && ru.a && !ru.ck && /Check/.test(ru.btn), '#47 Undo ✓ with a slow server (3 s): the "A" is back at once (0.3 s), the row unchecked');
+    await sleep(3600);
+    await p.click('.t-row[data-q="' + pool[0] + '"] [data-rck]'); await sleep(3600); E.st.fnLatency = {};
+    check((await rowInfo()).find(r => r.q === pool[0]).ck, '  checked again (for the next steps)');
     // the go-over shows ✓ Checked in its top bar; tapping it there = Undo (everywhere)
     await p.click('.t-row[data-q="' + pool[0] + '"] .t-rm'); await p.waitForSelector('#scr-test.going #go-ck'); await waitMath(p);
     check(await p.$eval('#go-ck', b => b.classList.contains('on') && /Checked/.test(b.textContent)), 'Go over: "✓ Checked" in the top bar (the same mark)');
     await shot(p, 'marks43_goover_checked');
-    await p.click('#go-ck'); await sleep(700);
+    E.st.fnLatency = { checkQuestion: 3000 }; await p.click('#go-ck'); await sleep(300);   // SVL #47: at once, before a slow server answers
     check(await p.$eval('#go-ck', b => !b.classList.contains('on') && /Check/.test(b.textContent)) && /Asked/.test(await p.$eval('#scr-test', e => e.innerText)), 'tap it again (Undo): unchecked, the Ask back ("Asked: …" in the top bar)');
+    await sleep(3600); E.st.fnLatency = {};
     const srv2 = g.table('Responses').find(r => r.set_id === s1.set_id && r.qid === pool[0]);
     check(!srv2.checked_at && srv2.ask_status === 'open', 'saved: unchecked, the Ask open again');
     // the teacher's result grid: the "A" badge on the cell
