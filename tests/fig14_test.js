@@ -17,6 +17,9 @@ console.log('[server: what the browser gets for a CB figure]');
   check(fx3.width === 320 && fx3.position === 'before_stem', 'an older figure (px, no crop) keeps its width: ' + fx3.width);
   check(C.figWidth_({ width: null, source_crop: { page: 7, bbox_pt: [40, 60, 566, 130] } }) === 701 && C.figWidth_({ width: null }) === null, 'SVL #28: a PDF crop with no width → its box (526 pt) × 4/3 = 701 px; nothing known → none');
   check(C.figWidth_({ width: null, source_crop: { page: 7, bbox_px: [8, 88, 690, 450] } }) === 682, 'SVL #37: a wave-2 screenshot crop (bbox_px, 682 px wide) → shown at its own 682 px');
+  check(C.figWidth_({ width: 400, source_crop: { how: 're-cropped', image_px: [492, 494], before: { bbox_px: [10, 10, 105, 300] } } }) === 400
+        && C.figWidth_({ width: 400, source_crop: { bbox_px: [10, 10, 105, 300] } }) === 400, 'SVL #52: a re-cropped figure with `width` 400 → 400 px (the old 95 px crop, top level or under source_crop.before, is ignored)');
+  check(C.figWidth_({ width: null, source_crop: { how: 're-cropped', image_px: [492, 494], before: { bbox_px: [10, 10, 105, 300] } } }) === null, 'SVL #52: no `width` and only an old crop under source_crop.before → no width (the readable-size rule)');
 }
 
 async function figCheck(page, scope, label, dev) {

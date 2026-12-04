@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.5.2 (2026-12-04, iPad pen lag fix — one repaint per frame, cached ink layer; SML v0.25.2)';
+var APP_VERSION = 'v0.5.3 (2026-12-04, 160 more old-app items (SV2 / EL / V1 / DR) + figure widths of the 25 re-cropped PDF figures)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -516,7 +516,7 @@ function setProfile_(s, n) {
 /** SVL #14: display width of a figure in CSS px. A College Board crop gives its width in pt (crop.unit "pt") → × 96/72, the
  *  size it has on the printed CB page (table text ≈ 12–13 px); other figures: width as given (px). */
 function figWidth_(f) {
-  var w = Number(f.width) || 0;
+  var w = Number(f.width) || 0;                                         // SVL #52: `width` (display px) always wins when set (25 re-cropped PDF figures, W2C-135 → 400); the old crop under source_crop.before is never read
   if (!w) {                                                             // SVL #28: a PDF crop with no width → its box in pt (source_crop.bbox_pt = [x1, y1, x2, y2]) × 96/72
     var bb = f.source_crop && f.source_crop.bbox_pt;
     if (bb && bb.length === 4 && Number(bb[2]) > Number(bb[0])) return Math.round((Number(bb[2]) - Number(bb[0])) * 4 / 3);
