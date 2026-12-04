@@ -50,12 +50,13 @@ async function figCheck(page, scope, label, dev) {
       await page.waitForSelector('#qwrap .q.on[data-qid="' + QID + '"] .q-pass img[src]', { timeout: 15000 });
       await figCheck(page, '#qwrap .q.on', 'practice', dev);
       await shot(page, 'fig14_practice_' + dev);
-      await page.click('#qwrap .q.on .q-fig img'); await page.waitForSelector('#fig-zoom img');
-      const zw = await page.$eval('#fig-zoom img', e => e.getBoundingClientRect().width);
-      check(zw > W, dev + ': tap the table → full-size view (' + Math.round(zw) + ' px)');
+      // SVL #38 (SML #127): full screen, as big as the screen allows (the whole figure on screen; pinch / double-tap for more)
+      await page.click('#qwrap .q.on .q-fig img'); await page.waitForSelector('#figz.on #figz-img[src]'); await sleep(150);
+      const zz = await page.evaluate(() => { const r = document.querySelector('#figz-img').getBoundingClientRect(); return { w: r.width, h: r.height, vw: innerWidth, vh: innerHeight }; });
+      check(zz.w >= Math.min(W, zz.vw * 0.9) && zz.w <= zz.vw + 1 && zz.h <= zz.vh, dev + ': tap the table → full screen, ' + Math.round(zz.w) + ' px wide (screen ' + zz.vw + '), whole figure on screen');
       await shot(page, 'fig14_zoom_' + dev);
-      await page.click('#fig-zoom .fz-close'); check(!(await page.$('#fig-zoom')), dev + ': × closes it');
-      if (dev === 'desktop1280') { await page.click('#qwrap .q.on .q-fig img'); await page.keyboard.press('Escape'); check(!(await page.$('#fig-zoom')), 'Esc closes it'); }
+      await page.click('#figz-x'); check(!(await page.$('#figz.on')), dev + ': × closes it');
+      if (dev === 'desktop1280') { await page.click('#qwrap .q.on .q-fig img'); await page.waitForSelector('#figz.on'); await page.keyboard.press('Escape'); check(!(await page.$('#figz.on')), 'Esc closes it'); }
       check(errs === 0, dev + ': no page errors');
       await page.close();
     }
