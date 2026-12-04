@@ -1244,5 +1244,20 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 /* SML #127: the closed Details drawer sits off the right edge: clip it so it does not widen the page (on the iPad the layout grew to
    ~1640 px and full-screen boxes — Snapshot, figure zoom — were pushed right) */
 #scr-test.going { overflow-x: clip; }
+/* SVL #38 (SML #125) Practise with teacher: the student keeps the ABC cross-out on every try (the session view is a Fix view: .ro + .fixing hide it) */
+#scr-test.pwt.fixing .q:not(.fix-done) .q-elim { display: inline-block !important; }
+#scr-test.pwt.fixing .q.elim-mode:not(.fix-done) .ch-row:not(.out) .strike { display: block !important; }
+#scr-test.pwt.fixing .q.elim-mode:not(.fix-done) .ch-row.out:not(.tried) .undo { display: block !important; }
+/* SVL #38 (SML #128) Control in two columns when wide (laptop / iPad landscape, ≥ 900 px): the Question box on the left (open by
+   default; the passage + question scroll on their own), status, key, level, Up next and the buttons on the right; full width.
+   The phone and iPad portrait keep one column. */
+@media (min-width: 900px) {
+  .pc { max-width: none; }
+  .t-body:has(> .pc) { width: calc(100% - 32px); }
+  #pc-main.pc-2col { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  #pc-main.pc-2col > * { grid-column: 2; }
+  #pc-main.pc-2col > .pc-qbox { grid-column: 1; grid-row: 1 / span 30; position: sticky; top: 56px; max-height: calc(100vh - 72px); overflow: auto; }
+  #pc-main.pc-2col > .pc-qbox[open] { min-height: 200px; }
+}
 </style>
 
