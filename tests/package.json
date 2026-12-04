@@ -2,5 +2,7 @@
   "name": "satverbal-tests",
   "private": true,
   "description": "Local harness for SAT Verbal Lib: Apps Script mock (gas.js) + Playwright browser tests. See tests/README.md.",
-  "dependencies": {}
+  "dependencies": {
+    "html2canvas": "1.4.1"
+  }
 }

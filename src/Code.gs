@@ -604,6 +604,7 @@ function getSet(code, setId, opts) {
   if (!qs.length) throw new Error('FORM: The questions of this set are not available. Ask your teacher.');
   var S = getSettings_();
   var prof = setProfile_(s, qs.length);
+  prof.snap = !!prof.untimed;                                                       // SVL #38 (SML #128) Snapshot on untimed practice (every SVL set; no Placement / modules)
   return {
     ok: true,
     session: { session_id: String(s.set_id), form_id: String(s.set_id), attempt_no: 1, student_name: String(st.name || ''),
@@ -1048,7 +1049,7 @@ function getFix(code, setId, one) {
     Object.keys(fx).forEach(function (k) { o[k] = fx[k]; });
     return o;
   });
-  d.max_tries = mcqMax_();
+  d.max_tries = mcqMax_(); d.snap = true;                                  // SVL #38 (SML #128) Snapshot on Fix (SVL has no timed modules)
   d.best = { right: rows.filter(function (r) { return Number(r.best_correct) === 1; }).length, n: rows.length };
   d.ask_note_max = Number(getSettings_().ask_note_max) || 200;
   // #43: the key of the first open question (the one Fix opens on), so its first Check is instant too — one question only

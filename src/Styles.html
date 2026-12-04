@@ -1228,5 +1228,21 @@ button.t-mini{border:0;cursor:pointer;font:inherit;font-size:12px}
 #fb-go .pz { min-width: 46px; padding: 8px 10px; font-weight: 700; }
 #fb-go .pz:disabled { opacity: .4; }
 #fb-go .gl-at { white-space: nowrap; }
+/* SVL #38 (SML #127 + #128) Snapshot: go-over, Present, the student's Practise with teacher, normal Practice and Fix
+   (not the read-only Review) */
+.snap-only { display: none !important; }
+#scr-test.going .snap-only, #scr-test.pwt .snap-only, #scr-test.snap-ok .snap-only { display: flex !important; }
+.snapcover { position: fixed; inset: 0; z-index: 9100; background: rgba(25,28,38,.45); display: none; align-items: flex-start; justify-content: center; padding: 24px 12px; overflow-y: auto; }
+.snapcover.on { display: flex; }
+.snapbox { background: #fff; border-radius: 16px; padding: 14px 16px; max-width: 900px; width: 100%; }
+.snap-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.snap-bar b { margin-right: auto; font-size: 17px; }
+.snap-bar .snap-dl { text-decoration: none; padding: 8px 16px; }
+.snap-tip { margin: 8px 0 0; font-size: 14px; }
+.snapbox img { width: 100%; border: 1px solid var(--line-2, #d6d9e0); border-radius: 8px; margin-top: 8px; -webkit-touch-callout: default; }
+.snapping .fz-btn { visibility: hidden; }
+/* SML #127: the closed Details drawer sits off the right edge: clip it so it does not widen the page (on the iPad the layout grew to
+   ~1640 px and full-screen boxes — Snapshot, figure zoom — were pushed right) */
+#scr-test.going { overflow-x: clip; }
 </style>
 

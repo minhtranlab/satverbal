@@ -737,7 +737,7 @@
   /* ================= load / resume a test ================= */
   function openTest(setId, opts, pre) {
     // #32 t2: no old header / timer / "Saved …" while the test loads
-    var scr = $('#scr-test'); scr.classList.remove('viewing', 'ro');
+    var scr = $('#scr-test'); scr.classList.remove('viewing', 'ro', 'snap-ok');
     $('#tb-title').textContent = ''; var vb = $('#view-bar'); if (vb) vb.innerHTML = ''; setSaveDot('');
     show('scr-test'); view('v-wait');
     $('#timer').style.visibility = 'hidden';
@@ -786,6 +786,7 @@
     A.pl = false; A.plk = {};                                                          // SVL: no placement test
     A.plWait = null; A.plFin = false; A.plPend = 0;
     $('#scr-test').classList.toggle('placement', A.pl); $('#mm-save').hidden = !A.pl;
+    $('#scr-test').classList.toggle('snap-ok', !!res.profile.snap);                      // SVL #38 (SML #128) Snapshot on normal practice
     A.copy = res.copy || ''; A.dead = false; // N1: this window's copy token (the server keeps only the newest)
     setSaveDot('');                          // N3: no "Saved hh:mm" left over from another attempt
     $('#tool-annot span').textContent = res.profile.annotate_label || 'Annotate';
@@ -1144,6 +1145,92 @@
     if (A.view || !A.test) return;
     figFetch(figNeed((l || []).slice(i, i + 3))).catch(function () {});
   }
+  /* SVL #38 (SML #127 + #128, from Math Gym #13) Snapshot: the question + the ink as one PNG (html2canvas 1.4.1, loaded on first
+     use) → a box with Download, Share and the picture (iPad: press and hold → Save to Photos). Only what is on the screen: no key
+     unless "Show answer" showed it. Verbal: a long passage scrolls in its own pane, so the picture is taken with every pane opened
+     to its full length — the whole passage, the whole question and all the ink (ink drawn below the text too), at 100 % zoom. */
+  var H2C = null;
+  function loadH2C() {
+    if (window.html2canvas) return Promise.resolve();
+    if (!H2C) H2C = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'; s.onload = ok; s.onerror = function () { H2C = null; no(new Error('Could not load the snapshot tool')); }; document.head.appendChild(s); });
+    return H2C;
+  }
+  /** How tall the picture must be (px, in the coordinates of `box` = #tmain or a pane, from its content top): the bottom of the
+   *  last real block (canvas and the go-over blank paper left out) and the lowest ink drawn on a canvas inside it. */
+  function snapBottom(box, items) {
+    var br = box.getBoundingClientRect(), m = 0;
+    items.forEach(function (c) {
+      if (!c || c.tagName === 'CANVAS') return;
+      var cr = c.getBoundingClientRect(); if (cr.height || cr.width) m = Math.max(m, cr.bottom - br.top + box.scrollTop);
+    });
+    PEN.cvs.forEach(function (c, i) {
+      if (!c.parentNode || !box.contains(c)) return;
+      var y = 0; PEN.strokes.forEach(function (s) { if (s.pane === i) penPts(s).forEach(function (p) { y = Math.max(y, p[1]); }); });
+      if (y) m = Math.max(m, c.getBoundingClientRect().top - br.top + box.scrollTop + y + 24);
+    });
+    return Math.ceil(m);
+  }
+  var SNAP = { blob: null };
+  function snapshot() {
+    var btn = $('#tool-snap'), lab = btn && $('span', btn), host = $('#tmain'); if (!host) return Promise.resolve(null);
+    if (btn) { btn.disabled = true; if (lab) lab.textContent = 'Snapshot…'; }
+    var z0 = (A.st && A.st.zoom) || 1, done = function () { if (btn) { btn.disabled = false; if (lab) lab.textContent = 'Snapshot'; } if (z0 !== 1 && A.st) { A.st.zoom = z0; applyZoom(); } };
+    var plan = null;
+    return loadH2C().then(function () {
+      if (z0 !== 1 && A.st) { A.st.zoom = 1; applyZoom(); }               // the picture at 100 % (html2canvas does not draw CSS zoom)
+      return new Promise(function (r) { setTimeout(r, 150); });
+    }).then(function () {
+      if (PEN.cvs.length) penSize();
+      var qb = $('#tmain .q.on'), hr = host.getBoundingClientRect(), pad = function (e) { return parseFloat(getComputedStyle(e).paddingBottom) || 0; };
+      var panes = qb && qb.classList.contains('split') ? [$('.q-pass', qb), $('.q-side', qb)].filter(Boolean) : [];
+      var two = panes.length === 2 && getComputedStyle(qb).gridTemplateColumns.split(' ').length > 1;
+      if (two) {                                                         // side by side: each pane opened to the longer of the two
+        var hp = Math.max.apply(null, panes.map(function (p) { return snapBottom(p, Array.prototype.slice.call(p.children)) + pad(p); }));
+        var top = Math.max(0, panes[0].getBoundingClientRect().top - hr.top);
+        plan = { two: true, hp: hp, h: Math.ceil(top + hp) };
+      } else {                                                           // one column (or a passage-free question): #tmain to its end
+        var items = qb ? Array.prototype.slice.call(qb.children) : Array.prototype.slice.call(host.children);
+        plan = { two: false, h: snapBottom(host, items) + (qb ? pad(qb) : 0) + 8 };
+      }
+      plan.h = Math.max(plan.h, 120);
+      return window.html2canvas(host, { backgroundColor: '#ffffff', scale: Math.min(2, window.devicePixelRatio || 1) + 0.5, useCORS: true, logging: false,
+        height: plan.h, windowHeight: Math.max(window.innerHeight, plan.h + 200),
+        onclone: function (doc) {
+          doc.documentElement.classList.add('snapping');
+          var m = doc.getElementById('tmain'); if (!m) return;
+          m.style.flex = 'none'; m.style.height = plan.h + 'px'; m.style.maxHeight = 'none'; m.style.overflow = 'hidden'; m.scrollTop = 0;
+          var cq = m.querySelector('.q.on');
+          if (plan.two && cq) {
+            cq.style.height = plan.hp + 'px';
+            ['.q-pass', '.q-side'].forEach(function (k) { var p = cq.querySelector(k); if (p) { p.style.height = plan.hp + 'px'; p.style.maxHeight = 'none'; p.style.overflow = 'hidden'; p.scrollTop = 0; } });
+          }
+        } });
+    }).then(function (cv) {
+      done();
+      var url = cv.toDataURL('image/png'), box = $('#snap');
+      if (!box) {
+        box = el('div', { class: 'snapcover', id: 'snap' });
+        box.innerHTML = '<div class="snapbox" role="dialog" aria-modal="true" aria-label="Snapshot"><div class="snap-bar"><b>Snapshot</b><a class="btn-blue snap-dl" id="snap-dl" download="question.png">Download</a>' +
+          '<button type="button" class="btn-outline" id="snap-share">Share</button><button type="button" class="hz-link" id="snap-close">Close</button></div>' +
+          '<p class="muted snap-tip">iPad: press and hold the picture → Save to Photos / Copy / Share.</p><img id="snap-img" alt="Snapshot of the question"></div>';
+        document.body.appendChild(box);
+        $('#snap-close').onclick = function () { box.classList.remove('on'); };
+        box.addEventListener('click', function (e) { if (e.target === box) box.classList.remove('on'); });
+        $('#snap-share').onclick = function () {
+          var f = SNAP.blob && window.File && new File([SNAP.blob], 'question.png', { type: 'image/png' });
+          var no = function (e) { if (!e || e.name !== 'AbortError') $('#snap-share').textContent = 'Share is not allowed here — press and hold the picture'; };
+          if (f && navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: 'Question' }).catch(no); else no();
+        };
+      }
+      $('#snap-img').src = url; $('#snap-dl').href = url; $('#snap-share').textContent = 'Share';
+      $('#snap-dl').download = 'question_' + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '') + '.png';
+      SNAP.blob = null; try { cv.toBlob(function (b) { SNAP.blob = b; }); } catch (e) {}
+      $('#snap-share').hidden = !(navigator.canShare && window.File);
+      box.classList.add('on'); SNAP.last = { w: cv.width, h: cv.height, plan: plan };
+      return url;
+    }).catch(function (e) { done(); toast('Snapshot did not work here — use the iPad screenshot.', 3500); return null; });
+  }
+
   function buildQuestion(q, i, d) {
     var split = d.layout === 'split' && !!q.passage_html;                // SVL: passage left / question right (Bluebook RW)
     var box = el('div', { class: 'q' + (split ? ' split' : ''), 'data-qid': q.qid, 'data-i': i });
@@ -1728,7 +1815,7 @@
     call(teacher ? 'teacherReview' : 'getReview', A.code, sessionId).then(go).catch(function (e) { toast(errMsg(e), 4000); exitViewer(); });
   }
   function startViewer(d, sid, teacher, qid, fix) {
-    A.pl = false; $('#scr-test').classList.remove('placement');
+    A.pl = false; $('#scr-test').classList.remove('placement'); $('#scr-test').classList.toggle('snap-ok', !!(fix && d.snap));   // SVL #38 Snapshot on Fix
     var keep = VW && VW.sid === sid && VW.teacher === teacher ? VW.keys : {};
     VW = { d: d, sid: sid, teacher: teacher, keys: keep, fix: !!fix, t0: {}, msg: {}, best: d.best || null, fk: {} };
     if (fix && d.fk && d.fk.qid) VW.fk[d.fk.qid] = d.fk;
@@ -2876,6 +2963,7 @@
       return { x: H.w - w - 16, y: H.top + 8, w: w, h: Math.max(300, Math.min(520, H.h - 16)) };
     } });
     $('#tool-notes').onclick = function () { notesOpen(!panel.classList.contains('on')); };
+    $('#tool-snap').onclick = function () { snapshot(); };              // SVL #38
     $('#notes-x').onclick = function () { notesOpen(false); };
     $$('#nt-tools button').forEach(function (b) {
       b.addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the selection in the notes
@@ -2934,7 +3022,7 @@
     try { hideCalc(true); } catch (e) {}
     closePops(); hideHlToolbar();
     if (A.st && !$('#scr-test').classList.contains('present')) A.viewZoom = A.st.zoom;   // #126 the Present zoom stays with Present
-    var scr = $('#scr-test'); scr.classList.remove('viewing', 'ro', 'fixing', 'going', 'present');
+    var scr = $('#scr-test'); scr.classList.remove('viewing', 'ro', 'fixing', 'going', 'present', 'snap-ok');
     var wasFix = VW && VW.fix, sid = VW && VW.sid, g = VW && VW.go;
     if (VW && VW.pwt) {                                                 // #110 Practise with teacher → home (the session stays open)
       if (A.home && A.home.pwt) A.home.pwt.answered = VW.pwt.answered || A.home.pwt.answered;   // the card says Continue at once
@@ -2981,7 +3069,7 @@
     // the teacher page (TeacherPage.html) uses these helpers of the student client
     window.SMLX = { pwtT: function () { return A.pwtT; }, pre: function () { return VW && VW.pre ? { after: VW.pre.after, qid: VW.pre.qid, q: VW.pre.q } : null; }, ms: { html: msHtml, pieTap: msPieTap, skill: msSkillBody, listOf: msListOf, listHtml: msListHtml, ladder: msLadder, S: MS, LV: MS_LV }, durStr: durStr, awayLine: awayLine, nav: navSet, A: A, $: $, $$: $$, el: el, esc: esc, call: call, toast: toast, modal: modal, errMsg: errMsg, typeset: typeset, enqueue: enqueue, whenSaved: whenSaved, WQ: WQ,
                     figHtml: figHtml, noWrapMath: noWrapMath, show: show, renderResult: renderResult, bdg: bdg, qcell: qcell, goOver: goOver, mmss: mmss, tTitle: tTitle, bdgT: bdgT,
-                    goState: function () { return VW && VW.go ? VW.go : null; }, goRefresh: goRefresh, goPreKey: goPreKey,   // #110 Live
+                    goState: function () { return VW && VW.go ? VW.go : null; }, goRefresh: goRefresh, goPreKey: goPreKey, snapshot: snapshot, snapLast: function () { return SNAP.last || null; }, openFix: openFix, openReview: openReview, openTest: openTest,   // #110 Live
                     exitViewerQuiet: function () {
                       if (!(VW && VW.go)) return;
                       penSet(false); penRemove(); PEN.qid = null; notesOpen(false); $('#fb-go').innerHTML = ''; $('#go-strip').innerHTML = '';

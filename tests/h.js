@@ -10,6 +10,8 @@ fs.mkdirSync(SHOTS, { recursive: true });
 async function routes(ctx) {
   // SVL loads no math libraries (no MathJax, MathQuill or Desmos): anything from a CDN is refused so a stray load shows up.
   await ctx.route(/cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|www\.desmos\.com/, r => r.abort());
+  // SVL #38 Snapshot: html2canvas 1.4.1 from jsdelivr (the one CDN load SVL allows, on first use) → the npm copy (registered last = tried first)
+  await ctx.route('https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js', r => r.fulfill({ path: path.join(__dirname, 'node_modules/html2canvas/dist/html2canvas.min.js'), contentType: 'application/javascript' }));
 }
 
 async function setup(opts = {}) {
