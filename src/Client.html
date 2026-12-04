@@ -2390,6 +2390,7 @@
   }
   var PEN_C = { black: '#1b1b1b', blue: '#1f5fd6', red: '#d0263c', green: '#1f8a4c', yellow: 'rgba(245,196,0,0.38)', pink: 'rgba(255,111,181,0.34)', lgreen: 'rgba(110,214,110,0.36)' };
   var PEN_HL = { yellow: 1, pink: 1, lgreen: 1 };                         // #109 highlighters: semi-transparent, wide, under the ink
+  var PEN_HL_SOLID = { yellow: ['#f5c400', 0.38], pink: ['#ff6fb5', 0.34], lgreen: ['#6ed66e', 0.36] }, PEN_OFF = null;   // SVL #38 (SML #128) solid colour + alpha (one stroke = one layer)
   function penZ() { return (A.st && A.st.zoom) || 1; }
   function penPanes() {                                                  // Minh 17/11: one page = the whole width (the white margins too)
     var q = curQ(), b = q && qBox(q.qid); if (!b) return [];
@@ -2468,16 +2469,30 @@
       if (!c._w) return;
       var g = c.getContext('2d');
       g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, c._w, c._h);
-      PEN.strokes.filter(function (s) { return PEN_HL[s.c]; }).concat(PEN.strokes.filter(function (s) { return !PEN_HL[s.c]; })).forEach(function (s) {
-        if (s.pane !== i) return;
+      var path = function (x, s, col) {
         var p = penPts(s), hl = !!PEN_HL[s.c], k = z / (s.z || 1);
-        g.save(); g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = PEN_C[s.c];
-        g.lineWidth = (hl ? (s.w === 2 ? 28 : 16) : (s.w === 2 ? 5 : 2.5)) * k;
-        g.beginPath(); g.moveTo(p[0][0], p[0][1]);
-        if (p.length === 1) g.lineTo(p[0][0] + 0.1, p[0][1]);
-        for (var j = 1; j < p.length; j++) g.lineTo(p[j][0], p[j][1]);
-        g.stroke(); g.restore();
-      });
+        x.save(); x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = col;
+        x.lineWidth = (hl ? (s.w === 2 ? 28 : 16) : (s.w === 2 ? 5 : 2.5)) * k;
+        x.beginPath(); x.moveTo(p[0][0], p[0][1]);
+        if (p.length === 1) x.lineTo(p[0][0] + 0.1, p[0][1]);
+        for (var j = 1; j < p.length; j++) x.lineTo(p[j][0], p[j][1]);
+        x.stroke(); x.restore();
+      };
+      // SVL #38 (SML #128, Math Gym #85, FIX FOR ALL APPS) a highlighter stroke is drawn SOLID off-screen and put on the page ONCE with
+      // its alpha: where one stroke crosses itself / goes back and forth the colour stays even; a NEW stroke on top still darkens. Under the ink.
+      var hls = PEN.strokes.filter(function (s) { return PEN_HL[s.c] && s.pane === i; });
+      if (hls.length) {
+        if (!PEN_OFF) PEN_OFF = document.createElement('canvas');
+        if (PEN_OFF.width !== c.width || PEN_OFF.height !== c.height) { PEN_OFF.width = c.width; PEN_OFF.height = c.height; }
+        var o = PEN_OFF.getContext('2d');
+        hls.forEach(function (s) {
+          var sc = PEN_HL_SOLID[s.c] || ['#f5c400', 0.38];
+          o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, PEN_OFF.width, PEN_OFF.height); o.setTransform(r, 0, 0, r, 0, 0);
+          path(o, s, sc[0]);
+          g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = sc[1]; g.drawImage(PEN_OFF, 0, 0); g.restore();
+        });
+      }
+      PEN.strokes.forEach(function (s) { if (s.pane === i && !PEN_HL[s.c]) path(g, s, PEN_C[s.c]); });
       var bx = PEN.sel.length && PEN.sel[0].pane === i ? penBox(PEN.sel) : null;
       if (bx) { g.save(); g.setLineDash([6, 4]); g.strokeStyle = '#1f5fd6'; g.lineWidth = 1.5; g.strokeRect(bx.l, bx.t, bx.r - bx.l, bx.b - bx.t); g.restore(); }
       if (PEN.lasso && PEN.lp === i && PEN.lasso.length > 1) {

@@ -173,6 +173,8 @@ function createGas(appDir, tabs, opts = {}) {
     Charts: { ChartHiddenDimensionStrategy: { SHOW_BOTH: 'SHOW_BOTH' } },
     LockService: { getScriptLock: () => ({ waitLock() {}, tryLock() { return true; }, releaseLock() {} }) },
     CacheService: { getScriptCache: () => cache },
+    // SVL #38 (SML #128) the script properties (the student's pick for the teacher is kept there too)
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => (k in props ? props[k] : null), setProperty: (k, v) => { props[k] = String(v); }, deleteProperty: k => { delete props[k]; } }) },
     DriveApp: {
       // the library folder = opts.libDir on disk (subfolders questions/, figures/<BATCH>/); file id = 'DRV:' + path
       getFolderById(id) {
@@ -194,6 +196,7 @@ function createGas(appDir, tabs, opts = {}) {
     ScriptApp: { getService: () => ({ getUrl: () => 'https://script.google.com/macros/s/TEST/exec' }) },
     HtmlService: { XFrameOptionsMode: { DEFAULT: 0, ALLOWALL: 1 } }
   };
+  const props = {};
   const driveState = { denied: false }; // true = DriveApp throws like in a simple trigger (no authorization)
   const store = new Map(), cstats = { gets: 0, puts: 0, putAlls: 0, putCalls: 0 }, dstats = { reads: 0 };
   const cache = {
@@ -220,7 +223,7 @@ function createGas(appDir, tabs, opts = {}) {
   // SVL: the Sheet / Drive ids stay empty in the repo until Minh made them (ticket #3) — the mock gives made-up ones
   if (!ctx.LIBRARY_FOLDER_ID && opts.libId) ctx.LIBRARY_FOLDER_ID = opts.libId; if (!ctx.SHEET_ID) ctx.SHEET_ID = 'FX-SHEET';
   return {
-    ctx, sheets, order, cache: store, cstats, dstats, drive: driveState, FAIL,
+    ctx, sheets, order, cache: store, props, cstats, dstats, drive: driveState, FAIL,
     calls() { return CALLS; }, resetCalls() { CALLS = 0; },
     admin(fn) { return ctx[fn + '_'](); },
     call(fn, args) { if (typeof ctx[fn] !== 'function' || fn.endsWith('_')) throw new Error('No such server function: ' + fn); ctx._tables = {}; ctx._readMode = 'fresh'; ctx._pre = null; ctx._preRef = null; return ctx[fn](...args); },   // one call = one fresh execution

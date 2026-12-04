@@ -319,8 +319,28 @@ function pwtPeek(code, sid, afterQid) {
 /** Student: what is chosen / typed now — the script cache only (never the Sheet), read by the teacher's Refresh. */
 function pwtTyping(code, sid, qid, value) {
   var st = requireStudent_(code);
-  try { CacheService.getScriptCache().put('pwt_typing_' + String(sid), JSON.stringify({ code: normCode_(st.student_code), qid: String(qid || ''), v: String(value || '').slice(0, 12), at: Date.now() }), 21600); } catch (e) {}
+  pwtTypPut_(sid, { code: normCode_(st.student_code), qid: String(qid || ''), v: String(value || '').slice(0, 12), at: Date.now() });
   return { ok: true };
+}
+/** SVL #38 (SML #128, Math Gym #85) the student's pick for the teacher: the script cache alone can lose it (big tab snapshots push
+ *  small keys out), so it is also kept in the script properties (one small key per live session, deleted at End); the reader
+ *  takes the newer of the two. Never the Sheet. */
+function pwtTypKey_(sid) { return 'pwt_typing_' + String(sid); }
+function pwtTypPut_(sid, v) {
+  var k = pwtTypKey_(sid), s = JSON.stringify(v);
+  try { CacheService.getScriptCache().put(k, s, 21600); } catch (e) {}
+  try { PropertiesService.getScriptProperties().setProperty(k, s); } catch (e) {}
+}
+function pwtTypGet_(sid, cache) {
+  var k = pwtTypKey_(sid), a = null, b = null;
+  try { a = JSON.parse((cache || CacheService.getScriptCache()).get(k) || 'null'); } catch (e) {}
+  try { b = JSON.parse(PropertiesService.getScriptProperties().getProperty(k) || 'null'); } catch (e) {}
+  return b && (!a || (Number(b.at) || 0) > (Number(a.at) || 0)) ? b : a;
+}
+function pwtTypDel_(sid) {
+  var k = pwtTypKey_(sid);
+  try { CacheService.getScriptCache().remove(k); } catch (e) {}
+  try { PropertiesService.getScriptProperties().deleteProperty(k); } catch (e) {}
 }
 
 /** Teacher: the Live view (on Refresh): the open question as a go-over (+ key), tries, the typing, the session line. */
@@ -367,7 +387,7 @@ function pwtLive(code, sid, mode, have) {
   info.skipped = respAllOf_(sid).some(function (x) { return String(x.qid) === qid && keySkip_(x); });
   info.state = info.skipped ? 'skipped' : !r ? 'working' : Number(r.try1_correct) === 1 ? 'right' : Number(r.best_correct) === 1 ? 'fixed' : isYes_(r.locked) || String(r.locked) === '1' ? 'locked' : 'wrong';
   var cache = null; try { cache = CacheService.getScriptCache(); } catch (e) {}
-  try { var ty = cache && JSON.parse(cache.get('pwt_typing_' + String(sid)) || 'null'); if (ty && ty.qid === qid) { info.typing = ty.v; info.typing_s = Math.round((Date.now() - ty.at) / 1000); } } catch (e) {}
+  try { var ty = pwtTypGet_(sid, cache); if (ty && ty.qid === qid) { info.typing = ty.v; info.typing_s = Math.round((Date.now() - ty.at) / 1000); } } catch (e) {}
   if (present) {                                                     // #118 the shared screen: no key, no level, no code
     if (!same) { d.keys = {}; d.questions[0].meta = null; d.questions[0].code = ''; }
   } else {
@@ -450,7 +470,7 @@ function pwtEnd(code, sid) {
 function pwtFinish_(t) {
   var sid = String(t.session_id), s = findSet_(sid), now = nowIso_();
   if (String(t.status) !== 'ended') updateRow_('Teacher_Sessions', t._row, { status: 'ended', ended_at: now, current_qid: '', next_qid: '', revealed_qid: '' });
-  t.status = 'ended';
+  t.status = 'ended'; pwtTypDel_(sid);                                // SVL #38 the pick kept for the teacher goes with the session
   if (!s || isFinished_(s)) return s;
   var rows = responsesOf_(sid), done = {}; rows.forEach(function (r) { done[String(r.qid)] = 1; });
   var qids = setQids_(s).filter(function (q) { return done[q]; });             // a question served but never tried is dropped

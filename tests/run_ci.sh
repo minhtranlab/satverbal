@@ -52,4 +52,5 @@ run node levels20_test.js     # SVL #20 (check only) every item level 2 (E2 / M2
 run node home18_test.js      # SVL #18 Focus now cached per student (rebuilt on their answers / Fix / batch live / hand edit / Refresh / flush, not on other students), figures in small calls, opened question + next 2 first, never asked twice
 run node fig14_test.js       # SVL #14 CB tables / graphs above the passage (before_passage), printed size (pt × 4/3), never below 83 % (box scrolls), alt, tap → full size; desktop, iPad both ways, phone, go-over, Control data
 run node myskills121_test.js  # #121 (SML v0.22.0/0.22.1 port): home Focus now (+ Practise 5); My skills order progress → gains → why → mistakes pie → map; teacher page progress + pie side by side; phone no sideways scroll
+run node hl38_test.js       # SVL #38 part 1 (SML #128): highlighter = one even stroke (crossing / back and forth one colour, a 2nd stroke darker, ink on top, Undo / Redo; go-over + student session); the student's pick for the teacher kept in cache + script properties, newer wins, End deletes both
 echo "ALL SUITES PASSED"
