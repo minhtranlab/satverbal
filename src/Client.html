@@ -1095,9 +1095,11 @@
     var W = Number(f.width) || 0, inCh = f.position === 'in_choice';
     var w = W ? ' style="width:' + W + 'px' + (inCh ? '' : ';min-width:' + Math.round(W * 0.83) + 'px') + '"' : '';
     var src = f.src || (A.figs && A.figs[f.fid]) || '';
-    return '<div class="q-fig' + (f.position === 'before_passage' ? ' q-fig-top' : '') + '"><span class="q-figin' + (W ? ' q-figw' : '') + '"' + w + '><img' + (src ? ' src="' + src + '"' : '') +
-      ' data-fid="' + esc(f.fid || '') + '" alt="' + esc(f.alt) + '"' + (inCh ? '' : ' class="fig-zoom"') + '>' +
-      (inCh ? '' : '<span class="fz-btn" role="button" tabindex="0" aria-label="Zoom the figure" title="Zoom the figure">' + FZ_ICON + '</span>') + '</span>' +   // above the pen layer
+    return '<div class="q-fig' + (f.position === 'before_passage' ? ' q-fig-top' : '') + '"><span class="q-figin' + (W ? ' q-figw' : '') + '"' + w + '>' +
+      // the icon: on the image's top-right corner, above the pen layer; when a wide figure makes the box scroll it stays at the box's
+      // visible right edge (sticky), so it can always be tapped
+      (inCh ? '' : '<span class="fz-bar"><span class="fz-btn" role="button" tabindex="0" aria-label="Zoom the figure" title="Zoom the figure">' + FZ_ICON + '</span></span>') +
+      '<img' + (src ? ' src="' + src + '"' : '') + ' data-fid="' + esc(f.fid || '') + '" alt="' + esc(f.alt) + '"' + (inCh ? '' : ' class="fig-zoom"') + '></span>' +
       (f.caption ? '<div class="q-cap">' + esc(f.caption) + '</div>' : '') + '</div>';
   }
   var FZ_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M15 15l5.5 5.5M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>';
@@ -1153,7 +1155,7 @@
   }
   document.addEventListener('click', function (e) {
     if (!e.target.closest || e.target.closest('#figz')) return;
-    var z = e.target.closest('.fz-btn'), im = z ? z.parentNode.querySelector('img') : e.target.closest('.q-fig img, .pc-fig img');
+    var z = e.target.closest('.fz-btn'), im = z ? z.closest('.q-figin').querySelector('img') : e.target.closest('.q-fig img, .pc-fig img');
     if (!im || (!z && im.closest('.ch')) || !im.getAttribute('src')) return;
     if (z) { e.preventDefault(); e.stopPropagation(); }
     figZoom(im.currentSrc || im.src, im.alt);

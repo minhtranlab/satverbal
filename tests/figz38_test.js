@@ -64,7 +64,11 @@ const T = 'TEACH-FX-9', QID = 'FX1-007', W = 528;
       await page.evaluate(qid => SMLX.goOver(SMLX.call('goOverData', SMLX.A.code, [qid]), { sid: 'go', notesKey: 'z' + qid, backLabel: 'Back', back: function () { SMLX.show('scr-teacher'); } }), QID);
       await page.waitForSelector('#scr-test.going .q.on .q-pass img[src]', { timeout: 15000 });
       await page.evaluate(() => { const f = document.querySelector('#scr-test .q.on .q-figin'); f.style.width = '701px'; f.style.minWidth = '582px'; });   // the size a PDF crop of 526 pt gets (#28)
-      const inl = await page.$eval('#scr-test .q.on .q-fig', e => ({ w: Math.round(e.querySelector('img').getBoundingClientRect().width), box: e.clientWidth, sc: e.scrollWidth > e.clientWidth + 1, page: document.documentElement.scrollWidth <= innerWidth + 1 }));
+      await sleep(100);
+      const inl = await page.$eval('#scr-test .q.on .q-fig', e => { const fb = e.getBoundingClientRect(), bb = e.querySelector('.fz-btn').getBoundingClientRect(), hit = document.elementFromPoint(bb.left + bb.width / 2, bb.top + bb.height / 2);
+        return { w: Math.round(e.querySelector('img').getBoundingClientRect().width), box: e.clientWidth, sc: e.scrollWidth > e.clientWidth + 1, page: document.documentElement.scrollWidth <= innerWidth + 1,
+                 icon: bb.right <= fb.right + 1 && bb.left >= fb.left && !!hit && !!hit.closest('.fz-btn') }; });
+      check(inl.icon, dev + ': the zoom icon is on screen and tappable even when the wide table makes its box scroll');
       await page.click('#scr-test .q.on .fz-btn'); await page.waitForSelector('#figz.on'); await sleep(150);
       const z = await page.evaluate(() => { const r = document.querySelector('#figz-img').getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; });
       check(inl.w >= 581 && (inl.sc || inl.w <= inl.box) && z.w >= Math.min(inl.w, z.vw * 0.9) && z.w <= z.vw && z.h <= z.vh,
