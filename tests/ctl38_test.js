@@ -1,5 +1,5 @@
 // SVL #38 part 3:
-//  A. (SML #125) Practise with teacher: the student has the ABC cross-out on every try (first try + after a wrong try), MCQ only;
+//  A. (SML #125) Practice with teacher: the student has the ABC cross-out on every try (first try + after a wrong try), MCQ only;
 //     tried-wrong choices stay marked (no Undo on them), the student's own cross-outs are separate and stay after a Check;
 //     Present keeps hiding ABC (#119) but shows the student's own cross-outs; normal Fix unchanged (fix47).
 //  B. (SML #128) Control in two columns when wide (≥ 900 px: laptop, iPad landscape): question box left (open, passage + question),

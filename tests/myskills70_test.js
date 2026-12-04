@@ -1,6 +1,6 @@
 // "My skills" v3 (#68 D, #69, #70 Minh 18 Nov 21:28–22:13): 9 blocks per skill in one blue (position = max of the level rule
 // and every difficulty with ≥ 5 answers ≥ 50 %; Placement = the starting point), gained blocks green vs last week / month,
-// Practise per row, Focus at the difficulty of the position, rushed / slow lists, My mistakes; student top bar + History;
+// Practice per row, Focus at the difficulty of the position, rushed / slow lists, My mistakes; student top bar + History;
 // the teacher's student page = the same blocks + ticks / sets / go-over; masked codes; no narrator text.
 const { makeGas } = require('./server');
 const H = require('./h'); const { check, sleep, shot } = H;
@@ -14,7 +14,7 @@ function rowsFor(code, skill, sub, dif, list) {      // list: [[ok, daysAgo, pro
     try1_correct: ok, best_correct: ok, profile: p || (ok ? 'NORMAL_RIGHT' : 'NORMAL_WRONG'), mistake_type: '', submitted_at: iso(d) }, x || {}));
 }
 const rep = (k, x) => Array.from({ length: k }, () => x.slice());
-const DELETED = [/Read the question twice/, /Practise for speed/, /Last 30 days\. Time = time to your final answer/, /What your teacher saw/, /Tip:/, /The idea itself is shaky/, /Underline units/, /Your weakest skills that count most/];
+const DELETED = [/Read the question twice/, /Practice for speed/, /Last 30 days\. Time = time to your final answer/, /What your teacher saw/, /Tip:/, /The idea itself is shaky/, /Underline units/, /Your weakest skills that count most/];
 
 console.log('[server: v3 position, gains, focus]');
 {
@@ -140,7 +140,7 @@ console.log('[server: practice by sub-skill]');
       check(/^\+3$/.test(await page.$eval('#ms-map .ms-lrow[data-k="RC.B"] .ms-lg', e => e.textContent)) && (await page.$$('#ms-map .ms-lrow[data-k="RC.B"] .ms-lad i.up')).length === 3, dev + ': RC.B gained 3 blocks this week: 3 green blocks + "+3"');
       const fx = await page.$eval('#ms-gains', e => e.innerText);
       check(/\+3 blocks/.test(fx), dev + ': #121 This week\'s gains (' + fx.replace(/\s+/g, ' ').slice(0, 90) + ')');
-      check(!/\b[EMH][123]\b/.test(await page.$eval('#ms-map', e => e.innerText)) && (await page.$$('#ms-map .ms-pr')).length === (await page.$$('#ms-map .ms-lrow')).length && (await page.$$('#ms-map .ms-pr')).length >= 2, dev + ': no "M2 / H1" text; a Practise button on each skill row the student sees (' + (await page.$$('#ms-map .ms-pr')).length + ', hidden: no live item, no answer)');
+      check(!/\b[EMH][123]\b/.test(await page.$eval('#ms-map', e => e.innerText)) && (await page.$$('#ms-map .ms-pr')).length === (await page.$$('#ms-map .ms-lrow')).length && (await page.$$('#ms-map .ms-pr')).length >= 2, dev + ': no "M2 / H1" text; a Practice button on each skill row the student sees (' + (await page.$$('#ms-map .ms-pr')).length + ', hidden: no live item, no answer)');
       await full(page, 'ms70_skills' + tag);
       if (dev === 'desktop1280') {
         await page.click('[data-ms-vs="30"]'); await sleep(100);
@@ -154,12 +154,12 @@ console.log('[server: practice by sub-skill]');
         await page.click('#btn-view-back'); await page.waitForSelector('#scr-mist.on .mm-q');
         await page.click('#scr-mist .sm-nav [data-top="skills"]'); await page.waitForSelector('#scr-skills.on #ms-map');
         await page.click('#ms-map .ms-lrow[data-k="RX.B"] .ms-lbtn'); await page.waitForSelector('#scr-skill.on .ms-srow');
-        check((await page.$$('#sk-main .ms-emc')).length === 3 && !!(await page.$('#sk-main [data-ms-psub]')) && !!(await page.$('#scr-skill .sm-nav [data-top="home"]')), 'a row → the skill page (E / M / H %, sub-skills with Practise 5), Home in the top bar');
+        check((await page.$$('#sk-main .ms-emc')).length === 3 && !!(await page.$('#sk-main [data-ms-psub]')) && !!(await page.$('#scr-skill .sm-nav [data-top="home"]')), 'a row → the skill page (E / M / H %, sub-skills with Practice 5), Home in the top bar');
         await full(page, 'ms70_skill' + tag);
         await page.click('#scr-skill .sm-nav [data-top="skills"]'); await page.waitForSelector('#scr-skills.on #ms-map');
         await page.click('#ms-map .ms-lrow[data-k="RX.B"] .ms-pr'); await page.waitForSelector('#scr-test.on #tb-title'); await sleep(300);
         g.fresh(); const st = g.ctx.readTable_('Sets').rows.slice(-1)[0];
-        check(st.kind === 'practice' && st.skill === 'RX.B' && Number(st.n) === 5 && !st.subskill, 'Practise on a map row → 5 questions of that one skill (' + await page.$eval('#tb-title', e => e.textContent) + ')');
+        check(st.kind === 'practice' && st.skill === 'RX.B' && Number(st.n) === 5 && !st.subskill, 'Practice on a map row → 5 questions of that one skill (' + await page.$eval('#tb-title', e => e.textContent) + ')');
       }
       await page.context().close();
     }
@@ -178,7 +178,7 @@ console.log('[server: practice by sub-skill]');
       await page.$eval('[data-prof="FX-T01"]', e => e.click()); await page.waitForSelector('#t-my #ms-map .ms-lrow');
       const tt = await page.$eval('#t-body', e => e.innerText);
       check((await page.$$('#t-mytop #ms-prog, #t-mytop #ms-mist, #t-my #ms-why, #t-my #ms-map')).length === 4 && !(await page.$('#t-body #ms-focus')), dev + ': #121 teacher student page: progress + pie on top, Why + map below, no Focus now');
-      check(!/Level per skill|Good sets in a row|Timing:|Mistake types:|Placement tests|Slow \/ rushed/.test(tt) && (await page.$$('#t-my .ms-ck')).length === 10 && !(await page.$('#t-my .ms-pr')), dev + ': old table / lines gone; tick boxes on the map rows, no Practise buttons');
+      check(!/Level per skill|Good sets in a row|Timing:|Mistake types:|Placement tests|Slow \/ rushed/.test(tt) && (await page.$$('#t-my .ms-ck')).length === 10 && !(await page.$('#t-my .ms-pr')), dev + ': old table / lines gone; tick boxes on the map rows, no Practice buttons');
       const head = await page.$eval('#t-body .t-head', e => e.innerText);
       check(/●●●●/.test(head) && !/FX-T01/.test(head), dev + ': profile code hidden (' + head.replace(/\s+/g, ' ').slice(0, 80) + ')');
       if (dev === 'desktop1280') {

@@ -9,7 +9,7 @@ const T = 'TEACH-FX-9', QID = 'FX1-007', W = 528;
   const E = await H.setup(); const G = () => E.st.gas;
   let errs = 0; const watch = p => p.on('pageerror', e => { errs++; console.error(e.message); });
   try {
-    console.log('[student iPad: Practise with teacher, a CB table above the passage]');
+    console.log('[student iPad: Practice with teacher, a CB table above the passage]');
     G().fresh(); const SC = G().call('createStudent', [T, 'Zoom Kid (test)', []]).student_code;
     G().fresh(); const sid = G().call('pwtStart', [T, SC, ['*'], 'M']).session_id;
     G().fresh(); G().call('pwtAssign', [T, sid, { code: G().ctx.questionRows_().find(r => r.qid === QID).code }]);

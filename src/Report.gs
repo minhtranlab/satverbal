@@ -16,7 +16,7 @@ var TYPES_ = [
   { key: 'FAST_WRONG', status: 'wrong', badge: 'R', label: 'Rushed and wrong', meaning: 'Answered quickly and got it wrong. Read the question again slowly.' },
   { key: 'SLOW_WRONG', status: 'wrong', badge: 'S', label: "Didn't know (slow and wrong)", meaning: 'Spent a long time and still got it wrong. Ask your teacher about it.' },
   { key: 'WRONG', status: 'wrong', badge: '', label: 'Wrong', meaning: 'Normal time, wrong answer.' },
-  { key: 'SLOW_RIGHT', status: 'right', badge: 'S', label: 'Slow but right', meaning: 'Right, but it took long. Practise to get faster.' },
+  { key: 'SLOW_RIGHT', status: 'right', badge: 'S', label: 'Slow but right', meaning: 'Right, but it took long. Practice to get faster.' },
   { key: 'BLANK', status: 'blank', badge: '', label: 'Blank', meaning: 'No answer.' }
 ];
 

@@ -1,5 +1,5 @@
 // SVL #31 D (Minh 03/12 21:27–21:28): zoom on every screen. Students = exactly like Bluebook (More → Zoom In / Zoom Out / Reset
-// Zoom, no new buttons) in Home sets, Practise with teacher and their review; passage + question + choices + figures scale
+// Zoom, no new buttons) in Home sets, Practice with teacher and their review; passage + question + choices + figures scale
 // together; the level is remembered on that device. Teacher = A− · % · A+ as VISIBLE buttons on Present, Control and the
 // teacher's go-over (never in a menu), each remembered on the device. Made-up fixtures only.
 const H = require('./h'); const { check, sleep, shot } = H;
@@ -35,11 +35,11 @@ const sizes = pg => pg.evaluate(() => { const on = document.querySelector('#qwra
     for (let i = 0; i < 2; i++) { await s.click('#tool-more'); await s.click('#more-menu [data-act="zin"]'); }
     await s.evaluate(() => localStorage.removeItem('tz_active'));
 
-    console.log('[student: Practise with teacher at the same zoom]');
+    console.log('[student: Practice with teacher at the same zoom]');
     G().fresh(); const sid = G().call('pwtStart', [T, SC, ['*'], 'M']).session_id;
     await s.reload(); await s.waitForSelector('#pwt-card', { timeout: 20000 }); await s.click('#pwt-go'); await s.waitForSelector('#scr-test.pwt .q.on');
     await sleep(300);
-    check(await zOf(s) === 1.2 && !(await s.$('#scr-test .pz')), 'Practise with teacher opens at the device zoom (120 %), zoom still only in More');
+    check(await zOf(s) === 1.2 && !(await s.$('#scr-test .pz')), 'Practice with teacher opens at the device zoom (120 %), zoom still only in More');
     await shot(s, 'zoom31_student_pwt_120');
 
     console.log('[teacher: go-over, Present, Control]');

@@ -1,5 +1,5 @@
 // SVL #38 part 2 (SML #127 + #128, from Math Gym #13) Snapshot: a camera tool on the teacher go-over, Present, the student's
-// Practise-with-teacher screen and the student's normal Practice and Fix (NOT the read-only Review). html2canvas 1.4.1 on first
+// Practice-with-teacher screen and the student's normal Practice and Fix (NOT the read-only Review). html2canvas 1.4.1 on first
 // use; Download / Share / iPad press-and-hold tip; no key unless Show answer showed it.
 // Verbal: the picture holds the WHOLE passage + the whole question even when the panes scroll (a long passage, scrolled to the
 // middle), and the ink; side by side (iPad / laptop) and one column (phone).
@@ -61,11 +61,11 @@ console.log('[server: which screens carry Snapshot]');
     G().fresh(); const SC = G().call('createStudent', [T, 'Snap Kid (test)', []]).student_code;
     G().fresh(); const sid = G().call('pwtStart', [T, SC, ['*'], 'M']).session_id;
     G().fresh(); G().call('pwtAssign', [T, sid, { code: G().ctx.questionRows_().find(r => r.qid === 'FX1-003').code }]);
-    // ---------- student, Practise with teacher (iPad): long passage, scrolled, ink ----------
-    console.log('[student Practise with teacher, iPad: the whole passage + question + ink]');
+    // ---------- student, Practice with teacher (iPad): long passage, scrolled, ink ----------
+    console.log('[student Practice with teacher, iPad: the whole passage + question + ink]');
     const { page: s } = await E.newPage('ipad'); watch(s);
     await H.login(s, E.url, SC); await s.waitForSelector('#pwt-card'); await s.tap('#pwt-go'); await s.waitForSelector('#scr-test.pwt #btn-check'); await waitMath(s);
-    check(await vis(s) && /^Snapshot/.test(await s.$eval('#tool-snap', e => e.getAttribute('title'))), 'Practise with teacher: the Snapshot tool (camera icon) is in the top bar');
+    check(await vis(s) && /^Snapshot/.test(await s.$eval('#tool-snap', e => e.getAttribute('title'))), 'Practice with teacher: the Snapshot tool (camera icon) is in the top bar');
     check(!(await s.evaluate(() => !!window.html2canvas)), 'html2canvas is not loaded before the first Snapshot');
     const lp = await longPassage(s);
     check(lp.passH > lp.passC * 2, 'the passage pane scrolls (' + lp.passH + ' px of text in ' + lp.passC + ' px), scrolled to the middle');

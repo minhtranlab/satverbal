@@ -60,7 +60,7 @@ console.log('[server: one key at a time (Fix)]');
     await H.login(page, E.url, 'FX-T01'); await page.waitForSelector('#picker .sm-it');
     const order = await page.$$eval('#home-list > *', a => a.map(e => e.id || e.className.split(' ')[0] + ':' + (e.textContent || '').slice(0, 20)));
     const ix = n => order.findIndex(x => x.indexOf(n) >= 0);
-    check(ix('assigned-row') === 0 && ix('picker') > ix('assigned-row') && ix('mixed-card') > ix('picker') && ix('review-card') > ix('mixed-card'), 'home: Assigned → Practise by skill → Mixed Practice → Review → History (' + order.join(' | ') + ')');
+    check(ix('assigned-row') === 0 && ix('picker') > ix('assigned-row') && ix('mixed-card') > ix('picker') && ix('review-card') > ix('mixed-card'), 'home: Assigned → Practice by skill → Mixed Practice → Review → History (' + order.join(' | ') + ')');
     check(/No assignment right now/.test(await page.$eval('#assigned', e => e.innerText)), 'nothing assigned → small empty state');
     check(await hash() === '#home', 'home = #home');
 

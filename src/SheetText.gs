@@ -49,7 +49,7 @@ var README_ROWS_ = [
   ['Tries', 'Every answer check: try 1 at submit, then each "Fix wrong answers" check (3 tries in total, then locked).'],
   ['Item_Overrides', 'A question harder or easier than its label: one row per question (qid) with the level to use (difficulty E/M/H + level 1-3). The app reads it instead of the Questions tab everywhere (practice, Mixed, the builder, labels, time norms). Set from the go-over screen (set_by = teacher) or by a batch (e.g. set_by = QK). Last write wins; log keeps the history. Delete a row to go back to the College Board level.'],
   ['Skill_Profile', 'One row per skill: which difficulties exist on the real SAT (allowed), how often it comes up (weight = % of Mixed Practice items), max_set (practice by skill offers only this many). Edit freely; the app reads it at once.'],
-  ['Teacher_Sessions', 'Practise with teacher (#110): one row per session — the student, the skills (* = all), the start level and the level now, live / ended, the open question and the one the teacher assigned next. The answers are in Responses / Tries under the same id (a Sets row of kind with_teacher).'],
+  ['Teacher_Sessions', 'Practice with teacher (#110): one row per session — the student, the skills (* = all), the start level and the level now, live / ended, the open question and the one the teacher assigned next. The answers are in Responses / Tries under the same id (a Sets row of kind with_teacher).'],
   ['Other tabs', 'Classes, Assignments, Skill_Summary: filled by the app (teacher page).'],
   ['Dictionary', 'Every column of every tab explained.']
 ];

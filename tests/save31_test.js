@@ -80,7 +80,7 @@ console.log('[server]');
   const pt = () => { G.fresh(); return [G.table('Tries').filter(t => t.set_id === sid && t.qid === q.qid).length, G.table('Responses').filter(t => t.set_id === sid && t.qid === q.qid).length]; };
   G.fresh(); const p1 = G.call('pwtCheck', ['FX-T01', sid, q.qid, wrong, 30, 1]);
   G.fresh(); const p2 = G.call('pwtCheck', ['FX-T01', sid, q.qid, wrong, 30, 1]);
-  check(p1.ok && p2.ok && p2.dup && !p2.correct && JSON.stringify(pt()) === '[1,1]', 'Practise with teacher: try 1 sent twice → 1 try, 1 answer row');
+  check(p1.ok && p2.ok && p2.dup && !p2.correct && JSON.stringify(pt()) === '[1,1]', 'Practice with teacher: try 1 sent twice → 1 try, 1 answer row');
   G.fresh(); const p3 = G.call('pwtCheck', ['FX-T01', sid, q.qid, k, 30, 2]); G.fresh(); const p4 = G.call('pwtCheck', ['FX-T01', sid, q.qid, k, 30, 2]);
   check(p3.correct && p4.dup && p4.correct && p4.can_next && JSON.stringify(pt()) === '[2,1]', 'try 2 (right) sent twice → saved once, can go on');
 }
@@ -88,7 +88,7 @@ console.log('[server]');
 (async () => {
   const E = await H.setup();
   try {
-    console.log('[page: a lost reply / failed calls during Practise with teacher]');
+    console.log('[page: a lost reply / failed calls during Practice with teacher]');
     const G = () => E.st.gas;
     G().fresh(); const SC2 = G().call('createStudent', [T, 'Pwt Save (test)', []]).student_code;
     G().fresh(); const sid = G().call('pwtStart', [T, SC2, ['*'], 'M']).session_id;

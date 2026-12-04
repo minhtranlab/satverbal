@@ -34,7 +34,7 @@ console.log('[server]');
   const S = C.getSettings_();
   check(S.app_name === 'SAT Verbal Lib' && !('desmos_api_key' in S) && !Object.keys(S).some(k => /^(pl|mod)_/.test(k)), 'Settings: app name "SAT Verbal Lib", no Desmos / placement / module rows');
   const tabs = C.TABS_.map(t => t[0]);
-  check(!tabs.some(t => /Placement|Modules|Item_Forms|Book_|Gridin_/.test(t)) && tabs.includes('Teacher_Sessions'), 'Sheet tabs: no Math-only tabs; Practise with teacher kept');
+  check(!tabs.some(t => /Placement|Modules|Item_Forms|Book_|Gridin_/.test(t)) && tabs.includes('Teacher_Sessions'), 'Sheet tabs: no Math-only tabs; Practice with teacher kept');
   const qp = G.call('questionPanel', [T, 'RE9101']);
   check(qp.ok && qp.q.qid === 'FX1-001', 'teacher search by an SVL short code (RE9101) finds the question');
   check(/^v0\.\d+\.\d+ \(/.test(C.APP_VERSION), 'APP_VERSION ' + C.APP_VERSION.split(' ')[0]);

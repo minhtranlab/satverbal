@@ -541,7 +541,7 @@ function homeData(code) {
            focus: homeFocus_(codeN) };
 }
 /** #121 "Focus now" on the home page (moved from My skills): the same data — up to 3 skills, % at the difficulty that gave
- *  the position — each with Practise 5. */
+ *  the position — each with Practice 5. */
 function homeFocus_(codeN) {
   // SVL #18: cached per student (CacheService, 6 h). The token = this student's answer version (bumped by every app write of
   // their Responses / Levels / Sets rows, see focusTouch_) + the versions of every tab the list depends on (library, skills,
