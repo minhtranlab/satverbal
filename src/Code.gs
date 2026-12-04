@@ -773,7 +773,7 @@ function autosave(code, setId, payload) {
 }
 
 /** #43: a key list for the browser, never plain: JSON, XOR with the set + question, hex. Only ever for ONE item the student
- *  is on (the Fix question, Practise with teacher) — see fixKey. */
+ *  is on (the Fix question, Practice with teacher) — see fixKey. */
 function encKey_(keys, salt) {
   var t = unescape(encodeURIComponent(JSON.stringify(keys))), out = '';                            // UTF-8 bytes
   salt = String(salt || 'sml');

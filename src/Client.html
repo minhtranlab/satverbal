@@ -1553,7 +1553,7 @@
     var i = pst().cur; if (i > 0) goTo(i - 1);
   }
 
-  /* ================= encoded key of the ONE open item (#43: Fix + Practise with teacher decide Check at once) ================= */
+  /* ================= encoded key of the ONE open item (#43: Fix + Practice with teacher decide Check at once) ================= */
   function decKey(hex, salt) {
     try {
       var t = '', i; salt = String(salt || 'sml');
@@ -1692,7 +1692,10 @@
   function qcell(status, badge) { return '<span class="rcell xs ' + status + '"><i class="rs">' + cellSym(status, badge) + '</i></span>'; }
   function qchip(q) { return '<button type="button" class="qchip ' + q.status + '" data-qid="' + esc(q.qid) + '"' + (q.t !== undefined ? ' title="' + esc(tTitle(q.t, q.nm)) + '"' : '') + '>' + esc(q.code) + (q.badge && q.t !== undefined ? ' <small>' + q.badge + ' ' + mmss(q.t) + '</small>' : '') + '</button>'; }
   var GRID_KEY = [['right', '', 'Right'], ['wrong', '', 'Wrong'], ['wrong', 'R', 'Rushed and wrong'], ['wrong', 'S', 'Didn\'t know (slow and wrong)'], ['right', 'S', 'Slow but right'], ['blank', '', 'Blank']];
-  function gridKeyHtml() { return '<div class="grid-key">' + GRID_KEY.map(function (k) { return '<span>' + qcell(k[0], k[1]) + k[2] + '</span>'; }).join('') + '</div>'; }
+  function gridKeyHtml(qs, teacher) {                                  // SVL #43 (SML #129) + "A Asked" / "✓ Checked" when the grid has one
+    var a = (qs || []).some(function (q) { return q.a; }), c = teacher && (qs || []).some(function (q) { return q.ck; });
+    return '<div class="grid-key">' + GRID_KEY.map(function (k) { return '<span>' + qcell(k[0], k[1]) + k[2] + '</span>'; }).join('') +
+      (a ? '<span><b class="ra key">A</b>' + (teacher ? 'Asked the teacher' : 'You asked your teacher') + '</span>' : '') + (c ? '<span><b class="rck key">✓</b>Checked</span>' : '') + '</div>'; }
   function practiseHtml(x) {
     if (typeof x === 'string') return esc(x);
     return esc(x.text) + (x.mode ? '<div class="pr-app">Practice: <mark class="app-mode">' + esc(x.mode) + '</mark> in the ' + esc(x.app || 'practice app') + '</div>' : '');
@@ -1814,8 +1817,8 @@
         h += '<div class="card res-part"><h3><span>' + esc(p.title || 'Part ' + p.part) + '</span><span>' + r + ' / ' + p.questions.length + '</span></h3><div class="rgrid">' +
           p.questions.map(function (q) {
             var tm = teacher && q.t !== undefined;                       // #66 the teacher sees the time under the cell (S / R: always)
-            return '<button type="button" class="rcell ' + q.status + (tm ? ' tm' : '') + '" data-qid="' + esc(q.qid) + '" data-badge="' + (q.badge || '') + '" title="' + esc(q.code + (tm ? ' · ' + tTitle(q.t, q.nm) : '')) + '"><span class="rn">' + q.no + '</span><i class="rs">' + cellSym(q.status, q.badge) + '</i>' +
-              (tm ? '<span class="rtm' + (q.badge ? ' ' + q.badge : '') + '">' + mmss(q.t) + '</span>' : '') + '</button>'; }).join('') + '</div>' + gridKeyHtml() + '</div>';
+            return '<button type="button" class="rcell ' + q.status + (tm ? ' tm' : '') + '" data-qid="' + esc(q.qid) + '" data-badge="' + (q.badge || '') + '" title="' + esc(q.code + (tm ? ' · ' + tTitle(q.t, q.nm) : '') + (q.a ? ' · Asked' : '') + (q.ck ? ' · Checked' : '')) + '">' + (q.a ? '<b class="ra" aria-label="Asked">A</b>' : '') + (q.ck ? '<b class="rck" aria-label="Checked">✓</b>' : '') + '<span class="rn">' + q.no + '</span><i class="rs">' + cellSym(q.status, q.badge) + '</i>' +
+              (tm ? '<span class="rtm' + (q.badge ? ' ' + q.badge : '') + '">' + mmss(q.t) + '</span>' : '') + '</button>'; }).join('') + '</div>' + gridKeyHtml(p.questions, teacher) + '</div>';
       });
     }
     h += '</div>';
@@ -1898,7 +1901,7 @@
     $('#fb-name').textContent = teacher ? (d.student || '') : A.student.name; setSaveDot('');
     $('#btn-view-back').textContent = A.viewBack ? 'Back to the list' : 'Back to result';
     scr.classList.toggle('fixing', !!fix);
-    if (!scr.classList.contains('going')) A.st.zoom = zoomLoad('student', A.st.zoom || 1);   // SVL #31 D: review / Fix / Practise with teacher
+    if (!scr.classList.contains('going')) A.st.zoom = zoomLoad('student', A.st.zoom || 1);   // SVL #31 D: review / Fix / Practice with teacher
     applyZoom();
     built = null;
     viewPart(q0.part, qlist(q0.part).indexOf(q0));
@@ -2225,7 +2228,7 @@
       if (G.undo && G.undo.qid === q.qid) h += '<button type="button" class="hz-link" id="go-undo">Undo</button>';
     }
     if (G.filter) h += '<label class="go-wo"><input type="checkbox" id="go-wrong"' + (G.wrong ? ' checked' : '') + '> Wrong only</label>';
-    if (!PRES) h += '<span class="go-end">' + goAskHtml(G, q) + goMkHtml(G, q) +   // #111 the open Ask + Resolve; #68 the mistake type, right before Details
+    if (!PRES) h += '<span class="go-end">' + goAskHtml(G, q) + goChkHtml(G, q) + goMkHtml(G, q) +   // #111 the open Ask + Resolve; #68 the mistake type, right before Details
       '<button type="button" class="btn-outline go-det" id="go-det">' + (G.drawer ? 'Hide details' : 'Details') + '</button></span>';
     var notes = [];
     if (m && m.placement) notes.push('Placement test item: the Placement forms keep their own levels — this level is for practice, Mixed and assignments.');
@@ -2270,7 +2273,7 @@
     var u = $('#go-undo'); if (u) u.onclick = function () { goLevel(q, G.undo.back, true); };
     var w = $('#go-wrong'); if (w) w.onchange = function () { G.wrong = w.checked; goShow(G, q.qid); };
     var gd = $('#go-det'); if (gd) gd.onclick = function () { goDrawer(!G.drawer); };
-    if (!PRES) { goMkBind(G, q); goAskBind(G, q); }
+    if (!PRES) { goMkBind(G, q); goAskBind(G, q); goChkBind(G, q); }
     if (LIVE) pwtStripBind(G);
     if (PRES || !LIVE) presZoomBind();                                   // SVL #31 D: Present and the teacher's go-over
     if ($('#go-stu')) $('#go-stu').onclick = function () {
@@ -2306,7 +2309,7 @@
     });
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.fold-btn[data-fold]'); if (!b) return; e.preventDefault(); var k = b.getAttribute('data-fold'); foldSet(k, !foldGet(k)); });
-  /* ---------- #118 Practise with teacher · Present: the strip = Refresh + "Q<n> · updated hh:mm:ss" only ----------
+  /* ---------- #118 Practice with teacher · Present: the strip = Refresh + "Q<n> · updated hh:mm:ss" only ----------
      (status, the key, Up next, Assign next, level, Skip and End live on the Control screen — TeacherPage.html) */
   function pwtStrip(L) {
     return '<div class="gl-row" id="go-live"><span class="gl-btns"><button type="button" class="btn-outline" id="gl-ref">Refresh</button></span>' +
@@ -2396,6 +2399,22 @@
       var list = a.done.slice(); G.resHere[q.qid] = [];
       list.forEach(function (s) { window.SMLT.resolve(a.row, s, true, again); });
     };
+  }
+  /* ---------- #129 Checked ✓ in the go-over top bar (Minh's design): ONE mark per question per student — green everywhere,
+     the open Ask resolved, the "A" gone. Several students (a class list): all of them. Tap again = Undo (in place). */
+  function goChk(G, q) {
+    if (!G.rows || !window.SMLT || !window.SMLT.check) return null;
+    var row = G.rows.filter(function (r) { return r.qid === q.qid; })[0]; if (!row) return null;
+    var st = row.students.filter(function (s) { return s.code; }); if (!st.length) return null;
+    return { row: row, on: st.every(function (s) { return s.checked; }) };
+  }
+  function goChkHtml(G, q) {
+    var c = goChk(G, q); if (!c) return '';
+    return '<button type="button" class="go-ck' + (c.on ? ' on' : '') + '" id="go-ck" aria-pressed="' + c.on + '" title="' + (c.on ? 'Checked · tap to undo' : 'Mark as checked') + '">✓ ' + (c.on ? 'Checked' : 'Check') + '</button>';
+  }
+  function goChkBind(G, q) {
+    var c = goChk(G, q), b = $('#go-ck'); if (!c || !b) return;
+    b.onclick = function () { window.SMLT.checkRow(c.row, !c.on, function () { if (VW && VW.go === G) goRefresh(); }); };
   }
   /* ---------- #68 mistake type in the go-over top bar ----------
      One student wrong / blank on try 1 → "Mistake [select]" (saved at once, "Saved ✓ · Undo" 5 s, keys 1–7).
@@ -3219,7 +3238,7 @@
     A.st.zoom = Math.round(Math.max(0.8, Math.min(1.8, z)) * 10) / 10; persist(); applyZoom(); zoomSave();
   }
   /* SVL #31 D (Minh 03/12: "Verbal rất cần zoom"): the zoom level is remembered on this device (localStorage, try/catch), one
-     for each kind of screen — the student (every set, Home sets, Practise with teacher, Fix, review), the teacher's go-over and
+     for each kind of screen — the student (every set, Home sets, Practice with teacher, Fix, review), the teacher's go-over and
      Present — so a long passage stays at the size the reader chose. */
   var ZOOM_KEY = { student: 'svl_zoom', go: 'svl_go_zoom', present: 'sml_present_zoom' };
   function zoomCtx() { var sc = $('#scr-test'); return sc && sc.classList.contains('going') ? (sc.classList.contains('present') ? 'present' : 'go') : 'student'; }

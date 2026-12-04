@@ -7,7 +7,7 @@
  *                                  written by tools/upload_library.mjs
  *   rationales/<BATCH>.json       SVL #4: College Board explanations, TEACHER ONLY ({items: {qid: {rationale_html, …}}}). Read
  *                                  only by libRationales_(), which only teacher functions call (go-over keys, Show answer,
- *                                  Practise with teacher Control). Never merged into a question object.
+ *                                  Practice with teacher Control). Never merged into a question object.
  * Server only: batch text and figure bytes are cached in CacheService (chunks ≤ 90 000 chars, 6 h, keyed by file id +
  * last-updated time). A question reaches a browser only inside getSet / getFigures / getReview of a signed-in student's
  * own set, through clientQuestion_() (Code.gs) — never the key, accepted forms, tags, source, rationale.
