@@ -25,16 +25,17 @@ console.log('[server]');
   check(tn.length === 3 && tn.every(r => r[0] === 'RW' && r[1] === '*' && r[4] === '71' && r[5] === '36' && r[6] === '107'), 'Time_Norms: 71 s for every skill, fast 36 / slow 107 (SVL #4)');
   check(C.timeNormFor_('mcq', 'E', 'RG.A').target === 71 && C.timeNormFor_('mcq', 'H', 'RC.C').slow === 107, 'time norm: the "*" row for every skill (a skill row in the tab would still win)');
   check(C.isCorrect_({ type: 'mcq', key: 'B' }, 'b') && !C.isCorrect_({ type: 'mcq', key: 'B' }, 'C') && C.cleanAnswer_({ type: 'mcq', choices: [{ label: 'A' }, { label: 'B' }] }, '3/4') === null, 'grading: multiple choice only (a typed "3/4" is not an answer)');
-  check(typeof C.sprCorrect_ === 'undefined' && typeof C.plRoute_ === 'undefined' && typeof C.modBuild_ === 'undefined' && typeof C.bookSpec_ === 'undefined' && typeof C.desmosKey_ === 'undefined',
-    'Math-only parts dropped (grid-in, placement, module, book, Desmos)');
+  check(typeof C.sprCorrect_ === 'undefined' && typeof C.bookSpec_ === 'undefined' && typeof C.desmosKey_ === 'undefined' && typeof C.plRoute_ === 'function' && typeof C.modBuild_ === 'function',
+    'Math-only parts dropped (grid-in, book, Desmos); Placement + Real-test module back for Reading and Writing (SVL #55)');
   const sp = G.call('startPractice', ['FX-T01', 'RX.B', 5]), set = G.call('getSet', ['FX-T01', sp.set_id, {}]), p = set.profile.parts[0];
   check(set.profile.exam === 'SAT Verbal' && p.layout === 'split' && !p.calculator && !p.reference && p.annotate && !('desmos_api_key' in set.settings), 'a set: SAT Verbal, split, annotate on, no calculator / reference / Desmos key');
   check(set.questions.every(q => q.type === 'mcq' && q.passage_html && q.choices.length === 4), 'every question: a passage + 4 choices');
   check(!/Desmos|calculator|reference sheet|grid-in|student-produced/i.test(p.directions_html), 'directions: nothing about Math tools');
   const S = C.getSettings_();
-  check(S.app_name === 'SAT Verbal Lib' && !('desmos_api_key' in S) && !Object.keys(S).some(k => /^(pl|mod)_/.test(k)), 'Settings: app name "SAT Verbal Lib", no Desmos / placement / module rows');
+  check(S.app_name === 'SAT Verbal Lib' && !('desmos_api_key' in S) && !Object.keys(S).some(k => /^(pl_(easy|medium|hard)_(fast|max)|pl_spr|pl_adv|mod_(gridin|levels_|bands|min_forms|form_cap|min_figures))/.test(k)) && S.mod_minutes == 32 && S.pl_pattern === 'RC,RI,RG,RX',
+    'Settings: app name "SAT Verbal Lib", no Desmos / Math-only placement or module rows; Verbal module 32 min, placement RC → RI → RG → RX (SVL #55)');
   const tabs = C.TABS_.map(t => t[0]);
-  check(!tabs.some(t => /Placement|Modules|Item_Forms|Book_|Gridin_/.test(t)) && tabs.includes('Teacher_Sessions'), 'Sheet tabs: no Math-only tabs; Practice with teacher kept');
+  check(!tabs.some(t => /Item_Forms|Book_|Gridin_/.test(t)) && tabs.includes('Teacher_Sessions') && ['Placements', 'Placement_Forms', 'Modules', 'Module_Rules'].every(t => tabs.includes(t)), 'Sheet tabs: no Math-only tabs; Practice with teacher kept; Placement + module tabs (SVL #55)');
   const qp = G.call('questionPanel', [T, 'RE9101']);
   check(qp.ok && qp.q.qid === 'FX1-001', 'teacher search by an SVL short code (RE9101) finds the question');
   check(/^v0\.\d+\.\d+ \(/.test(C.APP_VERSION), 'APP_VERSION ' + C.APP_VERSION.split(' ')[0]);

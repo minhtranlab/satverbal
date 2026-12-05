@@ -24,6 +24,12 @@ var TABS_ = [
   ['Assignments', ['assignment_id', 'title', 'target_type', 'target_id', 'topics', 'qids', 'available_from', 'due', 'status',
                    'created_at', 'created_in', 'note', 'kind', 'form']],
   ['Skill_Profile', ['skill', 'name', 'allowed', 'weight', 'max_set', 'note']],
+  ['Placement_Forms', ['form', 'domain', 'slot', 'level', 'skill', 'code', 'qid', 'note']],                                  // SVL #55
+  ['Placements', ['set_id', 'student_code', 'form', 'assignment_id', 'finished_at', 'n_items', 'n_right', 'time_min', 'rc', 'ri', 'rg', 'rx',
+                  'skill_levels', 'teach_first', 'path', 'prev_set_id']],
+  ['Module_Rules', ['qid', 'rule', 'note']],                                                                                  // SVL #55 (private: real qids)
+  ['Modules', ['set_id', 'student_code', 'assignment_id', 'test_id', 'mode', 'module', 'n', 'levels', 'subs', 'stats', 'raw', 'by_domain', 'route', 'cb_raw',
+               'score_lo', 'score_hi', 'score_mid', 'built_at', 'finished_at']],
   ['Item_Overrides', ['qid', 'code', 'difficulty', 'level', 'old_difficulty', 'old_level', 'set_by', 'set_at', 'note', 'log']],
   ['Teacher_Sessions', ['session_id', 'student_code', 'skills', 'start_level', 'level_now', 'status', 'current_qid', 'next_qid', 'good_streak', 'created_at', 'ended_at', 'revealed_qid', 'plan']],
   ['Skill_Summary', ['student_code', 'skill', 'subskill', 'n_seen', 'n_try1', 'n_try1_right', 'try1_pct', 'best_pct', 'last5_pct',

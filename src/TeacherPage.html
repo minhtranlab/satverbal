@@ -141,11 +141,11 @@
     }).join('') + '<button type="button" class="t-card all" data-class="all"><b>All students</b><span class="t-mem">' + r.students.filter(function (s) { return s.active; }).length + ' active students</span><span class="t-meta">Everything they did</span></button></div>';
     if (arch.length) h += '<p class="t-toggle"><label><input type="checkbox" id="t-show-arch"' + (T.showArch ? ' checked' : '') + '> Show archived classes (' + arch.length + ')</label></p>';
     h += '<div class="t-head t-head2"><h2 class="t-h2">Students</h2>' + (off.length ? '<label class="t-toggle"><input type="checkbox" id="t-show-off"' + (T.showOff ? ' checked' : '') + '> Show inactive (' + off.length + ')</label>' : '') + '</div>' +
-      '<table class="t-table" id="t-students"><tr><th>Name</th><th>Code</th><th>Classes</th><th>Last activity</th><th>Asked</th><th>Review</th><th></th></tr>' +
+      '<table class="t-table" id="t-students"><tr><th>Name</th><th>Code</th><th>Classes</th><th>Last activity</th><th>Real-test score</th><th>Asked</th><th>Review</th><th></th></tr>' +
       r.students.filter(function (s) { return s.active || T.showOff; }).map(function (s) {
         return '<tr class="' + (s.active ? '' : 'off') + '"><td><button type="button" class="hz-link" data-prof="' + esc(s.code) + '">' + esc(s.name) + '</button>' + (s.active ? '' : ' <span class="muted">(off)</span>') + '</td>' +
           '<td>' + stuCode(s.code) + '</td><td>' + esc(s.classes) + '</td><td class="muted">' + esc(s.last) + '</td>' +
-          '<td>' + (s.asks ? '<b class="t-red">' + s.asks + '</b>' : '') + '</td><td>' + (s.review || '') + '</td>' +
+          '<td class="t-modr">' + (s.mod ? '<b>' + s.mod.lo + '–' + s.mod.hi + '</b> <span class="muted t-small">' + esc(s.mod.date) + (s.mod.full ? '' : ' · 1 module') + '</span>' : '') + '</td><td>' + (s.asks ? '<b class="t-red">' + s.asks + '</b>' : '') + '</td><td>' + (s.review || '') + '</td>' +
           '<td><button type="button" class="hz-link" data-go-st="' + esc(s.code) + '">What to go over</button></td></tr>';
       }).join('') + '</table>';
     body().innerHTML = h;
@@ -1094,6 +1094,7 @@
       var today = new Date(Date.now() + 7 * 3600000).toISOString().slice(0, 10);
       var hw = 'Homework – ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
       body().innerHTML = '<button type="button" class="hz-link t-back" id="t-back">← Classes</button><h1>' + (T.editId ? 'Change questions' : 'New assignment') + '</h1>' +
+        (T.editId ? '' : '<div class="t-seg b-kind" role="group" aria-label="Kind of assignment"><button type="button" data-kind="questions" class="on">Questions</button><button type="button" data-kind="placement" id="b-kind-pl">Placement test</button><button type="button" data-kind="module" id="b-kind-mod">Real-test module</button></div>') +
         '<p class="sub" id="b-sub"></p>' +
         '<div class="t-form"><label>To<select id="b-to" class="field">' + opts + '</select></label><label>Title<input id="b-title" class="field" maxlength="80" value="' + esc(hw) + '"></label>' +
         '<label>Available from<input id="b-from" type="date" class="field" value="' + today + '"></label><label>Due (optional)<input id="b-due" type="date" class="field"></label></div>' +
@@ -1107,12 +1108,12 @@
         if (kind === 'module') {                                       // #101 built for each student when they start it
           $('#b-sub').textContent = '';
           $('#b-pick').innerHTML = '';
-          $('#b-tree').innerHTML = '<div class="t-form b-plform"><label>Module<select id="b-mod" class="field"><option value="FULL">Full Math section — Module 1, then Module 2 (easier or harder by Module 1)</option>' +
+          $('#b-tree').innerHTML = '<div class="t-form b-plform"><label>Module<select id="b-mod" class="field"><option value="FULL">Full Reading and Writing section — Module 1, then Module 2 (easier or harder by Module 1)</option>' +
             '<option value="M1">Module 1</option><option value="M2E">Module 2 easier</option><option value="M2H">Module 2 harder</option></select></label></div>' +
             '<p class="b-pub"><button type="button" class="btn-blue" id="b-modpub">Publish the module</button></p>';
           $('#b-modpub').onclick = function () {
             if (!to.value) { toast('Choose a student or a class.', 2500); return; }
-            publishNow({ kind: 'module', target: to.value, title: $('#b-title').value, form: $('#b-mod').value, available_from: $('#b-from').value, due: $('#b-due').value, n_hint: $('#b-mod').value === 'FULL' ? 44 : 22 }, 'real-test module');
+            publishNow({ kind: 'module', target: to.value, title: $('#b-title').value, form: $('#b-mod').value, available_from: $('#b-from').value, due: $('#b-due').value, n_hint: $('#b-mod').value === 'FULL' ? 54 : 27 }, 'real-test module');
           };
         } else if (kind === 'placement') {
           $('#b-sub').textContent = '';
@@ -1348,12 +1349,11 @@
   }
 
   /* ================= placement report ================= */
-  var PL_DOMS = ['ALG', 'ADV', 'PSD', 'GEO'], PL_SHORT = { ALG: 'Algebra', ADV: 'Advanced Math', PSD: 'Problem-Solving & Data', GEO: 'Geometry & Trig' };
+  var PL_DOMS = ['RC', 'RI', 'RG', 'RX'], PL_SHORT = { RC: 'Craft & Structure', RI: 'Information & Ideas', RG: 'Conventions', RX: 'Expression of Ideas' };   // SVL #55
   var PL_WORD = { H: 'Strong', M: 'Medium', E: 'Weak', '<E': 'Weak' };
-  function plBandTip(b, x) {                                            // #66 "1:35 · normal ≤ 1:30 (Medium)"
-    var d = String(x.difficulty || '').toUpperCase(), lim = (b || {})[d]; if (!lim) return '';
-    var add = x.type === 'spr' ? Number(b.spr) || 0 : 0;
-    return ' · fast ≤ ' + X.mmss(lim[0] + add) + ' · normal ≤ ' + X.mmss(lim[1] + add) + ' (' + diffName(d) + ')';
+  function plBandTip(b, x) {                                            // #66 "1:35 · normal ≤ 1:30 (Medium)" — SVL #55 bands per area × level
+    var d = String(x.slot || x.difficulty || '').charAt(0).toUpperCase(), lim = (b || {})[x.dom + '|' + d]; if (!lim) return '';
+    return ' · fast ≤ ' + X.mmss(lim[0]) + ' · normal ≤ ' + X.mmss(lim[1]) + ' (' + diffName(d) + ')';
   }
   function plLvl(l) {
     if (!l) return '<span class="muted">—</span>';
@@ -1391,7 +1391,7 @@
           '<td title="' + esc(X.mmss(x.time_s) + plBandTip(r.bands, x)) + '"><b>' + X.mmss(x.time_s) + '</b> <span class="pl-band ' + esc(x.band) + '">' + esc(x.band) + '</span>' + (x.away_sec ? ' <span class="t-awayq' + (x.away_flag ? ' flag' : '') + '" title="Left the window on this question">' + (x.away_flag ? '⚠ ' : '') + 'left ' + X.durStr(x.away_sec) + '</span>' : '') + '</td></tr>';
       }).join('') + '</table>';
       var b = r.bands || {};
-      h += '<p class="t-line muted">Time bands (Settings): Easy fast ≤ ' + (b.E || [])[0] + ' s, normal ≤ ' + (b.E || [])[1] + ' s · Medium ≤ ' + (b.M || [])[0] + ' / ' + (b.M || [])[1] + ' s · Hard ≤ ' + (b.H || [])[0] + ' / ' + (b.H || [])[1] + ' s (Hard: time recorded only) · grid-in + ' + b.spr + ' s. A slow right answer counts half a step.</p>';
+      h += '<p class="t-line muted" id="pl-bands">Time bands (Settings, fast / normal): ' + PL_DOMS.map(function (dm) { return esc(PL_SHORT[dm]) + ' ' + ['E', 'M', 'H'].map(function (l) { var x = b[dm + '|' + l] || []; return l + ' ' + x[0] + '/' + x[1] + ' s'; }).join(', '); }).join(' · ') + '. Hard: time recorded only. A slow right answer counts half a step.</p>';
       body().innerHTML = h; bindCopies(body());
       $('#t-back').onclick = function () { if (back) openProfile(back); else showHome(); };
       $('#pl-prof').onclick = function () { openProfile(r.student_code); };

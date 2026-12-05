@@ -79,8 +79,10 @@ function levelState_(codeN, skill, tries, S) {
   }
   return { level: initialLevel_(tries, skill, S, codeN), R: recentR_(tries, skill, S).R, good_streak: 0, row: null };
 }
-/** A skill with no Levels row: ≥ 5 first tries from assignments → R decides; else E (SVL has no placement test yet). */
+/** A skill with no Levels row: the domain level of the latest placement test (SVL #55); else ≥ 5 first tries from
+ *  assignments → R decides; else E. */
 function initialLevel_(tries, skill, S, codeN) {
+  if (codeN) { var pl = plLatestLevels_(codeN)[String(skill).split('.')[0]]; if (pl) return pl; }
   var r = recentR_(tries, skill, S);
   if (r.n >= 5) return r.R >= S.good_set_pct ? 'H' : r.R < S.weak_set_pct ? 'E' : 'M';
   return 'E';                                        // Minh 13 Nov: a new student starts Easy (3 E + 2 M), going up as usual

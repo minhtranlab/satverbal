@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.5.4 (2026-12-05, #51 library fixes (2 keys, 3 redrawn charts live); pen bar checked: never covers the question)';
+var APP_VERSION = 'v0.6.0 (2026-12-05, Real-test module + Placement test for Reading and Writing; deploy waits for its own build)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
@@ -76,12 +76,12 @@ function sheet_(name) {
 var _tables = {}, _readMode = 'fresh', TAB_CACHE_SEC = 900, TAB_CHUNK = 90000, EPOCH_KEY_ = 'smlv__epoch';
 var _forceFresh = false, _perfAllowInactive = false;                                            // the speed check measures the old way too
 // one CacheService round trip costs ~50 ms: a read-only call fetches the version + first chunk of every usual tab at once
-var PRELOAD_TABS_ = ['Settings', 'Students', 'Classes', 'Assignments', 'Sets', 'Responses', 'Tries', 'Levels', 'Review', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Item_Overrides'];
+var PRELOAD_TABS_ = ['Settings', 'Students', 'Classes', 'Assignments', 'Sets', 'Responses', 'Tries', 'Levels', 'Review', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Placements', 'Placement_Forms', 'Module_Rules', 'Item_Overrides'];
 var _pre = null;
 /** Tabs read from the versioned snapshot even in a write call (token checked; every app write + onEdit + ?flush bumps it).
  *  SVL v0.2.1 (Math Gym #35, minhtranlab/math@788a1e1): + Students, Classes (small, written only by teacher functions). The
  *  per-answer tabs and Teacher_Sessions (written by the student's Check, SML #117) are still read from the Sheet in write calls. */
-var REF_TABS_ = ['Settings', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Item_Overrides', 'Students', 'Classes'];
+var REF_TABS_ = ['Settings', 'Questions', 'Batches', 'Skills', 'Skill_Profile', 'Time_Norms', 'Placement_Forms', 'Module_Rules', 'Item_Overrides', 'Students', 'Classes'];
 var _preRef = null;   // #35: the REF snapshots' tokens + first chunks in ONE cache round trip per call
 function cachedReads_() { if (_forceFresh) return; _readMode = 'cached'; preloadTabs_(); }
 function preloadTabs_() {
@@ -338,8 +338,19 @@ var SETTINGS_DEFAULTS_ = {
   mistake_placeholder: '— choose a mistake type —',
   mistake_types: "Concept Gap; Didn't Understand The Question; Misread A Detail; Unknown Word; Fell For A Trap; Careless / Rushed; Others; Not A Mistake",   // Minh 02/12 (SVL #4)
   ask_note_max: 200,
-  // #48 leaving the window (recorded for the teacher; students are not told — SVL has no placement test yet)
+  // #48 leaving the window (recorded for the teacher; only the Placement test tells the student)
   away_min_sec: 2, away_flag_sec: 20, away_notice_placement: 'Yes',
+  // SVL #55 placement test (🧭 #54 blueprint v1 = SML routing v2.2): every domain starts Easy; time bands per domain × level "fast normal" (s)
+  pl_pattern: 'RC,RI,RG,RX', pl_bands: 'RC E 40 60, RC M 65 100, RC H 85 130, RI E 60 90, RI M 75 110, RI H 90 135, RG E 30 45, RG M 35 50, RG H 45 70, RX E 40 60, RX M 50 75, RX H 70 105',
+  pl_slow_credit: 0.5, pl_max_per_domain: 6, pl_easy_cap: 3, pl_strong_run: 2, pl_wrong_stop: 2,
+  // SVL #55 real-test module (🧭 #54 module_blueprint_rw): 27 slots "skill band, target, allowed levels" in College Board order
+  mod_minutes: 32, mod_route_raw: 16,
+  mod_slots_m1: 'RC.A E E-M, RC.A E E-M, RC.A M E-M-H, RC.A H M-H, RC.B E E-M, RC.B H M-H, RC.C H M-H, RI.A E E-M, RI.A M E-M-H, RI.B E E-M, RI.B M E-M-H, RI.B H M-H, RI.C M E-M-H, RI.C H M-H, RG E E-M, RG E E-M, RG E E-M, RG M E-M-H, RG M E-M-H, RG H M-H, RG H M-H, RX.B E E-M, RX.B M E-M-H, RX.B H M-H, RX.A E E-M, RX.A M E-M-H, RX.A H M-H',
+  mod_slots_m2h: 'RC.A M M-H, RC.A M M-H, RC.A H M-H, RC.A H M-H, RC.B M M-H, RC.B H M-H, RC.C H M-H, RI.A M M-H, RI.A H M-H, RI.B M M-H, RI.B H M-H, RI.B H M-H, RI.C H M-H, RI.C H M-H, RG E E-M, RG M M-H, RG M M-H, RG H M-H, RG H M-H, RG H M-H, RG H M-H, RX.B M M-H, RX.B H M-H, RX.B H M-H, RX.A E E-M, RX.A M M-H, RX.A H M-H',
+  mod_slots_m2e: 'RC.A E E-M, RC.A E E-M, RC.A E E-M, RC.A M E-M, RC.B E E-M, RC.B M E-M, RC.C M M-H, RI.A E E-M, RI.A E E-M, RI.B E E-M, RI.B E E-M, RI.B M E-M, RI.C E E-M, RI.C M E-M, RG E E-M, RG E E-M, RG E E-M, RG E E-M, RG M E-M, RG M E-M, RG H M-H, RX.B E E-M, RX.B E E-M, RX.B M E-M, RX.A E E-M, RX.A M E-M, RX.A H M-H',
+  mod_sub_caps: 'RC.A.2 4, other 2', mod_rg_split: 'RG.A 3, RG.B 4', mod_coe_quant: 'RI.B.4, RI.B.5, RI.B.6',
+  mod_exclude_cb_pt: 'Yes', mod_book_ok: 'SV2', mod_doubt_flags: 'key_doubt, no_key, source_suspect, not_real_test',
+  mod_level_step: 0.5, mod_prior_sd: 3, mod_range_one: 60, mod_range_full: 40, mod_easy_cap: 530, mod_hard_floor: 460
 };
 var _settings = null;
 function getSettings_() {
@@ -499,6 +510,8 @@ function setTitle_(s) {
   if (kind === 'practice') return 'Practice · ' + (clean_(s.subskill || '') ? subskillName_(clean_(s.subskill)) : (skillName_(String(s.skill || '')) || 'Mixed'));
   if (kind === 'review') return 'Review';
   if (kind === 'mixed') return MIXED_TITLE;
+  if (kind === 'placement') return PL_TITLE;                       // SVL #55 (SML Placement.gs)
+  if (kind === MOD_KIND) return modTitle_(s);                       // SVL #55 (SML #101 Module.gs)
   if (kind === PWT_KIND) return PWT_TITLE;                          // #110
   return s.assignment_id ? assignmentTitle_(s.assignment_id) : 'Assignment';
 }
@@ -606,18 +619,26 @@ function getSet(code, setId, opts) {
   } finally { lock.releaseLock(); }
   var qs = setQuestions_(s);
   if (!qs.length) throw new Error('FORM: The questions of this set are not available. Ask your teacher.');
-  var S = getSettings_();
-  var prof = setProfile_(s, qs.length);
-  prof.snap = !!prof.untimed;                                                       // SVL #38 (SML #128) Snapshot on untimed practice (every SVL set; no Placement / modules)
+  var S = getSettings_(), pl = String(s.kind) === 'placement';
+  var prof = String(s.kind) === MOD_KIND ? modProfile_(s, qs.length) : setProfile_(s, qs.length);   // SVL #55 a real-test module: 27 items, 32 min
+  if (pl) {                                                                          // SVL #55 Placement test: one question at a time
+    prof.placement = true; prof.n_range = '8–24';
+    prof.parts[0].directions_html = '<p>This test finds your level in the four areas of SAT Reading and Writing. You get one question at a time; the next one ' +
+      'depends on your answer. You cannot go back to a question. There is no timer, but the time on each question is recorded, so take your time ' +
+      'and read carefully. You can stop and continue later from your home page.</p>' +
+      (isYes_(getSettings_().away_notice_placement) ? '<p class="pl-away-note">This test notes when you leave the test window.</p>' : '');
+  }
+  var plk = null; if (pl) try { plk = plPackFor_(s); } catch (e) { plk = null; }                    // #43: key of the current item only
+  prof.snap = !pl && String(s.kind) !== MOD_KIND;                                   // SVL #38 (SML #128) Snapshot on untimed practice only (not Placement / modules)
   return {
-    ok: true,
+    ok: true, pl: plk,
     session: { session_id: String(s.set_id), form_id: String(s.set_id), attempt_no: 1, student_name: String(st.name || ''),
                events_saved: Number(s.events_saved) || 0 },
     resumed: !!parseState_(s), state: parseState_(s), copy: copy, server_now: Date.now(),
     profile: prof,
-    questions: qs.map(function (q, i) { return clientQuestion_(q, i < FIGS_WITH_SET); }),
+    questions: qs.map(function (q, i) { return clientQuestion_(q, pl ? i === qs.length - 1 : i < FIGS_WITH_SET); }),
     settings: { app_name: S.app_name, autosave_sec: S.autosave_sec, show_results: 'score_and_right_wrong',
-                away_min_sec: Number(S.away_min_sec) || 2, away_notice: false },
+                away_min_sec: Number(S.away_min_sec) || 2, away_notice: pl && isYes_(S.away_notice_placement) },
     ask_note_max: Number(S.ask_note_max) || 200
   };
 }
@@ -952,6 +973,7 @@ function gradeSet_(s, state, events) {
  *  #101 Module 1 of a full real-test module → {module_next: Module 2 set id, set: its getSet} (Module 2 opens at once). */
 function submit(code, setId, payload) {
   var r = submitCore_(code, setId, payload);
+  if (r && r.module_next) { try { r.set = getSet(code, r.module_next, { device: payload && payload.device }); } catch (e) { /* the page opens it with its own call */ } }
   return r;
 }
 function submitCore_(code, setId, payload) {
@@ -960,7 +982,11 @@ function submitCore_(code, setId, payload) {
   lock.waitLock(30000);
   try {
     var s = requireSet_(code, setId);
-    if (isFinished_(s)) return resultView_(s, responsesOf_(setId), false);
+    if (String(s.kind) === 'placement') return isFinished_(s) ? placementStudentView_(s) : { ok: false, msg: 'Answer the questions one by one.' };
+    if (isFinished_(s)) {
+      if (String(s.kind) === MOD_KIND) { var nx0 = modOpenNext_(s); if (nx0) return { ok: true, module_next: nx0 }; }
+      return resultView_(s, responsesOf_(setId), false);
+    }
     if (staleCopy_(s, payload)) return otherCopy_();
     var qs = setQuestions_(s);
     cleanEvents_(qs, payload.events);
@@ -983,6 +1009,10 @@ function submitCore_(code, setId, payload) {
     var done = {}; Object.keys(s).forEach(function (k) { done[k] = s[k]; }); Object.keys(fields).forEach(function (k) { done[k] = fields[k]; });
     try { reviewAfterSubmit_(done, g.rows); } catch (e) { console.error('REVIEW UPDATE FAILED ' + setId + ': ' + (e && e.stack || e)); }
     try { afterSubmit_(done, g.rows); } catch (e) { console.error('LEVELS UPDATE FAILED ' + setId + ': ' + (e && e.stack || e)); }
+    if (String(s.kind) === MOD_KIND) {                                // SVL #55 (SML #101) the module's raw score, the route to Module 2, the score
+      var mx = modAfterSubmit_(done, g.rows);
+      if (mx && mx.next && mx.next.set_id) return { ok: true, module_next: mx.next.set_id };
+    }
     return resultView_(done, g.rows, false);
   } finally { lock.releaseLock(); }
 }
@@ -996,6 +1026,7 @@ function getResult(code, setId) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
   var s = requireSet_(code, setId);
   if (!isFinished_(s)) return { ok: false, msg: 'This set has not been submitted yet.' };
+  if (String(s.kind) === 'placement') return placementStudentView_(s);
   return resultView_(s, responsesOf_(setId), false);
 }
 
@@ -1023,6 +1054,8 @@ function getReview(code, setId) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
   var s = requireSet_(code, setId);
   if (!isFinished_(s)) throw new Error('SESSION: This set has not been submitted yet.');
+  if (String(s.kind) === 'placement') throw new Error('SESSION: The placement test has no question review. Your teacher goes over it with you.');
+  if (String(s.kind) === MOD_KIND) return modReviewData_(s, false);          // SVL #55 both modules of the test
   return reviewData_(s, responsesOf_(setId));
 }
 
@@ -1048,6 +1081,8 @@ function getFix(code, setId, one) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
   var s = requireSet_(code, setId);
   if (!isFinished_(s)) throw new Error('SESSION: This set has not been submitted yet.');
+  if (String(s.kind) === 'placement') throw new Error('SESSION: The placement test has no fixes.');
+  if (String(s.kind) === MOD_KIND && one !== true) return modFix_(code, s);   // SVL #55 both modules of the test
   var rows = responsesOf_(setId), by = {};
   rows.forEach(function (r) { by[String(r.qid)] = r; });
   var allTries = readTable_('Tries').rows.filter(function (t) { return String(t.set_id) === String(setId); });
@@ -1073,19 +1108,22 @@ function checkTry(code, setId, qid, answer, timeSec, tryNo) {
   var lock = scriptLock_();
   lock.waitLock(20000);
   try {
-    var s = requireSet_(code, setId);
+    var s0 = requireSet_(code, setId), testOf = null;
+    if (String(s0.kind) === MOD_KIND) { testOf = String(setId); setId = modSetOf_(setId, qid); }   // SVL #55 the module that holds the question
+    var s = testOf ? requireSet_(code, setId) : s0;
     if (!isFinished_(s)) throw new Error('SESSION: Submit the set first.');
+    if (String(s.kind) === 'placement') throw new Error('SESSION: The placement test has no fixes.');
     var q = setQuestions_(s).filter(function (x) { return x.qid === String(qid); })[0];
     var r = responsesOf_(setId).filter(function (x) { return String(x.qid) === String(qid); })[0];
     if (!q || !r) throw new Error('SESSION: Question not found.');
     var tries = triesOf_(setId, qid), fx = fixState_(q, r, tries);
     var dup = tryAgain_(q, tries, answer, tryNo); if (dup) {             // #31: the page sent this try again (its reply was lost) → saved once
-      var rr = responsesOf_(setId);
+      var rr = testOf ? modTestResponses_(setId) : responsesOf_(setId);
       dup.best = { right: rr.filter(function (x) { return Number(x.best_correct) === 1; }).length, n: rr.length };
       dup.status = fx.status; dup.tries_left = fx.tries_left; dup.tried = fx.tried; return dup;
     }
     var out = function (extra) {
-      var rows = responsesOf_(setId);
+      var rows = testOf ? modTestResponses_(setId) : responsesOf_(setId);
       var o = { ok: true, qid: q.qid, best: { right: rows.filter(function (x) { return Number(x.best_correct) === 1; }).length, n: rows.length } };
       Object.keys(extra).forEach(function (k) { o[k] = extra[k]; });
       return o;
@@ -1127,7 +1165,7 @@ function tryAgain_(q, tries, answer, tryNo) {
 function fixKey(code, setId, qid) {
   cachedReads_();
   var s = requireSet_(code, setId);
-  if (!isFinished_(s)) return { ok: false };
+  if (!isFinished_(s) || String(s.kind) === 'placement') return { ok: false };
   var q = setQuestions_(s).filter(function (x) { return x.qid === String(qid); })[0];
   var r = responsesOf_(setId).filter(function (x) { return String(x.qid) === String(qid); })[0];
   if (!q || !r) return { ok: false };
@@ -1142,6 +1180,7 @@ function askTeacher(code, setId, qid, on, note) {
   lock.waitLock(20000);
   try {
     var s = requireSet_(code, setId);
+    if (String(s.kind) === MOD_KIND) { setId = modSetOf_(setId, qid); s = requireSet_(code, setId); }   // SVL #55
     if (!isFinished_(s)) throw new Error('SESSION: This set is still open.');
     var r = responsesOf_(setId).filter(function (x) { return String(x.qid) === String(qid); })[0];
     if (!r) throw new Error('SESSION: Question not found.');
@@ -1187,20 +1226,20 @@ function teacherSet_(code, setId) {
 function teacherResult(code, setId) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
   var s = teacherSet_(code, setId);
-  return resultView_(s, responsesOf_(setId), true);
+  return String(s.kind) === 'placement' ? placementReport_(s) : resultView_(s, responsesOf_(setId), true);
 }
 function teacherReview(code, setId) {
   cachedReads_();                                                   // read-only: snapshots, no Sheet (#42)
-  var s = teacherSet_(code, setId);
-  var r = reviewData_(s, responsesOf_(setId), true), st = findStudent_(s.student_code);
+  var s = teacherSet_(code, setId), md = String(s.kind) === MOD_KIND;
+  var r = md ? modReviewData_(s, true) : reviewData_(s, responsesOf_(setId), true), st = findStudent_(s.student_code);   // SVL #55 both modules
   r.student = st ? String(st.name || '') : String(s.student_code); r.student_code = normCode_(s.student_code);
   // #50: nothing in this payload tells the answer — not the key, and not the student's answer (a right answer = the key);
   // "Wrong only" needs just wrong / not; the answers come with "Student's answer" (classView), the key with "Show answer" (teacherKey)
-  var rs = {}; responsesOf_(setId).forEach(function (x) { rs[String(x.qid)] = x; });
+  var rs = {}; (md ? modTestResponses_(setId) : responsesOf_(setId)).forEach(function (x) { rs[String(x.qid)] = x; });
   r.questions.forEach(function (q) { q.meta = goMeta_(q.qid); q.wrong = Number((rs[q.qid] || {}).try1_correct) !== 1; delete q.answer; delete q.status; });   // wrong on the first try
   r.keys = goKeys_(r.questions.map(function (q) { return q.qid; }));   // #62 (Minh's call): teacher only, kept in memory, shown on "Show answer" at once
   // #66: the student's entries (all tries) + time of every question, kept in memory: "Student's answer" and the time at once
-  try { r.rows = classView(code, 'st:' + normCode_(s.student_code), 's:' + setId).rows; } catch (e) { r.rows = null; }
+  try { r.rows = classView(code, 'st:' + normCode_(s.student_code), md ? 'a:' + s.assignment_id : 's:' + setId).rows; } catch (e) { r.rows = null; }
   return r;
 }
 /** #62 the keys (+ accepted forms, CB explanation) of a go-over set — ONLY in the teacher's go-over payloads (requireTeacher_ first). */
@@ -1214,12 +1253,14 @@ function goKeys_(qids) {
  *  the skill's allowed difficulties (Skill_Profile), normal time. */
 function goMeta_(qid) {
   var r = questionRows_().filter(function (x) { return String(x.qid) === String(qid); })[0] || {};
+  if (!_plItems) { _plItems = {}; try { var f = plForms_(); Object.keys(f).forEach(function (k) { _plItems[f[k]] = 1; }); } catch (e) {} }   // SVL #55
   var sk = clean_(r.skill), prof = skillProfile_(sk), norm = timeNormFor_(r.type, r.difficulty, sk);
   return { code: clean_(r.code), cb_id: clean_(r.cb_question_id), skill: sk, skill_name: skillName_(sk), subskill_name: subskillName_(clean_(r.subskill)),
            difficulty: String(r.difficulty || '').toUpperCase(), level: Number(r.level) || '', cb_difficulty: String(r.cb_difficulty || r.difficulty || '').toUpperCase(),
            cb_level: Number(r.cb_level || r.level) || '', overridden: !!r.overridden, source: /^CB-/.test(String(qid)) ? 'CB' : String(r.batch || ''),
-           allowed: ['E', 'M', 'H'].filter(function (d) { return prof.allowed[d]; }), placement: false, norm_sec: norm ? norm.target : null };
+           allowed: ['E', 'M', 'H'].filter(function (d) { return prof.allowed[d]; }), placement: !!_plItems[String(qid)], norm_sec: norm ? norm.target : null };
 }
+var _plItems = null;
 /** #50 go-over of any questions (What to go over, the grid, Asked): the test screen content, no key. */
 function goOverData(code, qids) {
   cachedReads_();

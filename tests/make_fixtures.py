@@ -2,7 +2,7 @@
 """Made-up fixture library for tests + the live smoke test (SAT Verbal Lib). Own invented passages, no real SAT question,
 no item from the old SAT Vocab App. Same batch / qid / difficulty layout as the SAT Math Lib fixtures, so the engine suites
 keep their meaning; every item is multiple choice with a passage (layout 'split'), skills are the SVL R codes.
-   python3 tests/make_fixtures.py   →  tests/fixtures/library/questions/FX1…FX5.json + figures/FX1/*.png"""
+   python3 tests/make_fixtures.py   →  tests/fixtures/library/questions/FX1…FX6.json + figures/FX1/*.png"""
 import json, os
 from PIL import Image, ImageDraw
 
@@ -163,7 +163,22 @@ def fx5():
             q['code'] = 'R%s%d' % (diff, 9700 + n)
             out.append(q)
     return out
-for b, title, qs in [('FX2', 'Fixture 2 (made-up, adaptive)', fx2()), ('FX3', 'Fixture 3 (made-up, mixed)', fx3()),
+# FX6 (SVL #55): a made-up pool for the Real-test module + Placement tests — every skill × E / M / H (Cross-Text: M / H only),
+# 8 each, sub-skills rotating; a few twins and doubt / book flags for the pool rules. Not live unless a test switches it on.
+SUBS = {'RC.A': 2, 'RC.B': 3, 'RC.C': 3, 'RI.A': 3, 'RI.B': 6, 'RI.C': 1, 'RG.A': 6, 'RG.B': 6, 'RX.A': 5, 'RX.B': 6}
+def fx6():
+    out, n, codes = [], 0, {'E': 9900, 'M': 9900, 'H': 9900}
+    for sk in SKILLS:
+        for diff in 'EMH':
+            if sk == 'RC.C' and diff == 'E': continue
+            for j in range(8):
+                n += 1
+                q = mcq(n, sk, '%s.%d' % (sk, 1 + j % SUBS[sk]), diff, 2, 'ABCD'[n % 4], batch='FX6')
+                codes[diff] += 1; q['code'] = 'R%s%d' % (diff, codes[diff]); out.append(q)
+    out[0]['twin_group'] = 'TW-FX6A'; out[1]['twin_group'] = 'TW-FX6A'            # RC.A E twins
+    out[2]['flags'] = ['key_doubt']; out[3]['flags'] = ['book_item']               # never in a module
+    return out
+for b, title, qs in [('FX6', 'Fixture 6 (made-up, module + placement pool)', fx6()), ('FX2', 'Fixture 2 (made-up, adaptive)', fx2()), ('FX3', 'Fixture 3 (made-up, mixed)', fx3()),
                      ('FX4', 'Fixture 4 (made-up, all skills)', fx4()), ('FX5', 'Fixture 5 (made-up, skill profiles)', fx5()),
                      ('FX1', 'Fixture (made-up)', Q)]:
     json.dump({'batch': b, 'title': title, 'source_type': 'fixture', 'schema': 1, 'questions': qs},

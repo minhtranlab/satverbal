@@ -11,11 +11,14 @@ const measure = page => page.evaluate(() => {
   const firstText = root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.textContent.trim() && n.parentElement && n.parentElement.offsetParent !== null ? 1 : 3 });
     const n = w.nextNode(); if (!n) return null; const r = document.createRange(); r.selectNodeContents(n); const rr = r.getClientRects()[0] || r.getBoundingClientRect(); return { top: rr.top, txt: n.textContent.trim().slice(0, 24) }; };
   const panes = q.classList.contains('split') ? [['passage', q.querySelector('.q-pass')], ['question', q.querySelector('.q-side')]] : [['question', q]];
-  return { open: true, barTop: Math.round(bb.top), barBottom: Math.round(bb.bottom), panes: panes.map(([n, el]) => { const f = el && firstText(el); return { pane: n, top: f ? Math.round(f.top) : null, txt: f ? f.txt : '' }; }) };
+  const tl = document.getElementById('tb-title').getBoundingClientRect(), dr = document.getElementById('btn-dir').getBoundingClientRect(), vb = document.getElementById('btn-view-back');
+  const vr = vb && vb.offsetParent !== null ? vb.getBoundingClientRect() : null, titleOk = !vr || (Math.max(tl.right, dr.right) <= vr.left + 1);
+  return { open: true, titleOk: titleOk, title: Math.round(Math.max(tl.right, dr.right)), backLeft: vr ? Math.round(vr.left) : null, barTop: Math.round(bb.top), barBottom: Math.round(bb.bottom), panes: panes.map(([n, el]) => { const f = el && firstText(el); return { pane: n, top: f ? Math.round(f.top) : null, txt: f ? f.txt : '' }; }) };
 });
 const report = (label, m) => {
   if (!m.open) { check(false, label + ': the pen bar did not open'); return; }
   const bad = m.panes.filter(p => p.top === null || p.top < m.barBottom);
+  if (m.backLeft !== null) check(m.titleOk, label + ': title + Directions end at ' + m.title + ' px, Back starts at ' + m.backLeft + ' px (no overlap, SVL #55)');
   check(!bad.length, label + ': bar ' + m.barTop + '–' + m.barBottom + ' px · first line ' + m.panes.map(p => p.pane + ' ' + p.top + ' px').join(' · ') + (bad.length ? ' — COVERED' : ' (clear)'));
 };
 (async () => {

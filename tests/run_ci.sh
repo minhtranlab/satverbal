@@ -60,6 +60,10 @@ run node pen43_test.js      # SVL #43 A (SML #129): pen on a zoomed split pane l
 run node pen48_test.js      # SVL #48 (SML #132): iPad pen lag after the highlighter — one repaint per frame (stroke area only), cached base layer, highlighter rebuilds its own pane once, canvas ≤ 16 M px
 run node penbar53_test.js   # SVL #53 (Math Gym v0.22.1 #96 check): the open pen bar never covers the first line (both panes) — go-over, Present, student Practice with teacher on iPad / phone / laptop
 run node deploy55_test.js    # SVL #55 (Math Gym #97): ?build=1 names the build; ?update=1 / ?flush=1 name it first (tools/after_deploy.sh waits for its own commit)
+run node module55_test.js    # SVL #55 Real-test module (🧭 #54 blueprint): builder, pool rule, substitutions, score, full test M1 → M2 at 16 / 27, views
+run node placement55_test.js # SVL #55 Placement test: routing = routing.py (353 paths), schedule, bands per domain, forms A / B, report + retake
+run node e2e_module55_test.js   # SVL #55 browser: assign Full module → Module 1 (32:00, review page) → Module 2 by itself → score + report; phone timeout auto-submit
+run node e2e_placement55_test.js # SVL #55 browser: assign Placement → one question at a time → Strong / Medium / Weak → teacher report + go-over
 run node marks43_test.js    # SVL #43 B (SML #129): every open Ask in What to go over (older assignment, later answer), "A" badge on result grids, ONE Checked ✓ per question per student (rows, go-over, Details; Ask resolved; Undo; newer answer unchecked), dates newest first
 run node pres43_test.js     # SVL #43 C (SML #130 §1–2 + old #39): Present auto-refresh Manual/1/3/5 min (current question, tab visible, not doubled), Back / Forward / Current via read-only pwtLiveAt (no key / code / level), ink kept per question, students no Back; Control "Crossed out: B, D"
 run node time43_test.js     # SVL #43 D (SML #129 §2 + #130 §3): time = all on-screen visits − away inside them (time_rule 2, old rows kept), Practice with teacher right first try > 2 × norm → SLOW_HELP not counted ("Right (slow — not counted)"); normal practice unchanged

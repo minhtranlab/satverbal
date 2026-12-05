@@ -106,9 +106,9 @@ function mySkillsOf_(codeN, asTeacher) {
   A.forEach(function (a) { var o = byK[a.k]; if (!o) return; o.xs.push(a); var s = o._s[a.ss]; if (s) { s.n++; s.r += a.ok; } });
   var lvRow = {}; readTable_('Levels').rows.forEach(function (r) { if (normCode_(r.student_code) === codeN) lvRow[clean_(r.skill)] = r; });
   var plLv = {}, plDay = '';                                         // the latest Placement: domain levels + the day it finished
-  // SVL: no placement test (yet) → no placement baseline
+  try { plLv = plLatestLevels_(codeN) || {}; var ph = plHistory_(codeN); if (ph.length) plDay = toMs_(ph[0].finished_at) ? msDayStr_(toMs_(ph[0].finished_at)) : today; } catch (e) { plLv = {}; }   // SVL #55 the placement baseline
   var W = { 7: msDayStr_(now - 7 * 86400000), 30: msDayStr_(now - 30 * 86400000) };
-  // #122 (SML v0.22.1): Placement answers stay in the levels / Skill map, but NOT in the My progress weeks or the "This week's gains" box (SVL: no placement yet)
+  // #122 (SML v0.22.1): Placement answers stay in the levels / Skill map, but NOT in the My progress weeks or the "This week's gains" box 
   var isPl = function (a) { var st0 = sets[a.set_id]; return !!st0 && String(st0.kind) === 'placement'; };
   var gains = { 7: { total: 0 }, 30: { total: 0 } };
   skills.forEach(function (o) {

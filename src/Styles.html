@@ -403,6 +403,12 @@ mark.app-mode { background: #e8f0fe; color: var(--blue); font-weight: 700; paddi
 #scr-test.viewing #btn-view-back { display: inline-block; }
 #scr-test.viewing #timer, #scr-test.viewing #btn-hide, #scr-test.viewing #nav-review, #scr-test.viewing #save-dot { display: none !important; }
 #scr-test.viewing .ch.rv-key { outline: 3px solid var(--green); outline-offset: 2px; }
+/* SVL #55 (🛠️ #53 item 4) phone: the title + Directions keep their own room left of Back (Present, go-over, review) */
+@media (max-width: 560px) {
+  #scr-test.viewing #tbar { grid-template-columns: minmax(84px, 1fr) auto auto; column-gap: 8px; }
+  #scr-test.viewing #btn-view-back { padding: 6px 14px; font-size: 15px; white-space: nowrap; }
+  #scr-test.viewing .tb-right { gap: 0; } #scr-test.viewing .tool { min-width: 38px; padding: 4px 2px; }
+}
 /* #50 teacher go-over: the test screen; level boxes on top, Student's answer / Show answer at the bottom, details in a drawer */
 #fb-go, #go-strip, #go-drawer { display: none; }
 #scr-test.going #fb-left { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }

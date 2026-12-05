@@ -292,6 +292,7 @@
   function durStr(sec) { sec = Math.round(Number(sec) || 0); var m = Math.floor(sec / 60), x = sec % 60; return m ? m + ' min' + (x ? ' ' + x + ' s' : '') : x + ' s'; }
   function awayLine(n, sec, at) { return n ? 'Left the window: ' + n + '× · ' + durStr(sec) + (at ? ' · at ' + at : '') : 'Left the window: never'; }
   function focusCard(a) {
+    if (a.module) return moduleCard(a);                               // SVL #55
     var c = el('article', { class: 'hz-focus', id: a.placement ? 'placement-card' : 'assigned' });
     var diffs = (a.diffs || '').split(',').filter(String).map(function (d) { return { E: 'Easy', M: 'Medium', H: 'Hard' }[d]; });
     var facts = a.placement ? ['<b>One</b> question at a time', 'No timer', 'Take your time']
@@ -310,6 +311,21 @@
     return c;
   }
 
+  /** SVL #55 a real-test module: 27 questions, 32 min; a full test = Module 1, then Module 2 at once. */
+  function moduleCard(a) {
+    var c = el('article', { class: 'hz-focus', id: 'assigned' }), two = a.n_modules === 2, per = a.per_module || 27;
+    var facts = two ? ['<b>2</b> modules', '<b>' + per + '</b> questions each', '<b>' + a.minutes + ' min</b> each'] : ['<b>' + per + '</b> questions', '<b>' + a.minutes + ' min</b>'];
+    var sub = two ? 'Module 1, then Module 2' : 'One module';
+    var ring = a.set_id ? '<div>' + (two ? 'Module ' + a.on_module : (a.answered || 0) + '/' + per) + '<small>' + (two ? 'in progress' : 'done') + '</small></div>' : '<div>' + a.minutes + '<small>minutes</small></div>';
+    c.innerHTML = '<div><p class="hz-eyebrow">Assigned by your teacher</p><h1>' + esc(a.title) + '</h1>' +
+      '<p class="hz-of">' + esc(sub) + (a.due ? ' · due ' + esc(a.due) : '') + '</p>' +
+      '<ul class="hz-facts">' + facts.map(function (f) { return '<li>' + f + '</li>'; }).join('') + '</ul></div>' +
+      '<div class="hz-ring' + (a.set_id ? ' prog' : '') + '">' + ring + '</div>';
+    var b = el('button', { class: 'hz-btn big', type: 'button' }, a.set_id ? 'Continue' : 'Start');
+    b.onclick = function () { startAsg(a, b); };
+    c.appendChild(b);
+    return c;
+  }
   function startAsg(a, b) {
     if (a.set_id) { openTest(a.set_id, {}); return; }
     var undo = busyBtn(b, 'Opening…');
@@ -783,8 +799,8 @@
   }
   function setupTest0(res) {
     A.test = res; A.profile = res.profile; A.parts = {}; A.qs = {}; A.ending = false;
-    A.pl = false; A.plk = {};                                                          // SVL: no placement test
-    A.plWait = null; A.plFin = false; A.plPend = 0;
+    A.pl = !!res.profile.placement; A.plk = {}; A.plWait = null; A.plFin = false; A.plPend = 0;   // SVL #55 placement: one question at a time, no going back
+    if (res.pl && res.pl.qid) A.plk[res.pl.qid] = res.pl;
     $('#scr-test').classList.toggle('placement', A.pl); $('#mm-save').hidden = !A.pl;
     $('#scr-test').classList.toggle('snap-ok', !!res.profile.snap);                      // SVL #38 (SML #128) Snapshot on normal practice
     A.copy = res.copy || ''; A.dead = false; // N1: this window's copy token (the server keeps only the newest)
@@ -1528,6 +1544,7 @@
   }
   function onNext() {
     if (A.view) { viewNext(1); return; }
+    if (A.pl) { plNext(); return; }
     if (A.st.phase === 'review') {
       var last = A.st.part_idx >= A.st.seq_parts.length - 1 && !(A.profile.routing || []).some(function (r) { return r.from === curPart(); });
       if (A.profile.module && last) {                                  // #101 a real-test module
@@ -1576,6 +1593,138 @@
     var end = lastAns === null ? Infinity : lastAns;
     return iv.reduce(function (a, v) { return a + Math.max(0, Math.min(v[1], end) - v[0]); }, 0) / 1000;
   }
+  /* ================= SVL #55 placement test (SML #43 seamless, Minh's option B) =================
+     With each item the browser has ONLY that item's key (encoded) + the items each outcome leads to (no keys). Next decides
+     right / wrong + time band here and shows the next item at once (0 s); the answer + time go to the server behind it, in
+     order, retried until they arrive. The server grades again and is the truth: if it decides another way, the item shown
+     next is swapped (at most one item is ever ahead of the server). */
+  function plNextBtn(busy) { var nb = $('#btn-next'); nb.disabled = !!busy; nb.textContent = busy ? 'Saving…' : 'Next'; }
+  function plNext() {
+    var q = curQ(); if (!q || A.plBusy || A.plWait) return;
+    var go = function () {
+      var pk = A.plk && A.plk[q.qid];
+      if (!pk) { A.plWait = go; plNextBtn(true); return; }                 // the server has not answered the last one yet
+      log('q_leave', q.qid, null); persist();
+      var ans = pst().ans[q.qid], right = rightC(q, ans, decKey(pk.k, A.st.session_id + '|' + q.qid));
+      var a = !right ? 'W' : pk.level === 'H' ? 'F' : (timeOn(q.qid) <= (Number(pk.band && pk.band.max) || 1e9) ? 'F' : 'S');
+      var ref = pk.next ? pk.next[a] : null;
+      var nq = ref ? (pk.items || []).filter(function (x) { return x.qid === ref.qid; })[0] : null;
+      var sentPl = plSend(q.qid, a, nq ? nq.qid : '');
+      if (nq) { plShow(nq); plPeek(sentPl, nq.qid); } else plFinishing();
+    };
+    if (!pst().ans[q.qid]) {
+      modal('Go on without an answer?', 'You cannot come back to this question. A question without an answer counts as not known.',
+        [{ label: 'Answer it', value: false, cls: 'btn-outline' }, { label: 'Skip it', value: true }]).then(function (ok) { if (ok) go(); });
+    } else go();
+  }
+  /** One answer to the server, behind the screen: in order (write queue), retried until it arrives. */
+  function plSend(qid, guess, nextQid) {
+    var sid = A.st.session_id, code = A.code;
+    var pl = JSON.parse(JSON.stringify(payload())); pl.qid = qid; pl.guess = guess; pl.next_qid = nextQid;   // up to this answer
+    if (A.evBase === 0) { pl.events = JSON.parse(JSON.stringify(A.events)); pl.ev_from = 0; }       // all of them: the server needs not read the Events tab
+    var sent = A.evBase + A.events.length;
+    A.plPend = (A.plPend || 0) + 1;
+    enqueue({ label: 'Your answer', run: function () {
+      return new Promise(function (ok, no) {
+        var n = 0, attempt = function () {
+          call('placementNext', code, sid, pl).then(function (r) { if (r) r._sent = sent; ok(r); }).catch(function (e) {
+            if (/^(Error:\s*)?(LOGIN|SESSION|FORM):/.test(String((e && e.message) || e))) { no(e); return; }
+            n++; saveDot('busy', 'Saving… (no connection, trying again)');
+            setTimeout(attempt, Math.min(15000, 1500 * n));
+          });
+        };
+        attempt();
+      });
+    }, done: function (r) { A.plPend = Math.max(0, (A.plPend || 1) - 1); if (r && A.st && A.st.session_id === sid) plAfter(qid, r); } });
+    return pl;
+  }
+  /** While that answer is being saved: ask (read-only, faster) for the key of the item now on screen — the server grades the
+   *  answer itself and sends it only if its decision gives this very item. */
+  function plPeek(pl, qid) {
+    var sid = A.st.session_id;
+    call('placementPeek', A.code, sid, pl).then(function (r) {
+      if (!r || !r.ok || !r.pl || r.pl.qid !== qid || !A.st || A.st.session_id !== sid) return;
+      if (!A.plk[qid]) A.plk[qid] = r.pl;
+      if (A.plWait && curQ() && A.plk[curQ().qid]) { var f = A.plWait; A.plWait = null; plNextBtn(false); f(); }
+    }).catch(function () {});
+  }
+  function plAfter(qid, r) {
+    try { (window.__plms = window.__plms || []).push(r.ms || null); } catch (e) {}
+    if (r.other_copy) { onOtherCopy(); return; }
+    if (!r.ok) { toast(r.msg || 'Could not save. Try again.', 3000); return; }
+    A.acked = Math.max(A.acked, r._sent || 0);
+    if (r.done) { plDone(r.result); return; }
+    var l = qlist(), i = -1; l.forEach(function (x, k) { if (x.qid === qid) i = k; });
+    var nq = r.question, pred = i >= 0 ? l[i + 1] : null;
+    if (r.repeat && l.some(function (x) { return x.qid === nq.qid; })) pred = nq;
+    if (!pred || pred.qid !== nq.qid) {                                   // the server decided another way: swap the item shown
+      if (pred) { var box = qBox(pred.qid); if (box) box.remove(); l.splice(l.indexOf(pred), 1); A.test.questions = A.test.questions.filter(function (x) { return x.qid !== pred.qid; }); delete pst().ans[pred.qid]; }
+      A.plk[nq.qid] = r.pl;
+      plShow(nq);
+    } else A.plk[nq.qid] = r.pl || A.plk[nq.qid];
+    if (A.plWait && A.plk[curQ().qid]) { var f = A.plWait; A.plWait = null; plNextBtn(false); f(); }
+    persist(); setSaveDot('Saved ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }));
+  }
+  function plShow(nq) {
+    var l = qlist();
+    if (!l.some(function (x) { return x.qid === nq.qid; })) {
+      nq.display_no = l.length + 1; l.push(nq); A.test.questions.push(nq);
+      var box = buildQuestion(nq, l.length - 1, pdef()); $('#qwrap').appendChild(box);
+      typeset(box).then(function () { refreshQ(nq.qid); });
+    }
+    if ($('#v-wait').classList.contains('on')) view('v-question');
+    goTo(l.length - 1, true);
+    persist();
+  }
+  function plFinishing() {
+    view('v-wait'); A.plFin = true;
+    $('#v-wait').innerHTML = '<div class="page center"><div class="spinner"></div><h1 style="font-size:24px">Finishing your test…</h1><p class="lead">Saving your last answers.</p></div>';
+  }
+  function plDone(result) {
+    A.plFin = false; stopLoops(); LS.del(lsKey()); LS.del('tz_active'); A.homeAt = 0;
+    renderResult(result);
+  }
+  /** #43: the 4 areas in a clean 2 × 2 grid (stacked on a phone): name, Strong / Medium / Weak with one colour + icon, one line. */
+  var PL_ICON = {
+    strong: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    medium: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+    weak: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M12 7.5v6M12 16.6v.1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>'
+  };
+  function renderPlacementResult(res) {
+    show('scr-result');
+    var ds = res.domains || [], rank = { weak: 0, medium: 1, strong: 2 }, low = null;
+    ds.forEach(function (d, i) { var w = String(d.word || '').toLowerCase(); if (w in rank && (low === null || rank[w] < rank[String(ds[low].word).toLowerCase()])) low = i; });
+    var line = { strong: 'You know this well.', medium: 'A good base. Keep practicing.', weak: 'Practice this soon.' };
+    var h = brandBar('res-home', 'Back to home') + '<div class="page res-page pl-res"><h1>Your Placement Test</h1>' +
+      '<p class="lead res-meta">' + esc(res.date || '') + (res.n ? ' · ' + res.n + ' questions' : '') + '</p>' +
+      '<div class="pl-doms" id="pl-doms">' + ds.map(function (d, i) {
+        var w = String(d.word || '').toLowerCase(), first = i === low && w !== 'strong';
+        return '<div class="pl-dom ' + esc(w) + (first ? ' next' : '') + '"><span class="n">' + esc(d.name) + '</span>' +
+          '<b class="w">' + (PL_ICON[w] || '') + esc(d.word || '–') + '</b>' +
+          '<span class="l">' + (first ? '<strong>Practice this next.</strong>' : esc(line[w] || '')) + '</span></div>';
+      }).join('') + '</div>' +
+      '<p class="lead">Thank you!</p></div>';
+    $('#result-body').innerHTML = h;
+    $('#res-home').onclick = showHome;
+  }
+
+  /** #104 real-test module: the score on top of the normal result (range, route, 4 domains; teacher: raw per module,
+   *  route rule, substitutions); everything below is the normal set report, one question grid per module. */
+  function modHeaderHtml(res) {
+    var t = !!res.teacher, sc = res.score, h = '<div class="mod-head" id="mod-head">';
+    h += sc ? '<div class="mod-score" id="mod-score"><div class="k">' + esc(res.score_label || 'Estimated SAT score') + '</div><div class="v">' + sc.lo + '–' + sc.hi + '</div>' +
+              (res.route ? '<div class="s" id="mod-route">Module 2: ' + esc(res.route) + '</div>' : '') + (res.one_module ? '<div class="s">One module only: a wider range.</div>' : '') + '</div>'
+            : '<div class="mod-score wait" id="mod-score"><div class="k">' + esc(res.score_label || 'Estimated SAT score') + '</div><div class="v">–</div><div class="s">After Module 2</div></div>';
+    if (t) h += '<p class="t-pace mod-mods" id="mod-mods">' + (res.modules || []).map(function (m) { return esc(m.name || m.title) + ': <b>' + (m.done ? m.right + '/' + m.n : 'not done') + '</b>'; }).join(' · ') +
+      (res.route ? ' · route <b>' + esc(res.route) + '</b> (Module 1 ≥ ' + res.route_raw + ' → harder)' : '') + (res.cb_raw !== null && res.cb_raw !== undefined && sc ? ' · CB raw ≈ ' + res.cb_raw + ' / ' + (res.raw_max || 66) : '') + '</p>';
+    h += '<div class="mod-doms" id="mod-doms">' + (res.domains || []).map(function (d) {
+      return '<div class="mod-dom"><span class="n">' + esc(d.name) + '</span><span class="xy">' + d.right + '/' + d.n + '</span><span class="bar"><i style="width:' + pct(d.right, d.n) + '%"></i></span></div>';
+    }).join('') + '</div>';
+    if (t) h += (res.modules || []).map(function (m) { return m.subs && m.subs.length ? '<details class="mod-subs"><summary>' + esc(m.name || m.title) + ': ' + m.subs.length + ' substitution' + (m.subs.length > 1 ? 's' : '') + '</summary><ul>' +
+        m.subs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></details>' : ''; }).join('');
+    return h + '</div>';
+  }
+
   /* ================= ending parts + submit ================= */
   function endPart(reason) {
     if (A.ending) return;
@@ -1705,6 +1854,7 @@
     show('scr-result');
     var b = $('#result-body');
     if (!res || !res.ok) { b.innerHTML = brandBar('res-home', 'Back to home') + '<div class="page"><p class="lead">' + esc((res && res.msg) || 'No result.') + '</p></div>'; $('#res-home').onclick = showHome; return; }
+    if (res.placement) { renderPlacementResult(res); return; }        // SVL #55
     if (res.session_id && !A.teacher) { A.resC = A.resC || {}; A.resC[res.session_id] = res; }
     A.result = res;
     var teacher = !!res.teacher;
@@ -1712,7 +1862,7 @@
     h += '<h1>' + (teacher ? esc(res.student) + ' — Results' : 'Your Results') + '</h1>';
     if (res.first_try && res.pwt) { renderPwtSummary(res, h, teacher); return; }   // #114 Practice with teacher: the session summary
     if (res.first_try) { // First Try + Best Score, never a key
-      h += '<p class="lead res-meta">' + esc(res.title || '') + (res.date ? ' · ' + esc(res.date) : '') + '</p>' + 
+      h += '<p class="lead res-meta">' + esc(res.title || '') + (res.date ? ' · ' + esc(res.date) : '') + '</p>' + (res.module ? modHeaderHtml(res) : '') +
         '<div class="sm-scores"><div class="sm-score" id="score-first"><div class="k">First Try</div><div class="v">' + res.first_try.right + '<small>/' + res.first_try.n + '</small></div><div class="s">right the first time</div></div>' +
         '<div class="sm-score best" id="score-best"><div class="k">Best Score</div><div class="v">' + res.best.right + '<small>/' + res.best.n + '</small></div><div class="s">first try + fixed later</div></div></div>';
       if (teacher && res.pace) h += '<p class="t-pace" id="res-pace">Time <b' + (res.pace.capped ? ' title="capped: ' + res.pace.capped + ' over 20 min counted as 20 min"' : '') + '>' + res.pace.time_min + ' min</b>' + (res.pace.capped ? ' <span class="t-cap">capped</span>' : '') + ' · ' +
