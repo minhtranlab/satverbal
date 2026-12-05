@@ -15,7 +15,7 @@
 
 var SHEET_ID = '1RWqsYu62rIMXpxRfjJ0Q0dW5cWflj4TY0rn6grf9qHs';          // "SAT Verbal Lib – Data" (minhtranipad@gmail.com, My Drive)
 var LIBRARY_FOLDER_ID = '19JzSXqf2yjubDafeEv2qUpInbKitr3C3';             // Drive: "SAT Verbal Lib - Library" (private, My Drive)
-var APP_VERSION = 'v0.5.3 (2026-12-04, 160 more old-app items (SV2 / EL / V1 / DR) + figure widths of the 25 re-cropped PDF figures)';
+var APP_VERSION = 'v0.5.4 (2026-12-05, #51 library fixes (2 keys, 3 redrawn charts live); pen bar checked: never covers the question)';
 var APP_BUILD = 'dev';  // replaced by the GitHub Action with the commit id → the Sheet update (Update.gs) runs once per deploy
 
 /* ============================== web app ============================== */
