@@ -30,11 +30,13 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.perf === '1') {
     return ContentService.createTextOutput(perfRun_()).setMimeType(ContentService.MimeType.JSON);
   }
+  // SVL #55 (Math Gym #97): which build answers (the Action waits for its own commit before ?update=1 / ?flush=1). One short line, no data.
+  if (e && e.parameter && e.parameter.build === '1') return ContentService.createTextOutput('SAT Verbal Lib build: ' + APP_BUILD).setMimeType(ContentService.MimeType.TEXT);
   // After editing the Sheet with another tool (no onEdit): ?flush=1 drops every snapshot. Returns one status line, no data.
   if (e && e.parameter && e.parameter.flush === '1') {
     var fc = CacheService.getScriptCache(), msg = 'wait 10 s';
     if (!fc.get('sml_flush')) { fc.put('sml_flush', '1', 10); msg = flushTabCache_(); }
-    return ContentService.createTextOutput('SAT Verbal Lib ' + msg).setMimeType(ContentService.MimeType.TEXT);
+    return ContentService.createTextOutput('SAT Verbal Lib ' + msg + ' · build ' + APP_BUILD).setMimeType(ContentService.MimeType.TEXT);
   }
   var t = HtmlService.createTemplateFromFile('Index');
   return t.evaluate()

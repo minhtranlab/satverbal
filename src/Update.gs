@@ -13,12 +13,15 @@ var UPDATE_PREFIX = 'SAT Verbal Lib update: ';
 
 function stamp_() { return APP_VERSION + ' · ' + APP_BUILD; }
 
+/** SVL #55 (Math Gym #97) the answer names the build FIRST ("SAT Verbal Lib update: done · build f0cdafb · v0.6.0 (…)") so the
+ *  Action (tools/after_deploy.sh) can check, within its first 400 characters, that the version it just deployed answered. */
 function runUpdateIfNeeded_() {
+  var tail = ' · build ' + APP_BUILD + ' · ' + APP_VERSION;
   var lock = scriptLock_();
-  if (!lock.tryLock(20000)) return UPDATE_PREFIX + 'busy (another update is running) · ' + stamp_();
+  if (!lock.tryLock(20000)) return UPDATE_PREFIX + 'busy (another update is running)' + tail;
   try {
-    if (String(currentStamp_().value) === stamp_()) return UPDATE_PREFIX + 'already up to date · ' + stamp_();
-    return UPDATE_PREFIX + doUpdate_().status + ' · ' + stamp_();
+    if (String(currentStamp_().value) === stamp_()) return UPDATE_PREFIX + 'already up to date' + tail;
+    return UPDATE_PREFIX + doUpdate_().status + tail;
   } finally { lock.releaseLock(); }
 }
 
