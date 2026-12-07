@@ -17,7 +17,7 @@ for (const f of files) {
   if (/(^|\/)questions\.json$/.test(f) && !inFixtures) bad(f, 'question bank outside tests/fixtures');
   if (/(^|\/)questions\/[^/]+\.json$/.test(f) && !inFixtures) bad(f, 'library batch file outside tests/fixtures');
   if (/^(taxonomy|sources|design)\//.test(f)) bad(f, 'project-folder path');
-  const siteIcon = /^site\/(icon-\d+\.png|favicon\.ico)$/.test(f) && fs.statSync(path.join(ROOT, f)).size < 20000; // #25 / #73: the logo icons only
+  const siteIcon = /^site\/(icon-\d+(-maskable)?\.png|favicon\.ico)$/.test(f) && fs.statSync(path.join(ROOT, f)).size < 20000; // #25 / #73 / SVL #56: the logo icons only (+ the maskable Home Screen icon)
   if (/\.(png|jpe?g|gif|webp|pdf|ico)$/i.test(f) && !inFixtures && !siteIcon) bad(f, 'image/PDF outside tests/fixtures');
   if (/(^|\/)\.clasprc\.json$|creds?\.json$|\.pem$|\.p12$/.test(f)) bad(f, 'credentials file');
   if (/\.json$/.test(f) && /^(APCAB|SAT|HM\d|CB)/.test(path.basename(f))) bad(f, 'library / form JSON (Drive file) in the repo');
@@ -35,7 +35,7 @@ for (const f of files) {
   if (f.startsWith('site/')) {
     if (!/^site\/(index\.html|icon\.svg|manifest\.webmanifest)$/.test(f)) bad(f, 'site/ holds only index.html + icons + the Home Screen manifest (#109)');
     if (/stem_html|passage_html|"key"\s*:|data:image\/|TEST-[A-Z0-9]{6}/.test(s)) bad(f, 'question data / key / figure / student code on the Pages site');
-    if ((s.match(/https?:\/\/[^\s"'<>)]+/g) || []).some(u => !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$|^http:\/\/www\.w3\.org\//.test(u))) bad(f, 'the Pages site loads something other than the app link');
+    if ((s.match(/https?:\/\/[^\s"'<>)]+/g) || []).some(u => !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$|^http:\/\/www\.w3\.org\/|^http:\/\/c2pa\.org\/manifest$/.test(u))) bad(f, 'the Pages site loads something other than the app link');
   }
   // 2c. SVL: passages / explanations of the real library never in the repo (only the made-up fixtures carry passage_html)
   if (!inFixtures && f !== 'tests/no_leak_test.js' && /\\?"(passage_html|explanation_html|rationale_html|explain_vi)\\?"\s*:\s*\\?"[^"\\]{3}/.test(s)) bad(f, 'passage / explanation text in the repo');
