@@ -19,7 +19,8 @@
   SAT Verbal Lib — nice link (SML ticket #39, the Test Zone way; SVL ticket #3). This page only shows the Apps Script web app full screen.
   The app, its data and every rule stay on the Apps Script side; the script.google.com link keeps working.
   Students and the teacher sign in on the same screen (the teacher with the teacher code).
-  Source: site/ on main; published to the gh-pages branch by tools/publish_site.sh. noindex: search engines do not list it.
+  Source: site/ on main; published to the gh-pages branch by the GitHub Action (job "site", SVL #57: tools/publish_site.sh, then
+  tools/check_site.sh checks the live files) or by hand. noindex: search engines do not list it.
   #109: manifest.webmanifest (standalone, white) + apple tags → "Add to Home Screen" on the iPad opens full screen, no Safari bars.
 -->
 <style>
