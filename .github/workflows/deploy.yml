@@ -1,4 +1,5 @@
 # Push to main → tests → clasp push → new version of the SAME web-app deployment → Sheet update (?update=1).
+# Push to main also → job "site": site/ → gh-pages (https://minhtranlab.github.io/satverbal/) when it differs, then a check that Pages serves it (SVL #57).
 # Pull requests (and pushes to other branches) only run the tests.
 name: Test and deploy
 
@@ -89,3 +90,25 @@ jobs:
       - name: Remove credentials
         if: always()
         run: rm -f ~/.clasprc.json
+
+  site:
+    # SVL #57: the nice link used to be published by hand only (gh-pages sat at #3 until #56). After the tests (no_leak included)
+    # every push to main runs tools/publish_site.sh: it commits to gh-pages only when site/ differs from it (= "site/ changed"),
+    # then tools/check_site.sh waits until the Pages link serves every file of site/ byte for byte (sha-256), ≤ 10 min.
+    needs: test
+    if: github.repository == 'minhtranlab/satverbal' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # push to gh-pages only (the workflow default stays read)
+    steps:
+      - uses: actions/checkout@v4
+      - name: no_leak on site/ (only the page, icons and manifest may go to Pages)
+        run: node tests/no_leak_test.js
+      - name: Publish site/ to gh-pages when it changed
+        id: pub
+        run: bash tools/publish_site.sh
+      - name: Check that the Pages link serves this site/ (sha-256 of every file)
+        env:
+          WAIT_MAX: '600'
+        run: bash tools/check_site.sh
